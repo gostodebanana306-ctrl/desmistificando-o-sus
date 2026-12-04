@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Gera site/index.html a partir de conteudo/cartilha.md.
+"""Gera o site a partir de conteudo/cartilha.md.
 
 Uso (na raiz do repositório):
     python3 site/build.py
 
+Gera:
+    site/index.html     tela inicial (de site/template-inicio.html)
+    site/cartilha.html  cartilha completa em texto (de site/template-cartilha.html)
+
 Não precisa instalar nada: usa só o Python padrão.
 O texto da cartilha fica SEMPRE em conteudo/cartilha.md.
-Para mudar o visual, edite site/template.html e site/estilo.css.
+Visual: site/estilo.css. Interações: site/app.js.
+Nos templates, {{secao:N}} vira o endereço da seção "## N. ..." da cartilha.
 """
 
 import html
@@ -17,9 +22,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGEM = RAIZ / "conteudo" / "cartilha.md"
-TEMPLATE = RAIZ / "site" / "template.html"
-ESTILO = RAIZ / "site" / "estilo.css"
-DESTINO = RAIZ / "site" / "index.html"
+SITE = RAIZ / "site"
+TEMPLATE_INICIO = SITE / "template-inicio.html"
+TEMPLATE_CARTILHA = SITE / "template-cartilha.html"
 
 
 # ---------- trechos dentro da linha ----------
@@ -204,21 +209,39 @@ def blocos(linhas, sumario, em_referencias=False):
     return "\n".join(out)
 
 
+def trocar_secoes(pagina, sumario):
+    """Troca {{secao:N}} pelo id da seção cujo título começa com "N."."""
+    ids = {}
+    for ident, texto in sumario:
+        m = re.match(r"(\d+)\.", texto)
+        if m:
+            ids[m.group(1)] = ident
+
+    def troca(m):
+        n = m.group(1)
+        if n not in ids:
+            sys.exit(f"Erro: o template pede a seção {n}, mas a cartilha não tem '## {n}. ...'")
+        return ids[n]
+
+    return re.sub(r"\{\{secao:(\d+)\}\}", troca, pagina)
+
+
 def main():
     md = ORIGEM.read_text(encoding="utf-8")
     sumario = []
     corpo = blocos(md.splitlines(), sumario)
 
     itens = "\n".join(f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in sumario)
-    pagina = TEMPLATE.read_text(encoding="utf-8")
-    pagina = pagina.replace("{{estilo}}", ESTILO.read_text(encoding="utf-8"))
-    pagina = pagina.replace("{{sumario}}", itens)
-    pagina = pagina.replace("{{conteudo}}", corpo)
-    DESTINO.write_text(pagina, encoding="utf-8")
+    cartilha = TEMPLATE_CARTILHA.read_text(encoding="utf-8")
+    cartilha = cartilha.replace("{{sumario}}", itens).replace("{{conteudo}}", corpo)
+    (SITE / "cartilha.html").write_text(trocar_secoes(cartilha, sumario), encoding="utf-8")
+
+    inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
+    (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
 
     revisar = len(re.findall(r"\[REVISAR", md))
     local = md.count("[TELEFONE LOCAL]")
-    print(f"Gerado: {DESTINO.relative_to(RAIZ)}")
+    print("Gerado: site/index.html e site/cartilha.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
     if "RASCUNHO" in md:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não publicar.")

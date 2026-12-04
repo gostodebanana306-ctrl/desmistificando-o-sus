@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartilha em texto · Desmistificando o SUS</title>
+<meta name="description" content="Cartilha simples sobre como usar o SUS: postinho, especialistas, hospitais, UPA e SAMU 192.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0055A5">
+<link rel="preload" href="fontes/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="app">
+  <span class="rascunho">RASCUNHO · NÃO PUBLICAR · conteúdo em revisão</span>
+
+  <header class="barra">
+    <a class="voltar" href="index.html" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1>Cartilha</h1>
+  </header>
+
+  <main id="conteudo" class="leitura">
+    <nav class="sumario" aria-label="Sumário">
+      <details>
+        <summary>Sumário</summary>
+        <ol>
+{{sumario}}
+        </ol>
+      </details>
+    </nav>
+{{conteudo}}
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Desmistificando o SUS</strong>: cartilha para orientar o uso correto dos níveis de atenção à saúde.</p>
+    <p>Trabalho de Conclusão de Curso de Medicina, EMESCAM, Vitória/ES.<br>
+    Autores: Gabriel Barreto de Sousa, Júlia Ferri Leal Borges e Luciano Rabelo Bragatto.<br>
+    Orientador: Prof. Dr. Dalton Valentim Vassallo.</p>
+    <p>Este material informa e orienta. Ele não substitui a avaliação de um profissional de saúde.</p>
+  </footer>
+
+  <a class="emergencia" href="tel:192" aria-label="Emergência: ligar para o SAMU 192">
+    <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="#E63946"/></svg></span>
+    Emergência? 192
+  </a>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

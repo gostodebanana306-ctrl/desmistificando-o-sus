@@ -1,44 +1,56 @@
 # site/
 
-Versão digital (web) da cartilha. É uma página só (`index.html`), feita para ler no celular, que abre em qualquer navegador sem precisar de internet.
+Cartilha interativa "Desmistificando o SUS", com cara de aplicativo e feita primeiro para o celular. O plano completo está em `PLANO_SITE.md`. A identidade visual segue `videos/GUIA_DE_ESTILO.md`.
 
-## Como editar
+**Etapa atual: 1 de 6** (identidade visual e tela inicial). As outras telas ainda levam para a cartilha em texto.
+
+## Como editar o texto
 
 O texto **não** é escrito aqui. Ele vem de `conteudo/cartilha.md`, que é a única fonte do conteúdo.
 
 1. Edite `conteudo/cartilha.md` (pode ser pelo próprio GitHub).
-2. Na raiz do repositório, gere o site de novo:
+2. Faça commit na `main`. O GitHub gera e publica o site sozinho em 1 ou 2 minutos (aba **Actions**).
 
-   ```bash
-   python3 site/build.py
-   ```
+Para ver no seu computador antes de publicar, gere o site na raiz do repositório e abra `site/index.html` no navegador:
 
-3. Faça commit do `conteudo/cartilha.md` **e** do `site/index.html` gerado.
+```bash
+python3 site/build.py
+```
 
-Não precisa instalar nada: o gerador usa só o Python padrão (3.8 ou mais novo).
-
-**Não edite `site/index.html` à mão.** Ele é refeito a cada `build.py`, e a mudança se perde.
+Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite `index.html` nem `cartilha.html` à mão.** Eles são refeitos a cada geração, e a mudança se perde.
 
 ## O que mexe em quê
 
 | Arquivo | Para quê |
 |---|---|
 | `conteudo/cartilha.md` | O texto da cartilha |
-| `site/template.html` | Estrutura da página: faixa do SAMU, sumário, rodapé com autores |
-| `site/estilo.css` | Cores, fontes e tamanhos |
-| `site/build.py` | Junta tudo e gera `site/index.html` |
-| `site/index.html` | Resultado final (gerado) |
+| `site/template-inicio.html` | Tela inicial: ilustração do caminho com as três portas e botões |
+| `site/template-cartilha.html` | Página da cartilha em texto |
+| `site/estilo.css` | Cores, fontes, tamanhos e animações |
+| `site/app.js` | Interações: porta que abre ao tocar |
+| `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
+| `site/build.py` | Junta tudo e gera `index.html` e `cartilha.html` |
+| `.github/workflows/pages.yml` | Gera e publica no GitHub Pages a cada mudança |
 
-## Como o texto vira site
+Nos templates, `{{secao:2}}` vira o endereço da seção `## 2. ...` da cartilha. Assim, se o título da seção mudar, os links das portas continuam funcionando.
 
-O gerador entende o Markdown usado na cartilha: títulos (`#`, `##`, `###`), parágrafos, listas, tabelas, citações (`>`), **negrito** e links. Além disso:
+## Identidade visual
 
-- Cada título `##` vira uma seção e entra no sumário.
-- `(Fonte: 3, 12)` vira link para a referência de mesmo número na seção de Referências.
+- Cores: azul `#0055A5`, verde `#00A859`, amarelo `#FFD43B`, vermelho de alerta `#E63946`, fundo `#F4F6F8`, céu `#BFE3FF`. Para texto pequeno, o CSS usa tons mais escuros dessas cores, para dar contraste suficiente.
+- Fontes: Baloo 2 nos títulos e Nunito no texto, com no mínimo 18 px.
+- Ilustração: caminho que se divide em três portas (UBS, UPA 24h, Hospital), com um bonequinho de corpo em cápsula e cabeça redonda, como nos reels. A ilustração é desenhada em SVG dentro de `template-inicio.html`.
+- Animações: o bonequinho anda, as nuvens se movem e a porta abre ao tocar. Tudo para se o celular estiver com "reduzir movimento" ligado.
+
+## Como o texto vira a página da cartilha
+
+O gerador entende o Markdown usado na cartilha: títulos, parágrafos, listas, tabelas, citações (`>`), **negrito** e links. Além disso:
+
+- Cada título `##` vira um cartão e entra no sumário.
+- `(Fonte: 3, 12)` vira link para a referência de mesmo número.
 - `ligue 192`, `ligue 188` etc. viram botões que fazem a ligação no celular.
-- Em "Pra onde eu vou?", o parágrafo com uma linha que começa com `→` vira um cartão colorido: vermelho se a resposta tiver 192 ou 188, laranja se tiver UPA, verde nos outros casos (postinho).
-- `[REVISAR: ...]` aparece com fundo amarelo e `[TELEFONE LOCAL]` com borda azul, para os autores acharem fácil. Na versão final, essas marcas devem sair do texto.
+- Em "Pra onde eu vou?", o parágrafo com uma linha que começa com `→` vira um cartão colorido: vermelho se a resposta tiver 192 ou 188, amarelo se tiver UPA, verde nos outros casos (postinho).
+- `[REVISAR: ...]` e `[TELEFONE LOCAL]` aparecem destacados, para os autores acharem fácil.
 
-## Antes de publicar
+## Antes de divulgar
 
-Enquanto `conteudo/cartilha.md` tiver a palavra `RASCUNHO`, o gerador avisa que o site não deve ser publicado. Pela regra do projeto, todo conteúdo médico precisa ser revisado pelos autores antes. Quando o texto estiver aprovado, também é preciso tirar a faixa "Rascunho · não publicar" e a linha `noindex` de `site/template.html`.
+O site está no ar só para os autores verem no celular. Ele mostra a faixa "RASCUNHO · NÃO PUBLICAR" e pede aos buscadores que não o mostrem (`noindex`). Pela regra do projeto, todo conteúdo médico precisa ser revisado pelos autores antes de divulgar. Depois da revisão, tire a faixa `rascunho` e a linha `noindex` dos dois templates.

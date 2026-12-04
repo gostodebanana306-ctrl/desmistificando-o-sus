@@ -1,0 +1,43 @@
+# Gera o site a partir de conteudo/cartilha.md e publica no GitHub Pages.
+# Roda a cada push na main que mexa no conteúdo ou no site.
+name: Site no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "conteudo/**"
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar o site
+        run: |
+          python3 site/build.py
+          mkdir _site
+          cp -r site/index.html site/cartilha.html site/estilo.css site/app.js site/fontes _site/
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
