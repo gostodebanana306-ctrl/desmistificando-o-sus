@@ -322,9 +322,9 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 
 [REVISAR: as portarias 1.600/2011, 1.820/2009, 2.436/2017, 4.279/2010 e 1.559/2008 foram reunidas depois nas Portarias de Consolidação do Ministério da Saúde de 2017. Os autores devem decidir se citam a portaria original ou a de consolidação.]
 
-1. BRASIL. **Constituição da República Federativa do Brasil de 1988.** Art. 196 a 200. Brasília: Presidência da República, 1988. Disponível em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. **Não conferido.**
+1. BRASIL. **Constituição da República Federativa do Brasil de 1988.** Art. 196 a 200. Brasília: Presidência da República, 1988. Disponível em: https://www.planalto.gov.br/ccivil_03/constituicao/ConstituicaoCompilado.htm. ✔ conferido em 5 dez. 2026 (Art. 196: "A saúde é direito de todos e dever do Estado").
 
-2. BRASIL. **Lei nº 8.080, de 19 de setembro de 1990.** Dispõe sobre as condições para a promoção, proteção e recuperação da saúde, a organização e o funcionamento dos serviços correspondentes e dá outras providências. Brasília: Presidência da República, 1990. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l8080.htm. **Não conferido.**
+2. BRASIL. **Lei nº 8.080, de 19 de setembro de 1990.** Dispõe sobre as condições para a promoção, proteção e recuperação da saúde, a organização e o funcionamento dos serviços correspondentes e dá outras providências. Brasília: Presidência da República, 1990. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l8080.htm. ✔ conferido em 5 dez. 2026 (Art. 2º e Art. 7º: universalidade, integralidade e igualdade).
 
 3. BRASIL. Ministério da Saúde. **Sistema Único de Saúde – SUS.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/sus. Acesso em: 4 dez. 2026. ✔
 
@@ -360,4 +360,4 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 
 19. BRASIL. Ministério da Saúde. **Portaria nº 1.820, de 13 de agosto de 2009.** Dispõe sobre os direitos e deveres dos usuários da saúde. Brasília: Ministério da Saúde, 2009. **Não conferido.** Esta carta foi atualizada pela Resolução CNS nº 553/2017 (referência 8), que é a versão usada neste texto.
 
-20. BRASIL. **Lei nº 11.108, de 7 de abril de 2005.** Garante às parturientes o direito à presença de acompanhante durante o trabalho de parto, parto e pós-parto imediato, no âmbito do SUS. Brasília: Presidência da República, 2005. **Não conferido.**
+20. BRASIL. **Lei nº 11.108, de 7 de abril de 2005.** Garante às parturientes o direito à presença de acompanhante durante o trabalho de parto, parto e pós-parto imediato, no âmbito do SUS. Brasília: Presidência da República, 2005. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11108.htm. ✔ conferido em 5 dez. 2026. [REVISAR: o Art. 19-J da Lei 8.080, que esta lei criou, foi alterado pela Lei nº 14.737/2023, que trata do direito da mulher a acompanhante em consultas, exames e procedimentos. Os autores devem ler o texto atual do Art. 19-J e ver se a frase sobre acompanhante na seção 7 precisa mudar.]

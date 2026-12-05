@@ -7,7 +7,7 @@
 
 | Parte | Situação |
 |---|---|
-| Texto da cartilha (`conteudo/cartilha.md`) | Rascunho completo, 8 seções. 53 marcas `[REVISAR]`, 11 `[TELEFONE LOCAL]`, 10 referências "Não conferido". |
+| Texto da cartilha (`conteudo/cartilha.md`) | Rascunho completo, 8 seções. 53 marcas `[REVISAR]`, 11 `[TELEFONE LOCAL]`, 7 referências "Não conferido" (as 3 leis do Planalto foram conferidas em 5 dez. 2026). |
 | Site (`site/`) | Etapas 1 a 5 prontas e no ar como rascunho (faixa "RASCUNHO" e `noindex`). Contador de visitas ligado. |
 | Versão impressa (`impresso/`) | Não começou. O projeto prevê 500 exemplares e 5 banners. |
 | Vídeos (`videos/`) | Só o guia de estilo. Nenhum roteiro. |
@@ -79,7 +79,7 @@ Quem faz: **A** = autores, **O** = orientador, **C** = Claude.
 |---|---|---|
 | 1.1 | Combinar o cronograma novo e decidir se haverá validação com juízes e público-alvo (ver item 2 da pesquisa). | A + O |
 | 1.2 | Revisar os 53 `[REVISAR]`. Sugestão: dividir as seções entre os três autores e cruzar a revisão. | A |
-| 1.3 | Conferir as 10 referências "Não conferido". Os sites do Planalto e da BVS bloqueiam acesso automático. | A (ou C, pelo navegador do computador de vocês) |
+| 1.3 | Conferir as 7 referências "Não conferido" (as 3 leis do Planalto foram conferidas em 5 dez. 2026). Os sites do Planalto e da BVS bloqueiam acesso automático. | A (ou C, pelo navegador do computador de vocês) |
 | 1.4 | Confirmar os telefones locais (item 3 da pesquisa) e trocar Toxcen por CIATox-ES. | A |
 | 1.5 | Explicar `CAPS` na primeira vez. Simplificar palavras das seções 3 e 4. | C propõe, A aprova |
 | 1.6 | Revisar `conteudo/pra-onde-eu-vou.md` e `conteudo/teste.md`, que repetem textos da cartilha. | A |
