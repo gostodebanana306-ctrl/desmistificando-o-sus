@@ -124,13 +124,16 @@ def lista(itens, ordenada, eh_ref):
     tag = "ol" if ordenada else "ul"
     attrs = ' class="referencias"' if eh_ref else ""
     h = [f"<{tag}{attrs}>"]
-    for num, texto in itens:
+    for num, texto, subitens in itens:
         extra = ""
         if ordenada:
             extra = f' value="{num}"'
             if eh_ref:
                 extra += f' id="ref-{num}"'
-        h.append(f"<li{extra}>{inline(texto)}</li>")
+        sub = ""
+        if subitens:
+            sub = "<ul>" + "".join(f"<li>{inline(t)}</li>" for t in subitens) + "</ul>"
+        h.append(f"<li{extra}>{inline(texto)}{sub}</li>")
     h.append(f"</{tag}>")
     return "\n".join(h)
 
@@ -198,9 +201,13 @@ def blocos(linhas, sumario, em_referencias=False):
             itens = []
             while i < n:
                 m = RE_LISTA.match(linhas[i])
-                if m and m.group(2)[0].isdigit() == ordenada:
+                if m and len(m.group(1)) >= 2 and itens and not m.group(2)[0].isdigit():
+                    # subitem (linha com recuo de 2 espaços ou mais): vai para dentro do item anterior
+                    itens[-1][2].append(m.group(3))
+                    i += 1
+                elif m and m.group(2)[0].isdigit() == ordenada:
                     num = m.group(2).rstrip(".") if ordenada else None
-                    itens.append((num, m.group(3)))
+                    itens.append((num, m.group(3), []))
                     i += 1
                 elif not linhas[i].strip():
                     j = i

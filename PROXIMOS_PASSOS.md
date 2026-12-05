@@ -81,7 +81,7 @@ Quem faz: **A** = autores, **O** = orientador, **C** = Claude.
 | 1.2 | Revisar os 53 `[REVISAR]`. Sugestão: dividir as seções entre os três autores e cruzar a revisão. | A |
 | 1.3 | Conferir as 6 referências "Não conferido" (as 3 leis do Planalto foram conferidas em 5 dez. 2026). Os sites do Planalto e da BVS bloqueiam acesso automático. | A (ou C, pelo navegador do computador de vocês) |
 | 1.4 | Confirmar os telefones locais (item 3 da pesquisa) e trocar Toxcen por CIATox-ES. | A |
-| 1.5 | Explicar `CAPS` na primeira vez. Simplificar palavras das seções 3 e 4. | C propõe, A aprova |
+| 1.5 | ~~Explicar `CAPS` na primeira vez. Simplificar palavras das seções 3 e 4.~~ Feito em 5 dez. 2026 (ver `conteudo/PROPOSTA_LINGUAGEM.md`). Falta conferir as 4 novas marcas `[REVISAR]`. | C propõe, A aprova |
 | 1.6 | Revisar `conteudo/pra-onde-eu-vou.md` e `conteudo/teste.md`, que repetem textos da cartilha. | A |
 
 ### Fase 2: ajustes técnicos do site (pode correr junto com a Fase 1)

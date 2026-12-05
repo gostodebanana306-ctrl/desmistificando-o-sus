@@ -18,7 +18,7 @@
 
 O SUS é o Sistema Único de Saúde. Ele é a saúde pública do Brasil.
 
-O SUS existe porque a Constituição de 1988 diz que **a saúde é um direito de todos e um dever do Estado**. Uma lei de 1990 organizou como ele funciona. (Fonte: 1, 2, 3)
+O SUS existe por causa da Constituição de 1988. Ela diz que **a saúde é um direito de todos e um dever do Estado**. Uma lei de 1990 organizou como ele funciona. (Fonte: 1, 2, 3)
 
 Antes do SUS, a saúde pública atendia só quem tinha carteira assinada. Hoje, o SUS é para todos e é gratuito. (Fonte: 3)
 
@@ -87,35 +87,35 @@ A maior parte dos problemas de saúde pode ser resolvida no postinho. Veja exemp
 
 ## 3. Atenção Secundária: especialistas e exames
 
-Às vezes o problema precisa de um **médico especialista**. Especialista é o médico que estuda uma parte do corpo ou um tipo de doença. Por exemplo: cardiologista (coração), ortopedista (ossos), oftalmologista (olhos).
+Às vezes, você precisa de um **médico especialista**. Ele é o médico que cuida de uma parte do corpo ou de um tipo de doença. Por exemplo: cardiologista (coração), ortopedista (ossos), oftalmologista (olhos).
 
-Também pode ser preciso um **exame mais complexo**, como ultrassom, tomografia ou endoscopia. (Fonte: 9) [REVISAR]
+Às vezes, também é preciso um **exame especial**, como ultrassom, tomografia ou endoscopia. (Fonte: 9) [REVISAR]
 
-Esses atendimentos ficam em policlínicas, centros de especialidades e ambulatórios de hospitais. [REVISAR: nomes e locais desses serviços em Vitória]
+Esses atendimentos acontecem em policlínicas (clínicas com médicos de várias especialidades), centros de especialidades e ambulatórios de hospitais (a parte do hospital que faz consultas, sem internar). [REVISAR: conferir as explicações de policlínica e ambulatório] [REVISAR: nomes e locais desses serviços em Vitória]
 
 ### Como chegar ao especialista: o encaminhamento
 
 No SUS, você **não marca o especialista direto**. O caminho é este:
 
 1. **Você vai ao postinho.** O médico ou enfermeiro avalia seu caso.
-2. **Se precisar, você recebe um encaminhamento.** É um papel ou registro no sistema que explica por que você precisa do especialista. Ele deve ter letra legível, um resumo do seu caso e o nome do profissional. (Fonte: 8)
-3. **Seu pedido entra na regulação.** Regulação é o setor que organiza a fila. Ele olha a gravidade de cada caso. Quem está mais grave é chamado primeiro. (Fonte: 8, 10)
+2. **Se precisar, você recebe um encaminhamento.** É um papel (ou um registro no computador) que explica por que você precisa do especialista. Ele deve ser fácil de ler e trazer um resumo do seu caso e o nome do profissional. (Fonte: 8)
+3. **Seu pedido entra na fila da regulação.** A regulação é o setor que organiza essa fila. Ela vê se cada caso é grave. Quem está mais grave é chamado primeiro. (Fonte: 8, 10)
 4. **Você é avisado da data.** O aviso pode ser por telefone, mensagem ou pela UBS. [REVISAR: como Vitória avisa o paciente]
 5. **Depois da consulta, volte ao postinho.** A equipe continua cuidando de você. (Fonte: 4)
 
 [REVISAR: conferir o fluxo de regulação usado em Vitória/ES]
 
-**Por que precisa passar pelo postinho?** Porque muitos problemas são resolvidos lá mesmo, sem fila de especialista. E porque assim quem precisa mais é atendido antes. (Fonte: 4, 8)
+**Por que precisa passar pelo postinho?** Porque o postinho resolve muitos problemas lá mesmo, sem fila de especialista. E porque assim quem precisa mais é atendido antes. (Fonte: 4, 8)
 
-**Dica:** mantenha seu telefone e endereço atualizados na UBS. Assim você não perde o aviso da consulta.
+**Dica:** mudou de telefone ou de endereço? Avise o postinho. Assim você não perde o aviso da consulta.
 
 Dúvidas sobre sua consulta marcada: [TELEFONE LOCAL]
 
 ---
 
-## 4. Atenção Terciária: hospitais e casos complexos
+## 4. Atenção Terciária: hospitais e casos mais graves
 
-A Atenção Terciária cuida dos **casos mais graves e dos tratamentos mais complexos**. Ela fica nos hospitais. (Fonte: 3, 9)
+A Atenção Terciária cuida dos **casos mais graves e dos tratamentos mais difíceis**. Ela fica nos hospitais. (Fonte: 3, 9)
 
 Exemplos:
 
@@ -123,7 +123,7 @@ Exemplos:
 - UTI, a Unidade de Terapia Intensiva. É o lugar do hospital para quem está muito grave.
 - Tratamento de câncer.
 - Hemodiálise, um tratamento que faz o trabalho dos rins quando eles param de funcionar.
-- Transplantes. (Fonte: 3)
+- Transplantes, quando um órgão doente é trocado por um órgão saudável de um doador. (Fonte: 3) [REVISAR: conferir a explicação de transplante]
 
 [REVISAR: os exemplos acima, exceto transplantes, não foram conferidos em fonte oficial aberta]
 
@@ -131,8 +131,8 @@ Exemplos:
 
 Você **não vai ao hospital direto para esses tratamentos**. Você chega lá de dois jeitos:
 
-- **Por encaminhamento** do postinho, que passa pela regulação. (Fonte: 8)
-- **Pela emergência**, quando acontece algo grave. A UPA e o SAMU levam ao hospital quem precisa ser internado. (Fonte: 12, 13)
+- **Com encaminhamento** do postinho. O pedido passa pela fila da regulação, como na seção 3. (Fonte: 8)
+- **Pela emergência**, quando acontece algo grave. A UPA e o SAMU levam ao hospital quem precisa ficar internado. (Fonte: 12, 13)
 
 Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe acompanha sua recuperação. (Fonte: 4)
 
@@ -156,7 +156,7 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 - Um médico atende pelo telefone. Ele orienta você e, se for preciso, manda a ambulância. (Fonte: 12)
 - Ao ligar, diga: o que aconteceu, o endereço com um ponto de referência e um telefone de contato. [REVISAR]
 - Em acidente, conte quantas vítimas há, se estão acordadas e se alguém está preso nas ferragens. **Não dê água** ao acidentado. Em acidente de moto, **não tire o capacete**. (Fonte: 12)
-- **Não ligue para o SAMU** para febre que dura dias, dor antiga, vômito e diarreia, dor de dente, corte com pouco sangue ou torção. Também não ligue para levar alguém a consulta ou exame. Nesses casos, procure o postinho ou a UPA. (Fonte: 12)
+- **Não ligue para o SAMU** nestes casos: febre que dura dias, dor antiga, vômito e diarreia, dor de dente, corte com pouco sangue ou torção. Também não ligue para levar alguém a consulta ou exame. Nesses casos, procure o postinho ou a UPA. (Fonte: 12)
 
 **UPA 24h**
 
@@ -184,7 +184,14 @@ Não espere se você ou alguém perto tiver:
 
 - **Dor no peito forte, que começa de repente.** (Fonte: 12)
 - **Falta de ar forte.** (Fonte: 12, 13)
-- **Sinais de AVC (derrame)**: boca torta, fraqueza ou formigamento de um lado do corpo, fala enrolada ou dificuldade de entender, mudança na visão, tontura ou falta de equilíbrio, confusão, dor de cabeça forte que começa de repente. (Fonte: 12, 15)
+- **Sinais de AVC (derrame)**, que começam de repente: (Fonte: 12, 15) [REVISAR: conferir na fonte 15 se "de repente" vale para todos os sinais; antes valia só para a dor de cabeça]
+  - boca torta;
+  - fraqueza ou formigamento de um lado do corpo;
+  - fala enrolada ou dificuldade de entender;
+  - mudança na visão;
+  - tontura ou falta de equilíbrio;
+  - confusão;
+  - dor de cabeça forte.
 - **Convulsão**, que é quando a pessoa se debate sem controle. (Fonte: 12)
 - **Desmaio**, ou pessoa que não acorda. [REVISAR]
 - **Queimadura grave.** (Fonte: 12)
@@ -269,8 +276,8 @@ Por quê: dor antiga não é caso de SAMU. O postinho avalia, trata e encaminha 
 Por quê: pode ser fratura (osso quebrado). A UPA atende suspeita de fratura e encaminha para o hospital se precisar. (Fonte: 13) [REVISAR: qual serviço de Vitória atende fraturas]
 
 **12. Ando muito triste e ansioso há semanas.**
-→ **Postinho (UBS) ou CAPS.**
-Por quê: o postinho e o CAPS (Centro de Atenção Psicossocial) são lugares para buscar ajuda. O CAPS é um serviço do SUS para saúde mental. **Se tiver vontade de tirar a própria vida, procure ajuda agora: ligue 188 (CVV) ou 192 (SAMU), ou vá à UPA.** (Fonte: 16)
+→ **Postinho (UBS) ou CAPS (Centro de Atenção Psicossocial).**
+Por quê: o postinho e o CAPS são lugares para buscar ajuda. O CAPS é um serviço do SUS para saúde mental. **Se tiver vontade de tirar a própria vida, procure ajuda agora: ligue 188 (CVV) ou 192 (SAMU), ou vá à UPA.** (Fonte: 16)
 
 ---
 
@@ -283,7 +290,7 @@ O SUS tem uma carta com os direitos e deveres de quem usa os serviços de saúde
 - **Ser acolhido** quando chegar ao serviço, de acordo com sua necessidade, mesmo sem senha ou papelada.
 - **Ser atendido na urgência e na emergência.** Nesses casos, qualquer serviço de saúde deve receber e cuidar de você, e encaminhar para outro serviço se precisar.
 - **Ser tratado com respeito**, sem preconceito por idade, cor, raça, religião, orientação sexual, identidade de gênero, condição social, doença ou deficiência.
-- **Ser chamado pelo nome que você usa.** Todo documento deve ter um campo para o **nome social**, que é o nome pelo qual a pessoa prefere ser chamada. Ninguém pode chamar você por número ou pelo nome da doença.
+- **Ser chamado pelo nome que você usa.** **Nome social** é o nome que a pessoa usa e pelo qual prefere ser chamada. Todo documento deve ter um campo para ele. [REVISAR: conferir na fonte 8 se a definição de nome social continua fiel] Ninguém pode chamar você por número ou pelo nome da doença.
 - **Entender o que você tem.** O profissional deve explicar, com palavras que você entenda, o diagnóstico, os exames, o tratamento e os riscos.
 - **Aceitar ou recusar um tratamento**, depois de entender os riscos. Você pode mudar de ideia depois.
 - **Sigilo**: suas informações de saúde são só suas.
