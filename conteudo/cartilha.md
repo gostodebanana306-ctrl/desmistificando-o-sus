@@ -10,7 +10,7 @@
 > - **[TELEFONE LOCAL]**: lugar para pôr um telefone ou endereço de Vitória/ES.
 > - **(Fonte: …)**: de onde veio a informação. O número indica a lista de referências no fim.
 >
-> Conferência de fontes (4 dez. 2026): as páginas do gov.br foram abertas e comparadas com o texto. Leis e portarias **não puderam ser abertas** (os sites planalto.gov.br e bvsms.saude.gov.br recusaram o acesso automático). Elas estão marcadas como "não conferido" nas referências.
+> Conferência de fontes: as páginas do gov.br foram abertas e comparadas com o texto em 4 dez. 2026, e as leis do planalto.gov.br em 5 dez. 2026. As portarias e uma publicação do Ministério da Saúde **não puderam ser abertas** (o site bvsms.saude.gov.br recusa o acesso automático). Elas estão marcadas como "não conferido" nas referências.
 
 ---
 
