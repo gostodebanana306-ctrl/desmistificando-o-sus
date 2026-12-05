@@ -150,13 +150,14 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 }
 
-// ---------- Contador de visitas (desligado) ----------
-// Para ligar, crie uma conta no GoatCounter (gratuito, não usa cookies nem guarda
-// dados pessoais) e troque "" pelo endereço, por exemplo:
-//   var CONTADOR = "https://NOME-ESCOLHIDO.goatcounter.com/count";
-// Decisão dos autores: veja site/README.md.
+// ---------- Contador de visitas (GoatCounter) ----------
+// Ligado: conta as visitas no GoatCounter (gratuito, sem cookies e sem dados pessoais).
+// Painel: https://desmistificando-sus.goatcounter.com
+// Para desligar, troque o endereço abaixo por "". Para trocar de conta, coloque
+// o endereço da outra conta no formato https://NOME.goatcounter.com/count
+// Só conta no site publicado (https), não no computador de quem edita.
 (function () {
-  var CONTADOR = "";
+  var CONTADOR = "https://desmistificando-sus.goatcounter.com/count";
   if (!CONTADOR || location.protocol !== "https:") return;
   var sc = document.createElement("script");
   sc.async = true;

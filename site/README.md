@@ -43,7 +43,7 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os 
 | `site/sw.js` e `site/manifest.webmanifest` | Deixam instalar o site como aplicativo e abrir sem internet |
 | `site/icones/` | Ícone do aplicativo |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
-| `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, modo sem internet e contador de visitas (desligado) |
+| `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, modo sem internet e contador de visitas (GoatCounter) |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
 | `site/build.py` | Junta tudo e gera `index.html`, `cartilha.html`, `pra-onde.html`, `conheca.html` e `teste.html`. Avisa se o roteiro tiver erro |
 | `.github/workflows/pages.yml` | Gera e publica no GitHub Pages a cada mudança |
@@ -82,9 +82,11 @@ O botão azul com o bonequinho, no canto de baixo de todas as telas, abre:
 
 Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
 
-## Contador de visitas (decisão dos autores)
+## Contador de visitas
 
-O contador está **desligado**. Para ligar, é preciso criar uma conta em um serviço de contagem. Sugestão: **GoatCounter** (gratuito, não usa cookies e não guarda dados pessoais). Depois de criar a conta, troque `var CONTADOR = "";` em `site/app.js` pelo endereço da conta (as instruções estão no próprio arquivo).
+O site conta as visitas com o **GoatCounter** (gratuito, não usa cookies e não guarda dados pessoais). Para ver os números, entre no painel com a conta dos autores: https://desmistificando-sus.goatcounter.com
+
+Para desligar, troque o endereço em `var CONTADOR = "..."` no fim de `site/app.js` por `""`. Abrir o site no próprio computador (fora do GitHub Pages) não conta visita.
 
 ## Antes de divulgar
 
