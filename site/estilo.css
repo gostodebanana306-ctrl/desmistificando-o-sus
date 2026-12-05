@@ -166,6 +166,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.15; le
 .porta .luz { opacity: 0.55; transition: opacity 0.3s; }
 .porta .placa { transform-box: fill-box; transform-origin: center bottom; transition: transform 0.25s; }
 .porta:hover .folha, .porta:focus-visible .folha, .porta.aberta .folha { transform: perspective(200px) rotateY(-70deg) scaleX(0.55); }
+/* Nos resultados, a porta abre em 2D: o giro em 3D deixava um risco branco acima da porta. */
+.predio.porta.aberta .folha { transform: skewY(-12deg) scaleX(0.2); }
 .porta:hover .luz, .porta:focus-visible .luz, .porta.aberta .luz { opacity: 1; }
 .porta:hover .placa, .porta:focus-visible .placa, .porta.aberta .placa { transform: scale(1.08); }
 .porta:focus-visible { outline: none; }
@@ -627,6 +629,15 @@ button.botao-texto { width: 100%; border: 0; background: none; font: inherit; fo
 .porta-samu .topo-resultado h2 { color: #fff; font-size: clamp(2.2rem, 10vw, 2.8rem); }
 .porta-samu .topo-resultado .fonte, .porta-samu .topo-resultado .fonte a { color: #fff; }
 .predio { display: block; width: 62%; max-width: 230px; margin: 0 auto 0.6rem; }
+/* a pessoa chega andando até a porta (balança um pouco a cada passo) */
+.predio .chegando { animation: chegar 1.5s cubic-bezier(.3,.7,.4,1) 0.15s both; }
+@keyframes chegar {
+  0% { transform: translateX(95px); }
+  15% { transform: translate(80px, -3px); } 30% { transform: translateX(62px); }
+  45% { transform: translate(44px, -3px); } 60% { transform: translateX(26px); }
+  75% { transform: translate(10px, -2px); } 100% { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .predio .chegando { animation: none; } }
 .bloco { padding: 0.2rem 1.2rem 0.4rem; border-top: 1px solid var(--linha); }
 .bloco h3 { font-size: 1.2rem; margin: 1rem 0 0.5rem; color: var(--azul-texto); }
 .fim-resultado { padding: 1rem 1.2rem 1.2rem; border-top: 1px solid var(--linha); }

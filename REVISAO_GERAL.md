@@ -76,33 +76,37 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 
 ## C. Funcionalidades novas
 
+> **Feito em 5 dez. 2026: C1, C2, C5, C6 e C12** (e C8, junto com o grupo A). Faltam C3, C4 e C11, que dependem da decisão dos autores, e C7, C9 e C10.
+
 | # | Ideia | Para quê | Quem | Esforço |
 |---|---|---|---|---|
-| C1 | **Prévia no WhatsApp**: título, frase e imagem (ilustração das três portas) quando alguém compartilha o link | a divulgação vai acontecer principalmente pelo WhatsApp; hoje o link aparece sem imagem | C | ● |
-| C2 | **Botão "Compartilhar"** no resultado de "Pra onde eu vou?", no selo do teste e na tela inicial (abre o menu de compartilhar do celular) | cada pessoa vira divulgadora | C | ● |
+| C1 | ✔ **Prévia no WhatsApp**: título, frase e imagem (ilustração das três portas) quando alguém compartilha o link | a divulgação vai acontecer principalmente pelo WhatsApp; hoje o link aparece sem imagem | C | ● |
+| C2 | ✔ **Botão "Compartilhar"** no resultado de "Pra onde eu vou?", no selo do teste e na tela inicial (abre o menu de compartilhar do celular) | cada pessoa vira divulgadora | C | ● |
 | C3 | **Contar no GoatCounter quais resultados e pontuações aparecem** (ex.: quantas pessoas chegaram em "Ligue 192", "UPA" ou "Postinho"; média de acertos no teste), sem dados pessoais | dá **números para o TCC** sobre o uso da cartilha | C (A decide) | ● |
 | C4 | **"Esta página ajudou? Sim / Não"**, anônimo | avaliação simples da clareza. ⚠ É consulta a pessoas: falar com o CEP antes (ver `PROXIMOS_PASSOS.md`) | A decide, C faz | ● |
-| C5 | **Botão de ouvir em cada pergunta e em cada resultado** de "Pra onde eu vou?" (ícone de alto-falante ao lado) | ajuda quem lê com dificuldade, justamente no momento da dúvida | C | ● |
-| C6 | **"Como chegar"** no resultado UPA ou postinho: abre o mapa do celular buscando "UPA 24h perto de mim" ou "Unidade Básica de Saúde perto de mim" | a pessoa sai do resultado já com o caminho. Não inventa endereço: é uma busca no mapa | C | ● |
+| C5 | ✔ **Botão de ouvir em cada pergunta e em cada resultado** de "Pra onde eu vou?" (ícone de alto-falante ao lado) | ajuda quem lê com dificuldade, justamente no momento da dúvida | C | ● |
+| C6 | ✔ **"Como chegar"** no resultado UPA ou postinho: abre o mapa do celular buscando "UPA 24h perto de mim" ou "Unidade Básica de Saúde perto de mim" | a pessoa sai do resultado já com o caminho. Não inventa endereço: é uma busca no mapa | C | ● |
 | C7 | **Página "Palavras do SUS"** (glossário, item B3), com busca | consulta rápida; serve também para o impresso | C escreve a partir da cartilha, A revisa | ●● |
-| C8 | **"Atualizado em" (data)** no rodapé de todas as páginas, gerado automaticamente | material de saúde precisa mostrar se está atualizado | C | ● |
+| C8 | ✔ **"Atualizado em" (data)** no rodapé de todas as páginas, gerado automaticamente | material de saúde precisa mostrar se está atualizado | C | ● |
 | C9 | **Versão para computador**: hoje é uma coluna de celular no meio da tela. Em telas largas, ilustração à esquerda e botões à direita; no computador, o 192 mostra "Ligue 192 do seu telefone" em vez de tentar ligar | apresentações na banca, em eventos e em computadores das UBS | C | ●● |
 | C10 | **Página de "não encontrado" (404)** com o visual do site e o botão de voltar ao início | hoje um link errado mostra a página padrão do GitHub | C | ● |
 | C11 | **Licença** (sugestão: Creative Commons BY-NC-SA) no "Sobre" e no impresso | secretarias e escolas podem reproduzir a cartilha sem pedir permissão | A decide, C faz | ● |
-| C12 | **Telefones locais em um só arquivo** (`conteudo/contatos.md`), usados pela cartilha, pelo site e pelo impresso | quando os autores confirmarem um número, ele muda em todos os lugares de uma vez | C | ● |
+| C12 | ✔ **Telefones locais em um só arquivo** (`conteudo/contatos.md`), usados pela cartilha, pelo site e pelo impresso | quando os autores confirmarem um número, ele muda em todos os lugares de uma vez | C | ● |
 
 ## D. Estética (para deixar ainda mais bonito)
 
+> **Feito em 5 dez. 2026: D1, D2 (nos resultados), D4, D6 e D8.** Em D1, a ambulância ficou de fora: o resultado do SAMU mostra o telefone tocando, e o foco ali é ligar. Em D2, os personagens estão nos resultados de "Pra onde eu vou?": a pessoa da tela inicial (UPA), uma pessoa idosa com bengala (postinho), uma mãe com bebê (encaminhamento) e uma pessoa em cadeira de rodas (dúvida). No teste, ainda não.
+
 | # | Ideia | Esforço |
 |---|---|---|
-| D1 | **Bonequinho nos resultados:** em "Pra onde eu vou?", o mesmo bonequinho da tela inicial aparece entrando na porta certa (UBS, UPA ou ambulância). Liga o resultado à história da tela inicial. | ●● |
-| D2 | **Mais personagens:** variações do bonequinho (pessoa idosa, mãe com bebê, pessoa com bengala ou cadeira de rodas) nas telas de resultado e no teste. Mostra que o SUS é para todos e conversa com o princípio da equidade da seção 1. | ●● |
+| D1 | ✔ **Bonequinho nos resultados:** em "Pra onde eu vou?", o mesmo bonequinho da tela inicial aparece entrando na porta certa (UBS, UPA ou ambulância). Liga o resultado à história da tela inicial. | ●● |
+| D2 | ✔ **Mais personagens:** variações do bonequinho (pessoa idosa, mãe com bebê, pessoa com bengala ou cadeira de rodas) nas telas de resultado e no teste. Mostra que o SUS é para todos e conversa com o princípio da equidade da seção 1. | ●● |
 | D3 | **Tela inicial mais "app":** ilustração um pouco mais baixa e o card "Pra onde eu vou?" logo abaixo, na primeira tela. Resolve também parte do A1. | ● |
-| D4 | **Selo do teste como imagem para compartilhar** (C2): um cartão quadrado com o selo "Sei usar o SUS" e o link, no tamanho certo para os status do WhatsApp e do Instagram. | ●● |
+| D4 | ✔ **Selo do teste como imagem para compartilhar** (C2): um cartão quadrado com o selo "Sei usar o SUS" e o link, no tamanho certo para os status do WhatsApp e do Instagram. | ●● |
 | D5 | **Transição entre perguntas:** a pergunta atual desliza para o lado e a próxima entra. Hoje ela só aparece. Respeita "reduzir movimento". | ● |
-| D6 | **Ícones dos andares em "Conheça o SUS":** um ícone em cada andar (estetoscópio, lupa com exame, cama de hospital) e a setinha "›" centralizada. Hoje ela fica no canto de baixo e é pequena. | ● |
+| D6 | ✔ **Ícones dos andares em "Conheça o SUS":** um ícone em cada andar (estetoscópio, lupa com exame, cama de hospital) e a setinha "›" centralizada. Hoje ela fica no canto de baixo e é pequena. | ● |
 | D7 | **Tela de abertura do aplicativo instalado:** quando a pessoa usa "Adicionar à tela inicial", abrir com o fundo azul e o logo, em vez do fundo cinza-claro de hoje. | ● |
-| D8 | **Aspas e travessões tipográficos** em todo o texto (ver B1.6). | ● |
+| D8 | ✔ **Aspas e travessões tipográficos** em todo o texto (ver B1.6). | ● |
 
 ---
 
@@ -110,5 +114,5 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 
 1. **Agora, antes do impresso (C):** A1 a A10, B1.6, C8 e C12. São correções e ajustes sem mudar conteúdo médico. Entram junto D3 e D6, que são baratos.
 2. **Autores:** decidir os itens B1 e B2 (principalmente UPA × SAMU) e responder se querem C3, C4 e C11.
-3. **Depois (C):** C1, C2, C5 e C6, que ajudam na divulgação. Em seguida D1, D2 e D4.
+3. **Depois (C):** C1, C2, C5 e C6, que ajudam na divulgação. Em seguida D1, D2 e D4. ✔ Feito em 5 dez. 2026.
 4. **Versão impressa:** começar depois dos itens 1 e 2, para o impresso já sair do texto revisado.

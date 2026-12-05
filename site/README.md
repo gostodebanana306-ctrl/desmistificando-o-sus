@@ -33,18 +33,19 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os 
 | `site/template-cartilha.html` | Página da cartilha em texto |
 | `conteudo/pra-onde-eu-vou.md` | Perguntas e resultados de "Pra onde eu vou?" |
 | `site/template-pra-onde.html` | Página de "Pra onde eu vou?" |
-| `site/pra-onde.js` | Mostra uma pergunta por tela e o resultado com a porta que abre |
+| `site/pra-onde.js` | Mostra uma pergunta por tela e o resultado com a porta que abre, a pessoa que chega à porta e o botão "Ver no mapa o mais perto" |
 | `site/template-conheca.html` | "Conheça o SUS": prédio de três andares, caminho e urgência |
 | `site/conheca.js` | Abre o painel de cada andar |
 | `conteudo/teste.md` | Cartões de "Mito ou verdade" e casos de "Você decide" |
 | `site/template-teste.html` | Página do teste |
-| `site/teste.js` | Vira os cartões, confere as respostas, conta os pontos e dá o selo "Sei usar o SUS" |
+| `site/teste.js` | Vira os cartões, confere as respostas, conta os pontos e dá o selo "Sei usar o SUS" (que vira imagem para compartilhar) |
 | `site/template-direitos.html` | "Seus direitos": usa a seção 7 da cartilha (direitos, deveres e como reclamar) |
 | `site/template-sobre.html` | "Sobre o projeto": autores, orientador, aviso e as referências da seção 8 |
 | `site/sw.js` e `site/manifest.webmanifest` | Deixam instalar o site como aplicativo e abrir sem internet |
 | `site/icones/` | Ícone do aplicativo |
+| `site/compartilhar.jpg` | Imagem que aparece quando alguém manda o link no WhatsApp. Para refazer: `node site/ferramentas/gerar-imagem.js` (desenho em `site/ferramentas/imagem-compartilhar.html`) |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
-| `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, modo sem internet e contador de visitas (GoatCounter) |
+| `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, botões de ouvir e de compartilhar, modo sem internet e contador de visitas (GoatCounter) |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
 | `site/build.py` | Junta tudo e gera `index.html`, `cartilha.html`, `pra-onde.html`, `conheca.html` e `teste.html`. Avisa se o roteiro tiver erro |
 | `.github/workflows/pages.yml` | Gera e publica no GitHub Pages a cada mudança |
@@ -84,11 +85,19 @@ O botão com o bonequinho, na barra do topo de todas as telas, abre:
 - **Ouvir esta página**: lê o texto da tela com a voz do próprio celular. Ela pula as fontes "(Fonte: N)" e as marcas de revisão.
 - **Tamanho do texto**: 4 tamanhos. O site lembra a escolha.
 - **Alto contraste**: preto no branco, com bordas fortes. O site lembra a escolha.
+- Além do painel, cada pergunta e cada resultado de "Pra onde eu vou?", e cada cartão e caso do teste, têm um botão **Ouvir** que lê só aquela tela.
 - **Libras**: liga o widget oficial **VLibras** (Governo Federal). Ele fica desligado por padrão, para não gastar dados de quem não usa. Ao ligar, a página recarrega e o botão das mãos aparece no canto da tela. Precisa de internet.
 
 ## Funcionar sem internet
 
 Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. Se a internet demorar mais de 3 segundos, mostra a cópia guardada. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
+
+## Compartilhar
+
+- **Prévia do link:** ao mandar o link no WhatsApp ou nas redes, aparece título, frase e a imagem `compartilhar.jpg`. O `build.py` coloca essas marcas em todas as páginas, com o título e a descrição de cada uma. O endereço do site fica em `SITE_URL`, no `build.py`. Se o endereço mudar, troque lá.
+- **Botões de compartilhar:** na tela inicial, no fim de "Pra onde eu vou?" e no fim do "Mito ou verdade". No celular, abrem o menu de compartilhar. No computador, abrem o WhatsApp.
+- **Selo:** quem ganha o selo pode mandar ou salvar uma imagem quadrada dele. A imagem é feita no próprio aparelho; nada é enviado para servidor.
+- **Como chegar:** nos resultados de UPA e postinho, o botão abre o mapa do celular com a busca "UPA 24h" ou "Unidade Básica de Saúde". O site não guarda endereços.
 
 ## Contador de visitas
 
@@ -99,3 +108,5 @@ Para desligar, troque o endereço em `var CONTADOR = "..."` no fim de `site/app.
 ## Antes de divulgar
 
 O site está no ar só para os autores verem no celular. Ele mostra a faixa "RASCUNHO · NÃO PUBLICAR" e pede aos buscadores que não o mostrem (`noindex`). Pela regra do projeto, todo conteúdo médico precisa ser revisado pelos autores antes de divulgar. Depois da revisão, tire a faixa `rascunho` e a linha `noindex` dos templates.
+
+Atenção: os botões de compartilhar já funcionam. Enquanto o conteúdo for rascunho, usem só entre os autores e o orientador.
