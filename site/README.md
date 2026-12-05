@@ -173,6 +173,10 @@ No "Palavras do SUS", com 3 letras ou mais, a busca mostra também os trechos da
 - No painel de acessibilidade, **"Ler as perguntas sozinho"** faz o "Pra onde eu vou?" e o teste lerem cada tela quando ela aparece (chave `sus-ler-sozinho`).
 - No resultado do "Pra onde eu vou?", **"Mandar este resultado para alguém"** manda o link direto daquele resultado (ex.: `pra-onde.html#r-upa`).
 
+## Teste rápido do AVC
+
+Na pergunta do AVC do "Pra onde eu vou?", o link "Faça o teste rápido do AVC" abre os passos do "Teste rápido do AVC" da seção 5 da cartilha, um por tela (`#avc-1`, `#avc-2`...). "Sim" (deu errado) leva ao resultado do 192; "Não" passa ao próximo passo. O texto sai da cartilha (`ler_teste_avc`, no `build.py`), com a marca [REVISAR] que estiver logo depois da lista. Se o teste sair da cartilha, o link some.
+
 ## Conferir os links das referências
 
 Todo dia 3, o GitHub roda `site/testes/conferir_links.py` (`.github/workflows/conferir-links.yml`). Se um link da seção 8 da cartilha quebrar, ele abre um aviso na aba Issues. Links que o site recusa abrir de forma automática (comum no gov.br) aparecem à parte, para conferir no navegador. Para rodar no computador: `python3 site/testes/conferir_links.py`.

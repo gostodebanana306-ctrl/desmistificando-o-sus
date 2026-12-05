@@ -1193,3 +1193,14 @@ html.escuro {
   }
 }
 a.andar.escolhido .janelas i { background: #FFF1A6; }
+
+/* ---------- teste rápido do AVC (Pra onde eu vou?) ---------- */
+.link-teste-avc { margin-top: 0.4rem; }
+.tela-avc { text-align: center; }
+.tela-avc .etapa { justify-content: center; }
+.ico-avc { width: 96px; height: 96px; display: block; margin: 0.4rem auto 0.2rem; }
+.pede-avc { margin: 0; color: var(--suave); font-weight: 700; }
+.tela-avc h2 { font-size: clamp(1.8rem, 8vw, 2.3rem); margin: 0.1rem 0 0.3rem; }
+.pergunta-avc { font-size: 1.25rem; font-weight: 800; margin: 0 0 0.8rem; }
+.tela-avc .botao.grande { margin-top: 0.6rem; }
+.botao.ligar-avc { margin-top: 0.6rem; background: var(--vermelho-botao); box-shadow: 0 4px 0 #9e1f2a; }

@@ -28,7 +28,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 | I4 | **Lista "O que levar"** para marcar antes de sair de casa: documento com foto, CPF, Cartão SUS, caderneta de vacina, receitas e exames. Fica guardada no celular. | Transforma uma dica da cartilha em uma ação. ⚠ A lista exata está marcada [REVISAR] na cartilha. | ●● | P (A?) |
 | I5 ✔ | **Teste melhor:** perguntas em ordem sorteada; no fim, "Reveja o que você errou", com a explicação de cada erro; jogar de novo mostra cartões em outra ordem. | Dá vontade de jogar de novo e ensina mais com os erros. | ●● | P |
 | I6 | **Mais perguntas no teste.** Hoje são 8 mitos e 8 casos. Exemplos de temas: direitos, nome social, prontuário, CAPS, vacinas. | Mais conteúdo para quem gosta do jogo. Os textos saem da cartilha. | ●● | P (A?) |
-| I7 | **Teste do AVC interativo:** três cartões grandes ("Sorria", "Levante os braços", "Repita uma frase") e, no fim, o botão de ligar 192. | Prático numa hora de nervoso. ⚠ Depende de os autores indicarem a fonte do teste em 3 passos (hoje está [REVISAR]). | ●● | P (A?) |
+| I7 ✔ | **Teste do AVC interativo:** três cartões grandes ("Sorria", "Levante os braços", "Repita uma frase") e, no fim, o botão de ligar 192. | Prático numa hora de nervoso. ⚠ Depende de os autores indicarem a fonte do teste em 3 passos (hoje está [REVISAR]). | ●● | P (A?) |
 | I8 ✔ | **Leitura automática no "Pra onde eu vou?":** uma opção no painel de acessibilidade para cada pergunta ser lida sozinha quando aparece. | Para quem não lê bem. Hoje é preciso tocar em "Ouvir" em cada tela. | ●● | P |
 
 ## 2. Estética
@@ -74,6 +74,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 3. ✔ **Pacote 3: deixar mais bonito e gostoso de usar.** E2 (direitos em grupos), E4 (resultado mais visual), I5 (teste melhor) e E6.
 4. ✔ **Pacote 4: maior.** E1 (modo escuro), F3 (busca geral) e F2 (cartão de bolso).
 5. ✔ **Itens menores (5 dez. 2026):** F5, I8, E3, E5 e O2. Ficaram de fora O4 e O5, de ganho pequeno: precisam de ferramentas (esbuild, fonttools) que não pude instalar nesta sessão.
-6. **Com os autores:** I4, I6, I7, F6 (C3 e C4), F7 e O6.
+6. ✔ **I7 em rascunho (5 dez. 2026):** o teste do AVC interativo usa só o texto da seção 5 da cartilha e mostra o [REVISAR] da fonte. Se os autores retirarem o teste da cartilha, ele some do site sozinho.
+7. **Com os autores:** I4, I6, F6 (C3 e C4), F7 e O6.
 
 Nenhum item muda o conteúdo médico. Os que usam texto novo estão marcados com **A?** e só entram depois da revisão dos autores.

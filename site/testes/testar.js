@@ -113,6 +113,27 @@ function servidor() {
   await p.click(".suas-respostas li:first-child a");
   await p.waitForTimeout(150);
   ok(p.url().endsWith("#p-" + roteiro.perguntas[0].id), "\"Mudar\" volta para a pergunta");
+  if (roteiro.testeAvc) {
+    // Teste rápido do AVC: "Não" em todos os passos chega ao fim; "Sim" em um passo leva ao 192.
+    await p.goto(BASE + "pra-onde.html#p-avc");
+    await p.waitForTimeout(150);
+    await p.click(".link-teste-avc");
+    for (let k = 0; k < roteiro.testeAvc.passos.length; k++) {
+      await p.waitForTimeout(150);
+      await p.click(".respostas .nao");
+    }
+    await p.waitForTimeout(150);
+    ok(p.url().endsWith("#avc-fim"), "teste do AVC: \"Não\" em todos os passos chega ao fim");
+    await p.goto(BASE + "pra-onde.html#avc-1");
+    await p.waitForTimeout(500);
+    await p.addScriptTag({ path: AXE });
+    const r = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations
+      .map((v) => v.id + " (" + v.nodes.map((n) => n.target.join(" ")).join(" | ") + ")"));
+    ok(r.length === 0, "teste do AVC sem erro de acessibilidade" + (r.length ? ": " + r.join(", ") : ""));
+    await p.click(".respostas .sim");
+    await p.waitForTimeout(150);
+    ok(p.url().endsWith("#r-samu"), "teste do AVC: \"Sim\" leva ao resultado do 192");
+  }
   for (const id of Object.keys(roteiro.resultados)) {
     await p.goto(BASE + "pra-onde.html#r-" + id);
     await p.waitForTimeout(150);

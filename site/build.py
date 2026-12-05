@@ -804,6 +804,32 @@ def marcar_pagina(pagina, usadas_na_pagina):
     return pagina[:ini] + "".join(pedacos) + pagina[fim:]
 
 
+def ler_teste_avc(md):
+    """Teste rápido do AVC (seção 5 da cartilha), para a versão interativa do "Pra onde eu vou?".
+    Usa só o texto da cartilha: a lista dos 3 passos, a frase seguinte e a marca [REVISAR] logo depois."""
+    linhas = secoes_md(md).get("5", ("", []))[1]
+    ini = next((i for i, l in enumerate(linhas) if "Teste rápido do AVC" in l), None)
+    if ini is None:
+        print("Atenção: não achei o 'Teste rápido do AVC' na seção 5. O teste interativo ficou de fora.")
+        return None
+    passos, depois = [], []
+    for l in linhas[ini + 1:]:
+        t = l.strip()
+        m = re.match(r"^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$", t)
+        if m:
+            passos.append({"acao": inline(m.group(1).rstrip(".")), "pergunta": inline(m.group(2))})
+        elif t and passos:
+            depois.append(t)
+            if len(depois) == 2 or t.startswith("#"):
+                break
+    if len(passos) < 2 or not depois:
+        print("Atenção: o 'Teste rápido do AVC' mudou de formato. O teste interativo ficou de fora.")
+        return None
+    pede = re.sub(r"^\*\*Teste rápido do AVC\.\*\*\s*", "", linhas[ini].strip())
+    revisar = depois[1] if len(depois) > 1 and depois[1].startswith("[REVISAR") else ""
+    return {"pede": inline(pede), "passos": passos, "fim": inline(depois[0]), "revisar": inline(revisar) if revisar else ""}
+
+
 def marcar_roteiro(roteiro):
     """Pra onde eu vou?: marca as palavras em cada pergunta e em cada resultado (o texto vai em JSON)."""
     todas = set()
@@ -945,6 +971,7 @@ def main():
 
     roteiro_md = aplicar_contatos(ROTEIRO.read_text(encoding="utf-8"), "pra-onde-eu-vou.md", contatos)
     roteiro = ler_roteiro(roteiro_md)
+    roteiro["testeAvc"] = ler_teste_avc(md)
     usadas_roteiro = marcar_roteiro(roteiro)
     dados = json.dumps(roteiro, ensure_ascii=False).replace("</", "<\\/")
     pra_onde = TEMPLATE_PRA_ONDE.read_text(encoding="utf-8").replace("{{roteiro}}", dados)

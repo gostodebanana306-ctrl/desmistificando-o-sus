@@ -116,7 +116,48 @@
       '<a class="botao sim" href="#r-' + p.sim + '">Sim</a>' +
       '<a class="botao nao" href="' + proximo + '">Não</a>' +
       "</div>" +
+      (p.id === "avc" && dados.testeAvc ? '<a class="botao-texto link-teste-avc" href="#avc-1">Não tem certeza? Faça o teste rápido do AVC ›</a>' : "") +
       '<a class="botao-texto" href="' + anterior + '">‹ Voltar</a>' +
+      "</section>";
+  }
+
+  // ---------- teste rápido do AVC (I7) ----------
+  // Texto da seção 5 da cartilha (build.py: ler_teste_avc). Endereços #avc-1, #avc-2... e #avc-fim.
+  // "Sim" (deu errado) leva ao resultado do 192; "Não" passa ao próximo passo.
+  var ICONES_AVC = [
+    '<circle cx="32" cy="32" r="26" fill="#C68B59"/><circle cx="23" cy="27" r="3.2" fill="#18212f"/><circle cx="41" cy="27" r="3.2" fill="#18212f"/><path d="M20 38 q12 11 24 0" stroke="#18212f" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+    '<circle cx="32" cy="17" r="8" fill="#C68B59"/><rect x="24" y="27" width="16" height="26" rx="8" fill="#E63946"/><path d="M25 31 L12 10 M39 31 L52 10" stroke="#C68B59" stroke-width="6" stroke-linecap="round"/>',
+    '<path d="M8 14a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H28l-12 12V44h0a8 8 0 0 1-8-8z" fill="#0055A5"/><path d="M18 22h28M18 31h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+  ];
+  function telaAvc(k) {
+    var t = dados.testeAvc, passo = t.passos[k], total = t.passos.length;
+    var proximo = k + 1 < total ? "#avc-" + (k + 2) : "#avc-fim";
+    var anterior = k === 0 ? "#p-avc" : "#avc-" + k;
+    return '<section class="tela tela-pergunta alerta tela-avc">' +
+      '<div class="progresso" role="progressbar" aria-valuemin="1" aria-valuemax="' + total + '" aria-valuenow="' + (k + 1) + '" aria-label="Passo ' + (k + 1) + " de " + total + '">' +
+      '<span style="width:' + Math.round(((k + 1) / total) * 100) + '%"></span></div>' +
+      '<p class="etapa"><span class="selo-alerta">Teste rápido do AVC</span> <span class="contador">' + (k + 1) + "/" + total + "</span>" + ouvir() + "</p>" +
+      (ICONES_AVC[k] ? '<svg class="ico-avc" viewBox="0 0 64 64" aria-hidden="true">' + ICONES_AVC[k] + "</svg>" : "") +
+      '<p class="pede-avc">' + t.pede + "</p>" +
+      '<h2 tabindex="-1">' + passo.acao + ".</h2>" +
+      '<p class="pergunta-avc">' + passo.pergunta + "</p>" +
+      (k === 0 && t.revisar ? '<p class="fonte-tela">' + t.revisar + "</p>" : "") +
+      '<div class="respostas">' +
+      '<a class="botao sim" href="#r-samu">Sim</a>' +
+      '<a class="botao nao" href="' + proximo + '">Não</a>' +
+      "</div>" +
+      '<a class="botao-texto" href="' + anterior + '">‹ Voltar</a>' +
+      "</section>";
+  }
+  function telaAvcFim() {
+    var t = dados.testeAvc;
+    return '<section class="tela tela-pergunta alerta tela-avc">' +
+      '<p class="etapa"><span class="selo-alerta">Teste rápido do AVC</span>' + ouvir() + "</p>" +
+      '<h2 tabindex="-1">Nenhum dos ' + t.passos.length + " passos deu errado.</h2>" +
+      "<p>" + t.fim + "</p>" +
+      (t.revisar ? '<p class="fonte-tela">' + t.revisar + "</p>" : "") +
+      '<a class="botao grande" href="#p-avc">Voltar às perguntas</a>' +
+      '<a class="botao ligar-avc" href="tel:192">Ligar 192</a>' +
       "</section>";
   }
 
@@ -127,7 +168,9 @@
   main.addEventListener("click", function (ev) {
     var a = ev.target.closest(".respostas a");
     if (!a) return;
-    var i = indice(decodeURIComponent(location.hash.slice(3)));
+    var atual = decodeURIComponent(location.hash.slice(1));
+    // No teste do AVC, a resposta conta como a da pergunta "avc".
+    var i = indice(atual.indexOf("avc-") === 0 ? "avc" : atual.slice(2));
     try { sessionStorage.setItem(CHAVE, JSON.stringify({ i: i, sim: a.classList.contains("sim") })); } catch (e) {}
   });
 
@@ -215,6 +258,7 @@
   function ordem(h) {
     if (h.indexOf("p-") === 0) return indice(h.slice(2)) + 1;
     if (h.indexOf("r-") === 0) return 100;
+    if (h.indexOf("avc-") === 0) return indice("avc") + 1 + (h === "avc-fim" ? 0.9 : parseInt(h.slice(4), 10) / 10);
     return 0;
   }
 
@@ -223,6 +267,10 @@
     var html, porta = null;
     if (h.indexOf("p-") === 0 && indice(h.slice(2)) >= 0) {
       html = telaPergunta(indice(h.slice(2)));
+    } else if (dados.testeAvc && /^avc-\d+$/.test(h) && dados.testeAvc.passos[parseInt(h.slice(4), 10) - 1]) {
+      html = telaAvc(parseInt(h.slice(4), 10) - 1);
+    } else if (dados.testeAvc && h === "avc-fim") {
+      html = telaAvcFim();
     } else if (h.indexOf("r-") === 0 && resultados[h.slice(2)]) {
       html = telaResultado(h.slice(2));
       porta = resultados[h.slice(2)].porta;
