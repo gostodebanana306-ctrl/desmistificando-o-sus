@@ -9,6 +9,8 @@ Gera:
     site/cartilha.html  cartilha completa em texto (de site/template-cartilha.html)
     site/pra-onde.html  "Pra onde eu vou?" (de conteudo/pra-onde-eu-vou.md
                         e site/template-pra-onde.html)
+    site/conheca.html   "Conheça o SUS" (seções 1 a 4 da cartilha
+                        e site/template-conheca.html)
 
 Não precisa instalar nada: usa só o Python padrão.
 O texto da cartilha fica SEMPRE em conteudo/cartilha.md.
@@ -46,8 +48,14 @@ def fontes(m, ref=""):
     return f'<span class="fonte">(Fonte: {links})</span>'
 
 
-def inline(texto, ref=""):
-    """ref: página das referências (vazio = a mesma página)."""
+# Página onde ficam as referências. Vazio = a mesma página (cartilha.html).
+REF_ATUAL = ""
+
+
+def inline(texto, ref=None):
+    """ref: página das referências (None = REF_ATUAL)."""
+    if ref is None:
+        ref = REF_ATUAL
     t = html.escape(texto, quote=False)
     # links
     t = re.sub(r"(https?://[^\s<]+[^\s<.,;:)])", r'<a href="\1">\1</a>', t)
@@ -314,6 +322,80 @@ def ler_roteiro(md):
     return {"perguntas": perguntas, "resultados": resultados}
 
 
+
+# ---------- "Conheça o SUS" (gerado das seções 1 a 4 da cartilha) ----------
+
+def secoes_md(md):
+    """Divide a cartilha em {número: (título, linhas)} pelos títulos '## N. ...'."""
+    secoes, atual = {}, None
+    for linha in md.splitlines():
+        m = re.match(r"^##\s+(\d+)\.\s+(.*)$", linha.strip())
+        if m:
+            atual = m.group(1)
+            secoes[atual] = (f"{m.group(1)}. {m.group(2)}", [])
+        elif linha.strip().startswith("## "):
+            atual = None
+        elif atual:
+            secoes[atual][1].append(linha)
+    return secoes
+
+
+def tabela_niveis(linhas):
+    """Lê a tabela da seção 1: | Degrau | Nome | Onde fica | Para quê |."""
+    linhas_tab = [l for l in linhas if l.strip().startswith("|")]
+    if len(linhas_tab) < 5:
+        sys.exit("Erro: a seção 1 da cartilha precisa da tabela com os três degraus")
+    niveis = []
+    for l in linhas_tab[2:5]:
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        niveis.append({"degrau": c[0], "nome": c[1], "onde": c[2], "praque": c[3]})
+    return niveis
+
+
+def gerar_conheca(md, sumario):
+    global REF_ATUAL
+    REF_ATUAL = "cartilha.html"
+    try:
+        secoes = secoes_md(md)
+        for n in "1234":
+            if n not in secoes:
+                sys.exit(f"Erro: 'Conheça o SUS' precisa da seção '## {n}. ...' na cartilha")
+        niveis = tabela_niveis(secoes["1"][1])
+
+        # introdução: seção 1 até "### Como o SUS se organiza"
+        linhas1 = secoes["1"][1]
+        corte = next((i for i, l in enumerate(linhas1) if l.strip().startswith("### Como")), len(linhas1))
+        intro = blocos(linhas1[:corte], [])
+        urg = next((l.strip() for l in linhas1 if "urgência" in l and "emergência" in l), "")
+        urg = re.sub(r"^Além disso,\s*(\w)", lambda m: m.group(1).upper(), urg)
+        urgencia = f"<p>{inline(urg)}</p>" if urg else ""
+
+        andares, paineis = [], []
+        for i, nv in enumerate(niveis, 1):
+            titulo, linhas = secoes[str(i + 1)]
+            corpo = blocos(linhas, [])
+            ancora = next((ident for ident, t in sumario if t.startswith(f"{i + 1}.")), "")
+            andares.append(
+                f'<a class="andar andar-{i}" href="#andar-{i}" aria-haspopup="dialog">'
+                f'<span class="andar-num">{html.escape(nv["degrau"])} andar</span>'
+                f'<strong>{inline(nv["nome"])}</strong>'
+                f'<span class="andar-onde">{inline(nv["onde"])}</span>'
+                f'<span class="janelas" aria-hidden="true"><i></i><i></i><i></i></span></a>')
+            paineis.append(
+                f'<dialog class="painel andar-{i}" id="painel-{i}" aria-labelledby="titulo-painel-{i}">'
+                f'<div class="painel-topo"><span class="andar-num">{html.escape(nv["degrau"])} andar · {inline(nv["praque"])}</span>'
+                f'<h2 id="titulo-painel-{i}">{inline(titulo.split(". ", 1)[1])}</h2>'
+                f'<button class="fechar" type="button" aria-label="Fechar">×</button></div>'
+                f'<div class="painel-corpo leitura">{corpo}'
+                f'<a class="botao-texto" href="cartilha.html#{ancora}">Ler esta parte na cartilha</a></div>'
+                f'</dialog>')
+        andares.reverse()  # o 3º andar fica em cima
+        return {"intro": intro, "urgencia": urgencia,
+                "andares": "\n".join(andares), "paineis": "\n".join(paineis)}
+    finally:
+        REF_ATUAL = ""
+
+
 def trocar_secoes(pagina, sumario):
     """Troca {{secao:N}} pelo id da seção cujo título começa com "N."."""
     ids = {}
@@ -346,12 +428,18 @@ def main():
     pra_onde = TEMPLATE_PRA_ONDE.read_text(encoding="utf-8").replace("{{roteiro}}", dados)
     (SITE / "pra-onde.html").write_text(trocar_secoes(pra_onde, sumario), encoding="utf-8")
 
+    partes = gerar_conheca(md, sumario)
+    conheca = (SITE / "template-conheca.html").read_text(encoding="utf-8")
+    for chave, valor in partes.items():
+        conheca = conheca.replace("{{" + chave + "}}", valor)
+    (SITE / "conheca.html").write_text(trocar_secoes(conheca, sumario), encoding="utf-8")
+
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
 
     revisar = len(re.findall(r"\[REVISAR", md + roteiro_md))
     local = (md + roteiro_md).count("[TELEFONE LOCAL]")
-    print("Gerado: site/index.html, site/cartilha.html e site/pra-onde.html")
+    print("Gerado: site/index.html, cartilha.html, pra-onde.html e conheca.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
     if "RASCUNHO" in md or "RASCUNHO" in roteiro_md:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não publicar.")

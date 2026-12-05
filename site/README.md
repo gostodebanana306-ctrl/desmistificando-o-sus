@@ -2,7 +2,7 @@
 
 Cartilha interativa "Desmistificando o SUS", com cara de aplicativo e feita primeiro para o celular. O plano completo está em `PLANO_SITE.md`. A identidade visual segue `videos/GUIA_DE_ESTILO.md`.
 
-**Etapa atual: 2 de 6.** Prontas: identidade visual, tela inicial e "Pra onde eu vou?". "Conheça o SUS" ainda leva para a cartilha em texto.
+**Etapa atual: 3 de 6.** Prontas: identidade visual, tela inicial, "Pra onde eu vou?" e "Conheça o SUS".
 
 ## Como editar o texto
 
@@ -32,11 +32,15 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite `in
 | `conteudo/pra-onde-eu-vou.md` | Perguntas e resultados de "Pra onde eu vou?" |
 | `site/template-pra-onde.html` | Página de "Pra onde eu vou?" |
 | `site/pra-onde.js` | Mostra uma pergunta por tela e o resultado com a porta que abre |
+| `site/template-conheca.html` | "Conheça o SUS": prédio de três andares, caminho e urgência |
+| `site/conheca.js` | Abre o painel de cada andar |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
 | `site/app.js` | Interações: porta que abre ao tocar |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
 | `site/build.py` | Junta tudo e gera `index.html`, `cartilha.html` e `pra-onde.html`. Avisa se o roteiro tiver erro |
 | `.github/workflows/pages.yml` | Gera e publica no GitHub Pages a cada mudança |
+
+"Conheça o SUS" não tem arquivo próprio: ele usa as seções 1 a 4 da `cartilha.md`. Os nomes dos andares vêm da tabela da seção 1, e o texto de cada andar vem das seções 2, 3 e 4.
 
 Nos templates, `{{secao:2}}` vira o endereço da seção `## 2. ...` da cartilha. Assim, se o título da seção mudar, os links das portas continuam funcionando.
 
