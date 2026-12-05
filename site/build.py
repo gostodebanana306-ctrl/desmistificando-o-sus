@@ -604,6 +604,46 @@ def avisar_palavras(textos):
         print("\n".join(achados))
 
 
+def gerar_palavras(md):
+    """Palavras do SUS (conteudo/palavras.md): um cartão por palavra, com link para a seção da cartilha."""
+    global REF_ATUAL
+    REF_ATUAL = "cartilha.html"
+    itens, atual = [], None
+    for n, linha in enumerate(md.splitlines(), 1):
+        l = linha.strip()
+        if l.startswith(">") or not l or l.startswith("# "):
+            continue
+        if l.startswith("### "):
+            nomes = [x.strip() for x in l[4:].split("|")]
+            atual = {"nomes": nomes, "texto": [], "secao": None, "busca": "", "linha": n}
+            itens.append(atual)
+        elif atual is None:
+            continue
+        elif l.startswith("Seção:"):
+            atual["secao"] = l.split(":", 1)[1].strip()
+        elif l.startswith("Busca:"):
+            atual["busca"] = l.split(":", 1)[1].strip()
+        else:
+            atual["texto"].append(l)
+    html_itens = []
+    for it in itens:
+        if not it["texto"] or not it["secao"]:
+            sys.exit(f"Erro em palavras.md, linha {it['linha']}: a palavra '{it['nomes'][0]}' precisa de explicação e da linha 'Seção: N'")
+        nome = it["nomes"][0]
+        ident = "palavra-" + re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", nome.lower()).encode("ascii", "ignore").decode()).strip("-")
+        outros = ""
+        if len(it["nomes"]) > 1:
+            outros = '<span class="outros-nomes">Também chamado: ' + ", ".join(html.escape(x) for x in it["nomes"][1:]) + "</span>"
+        busca = html.escape(" ".join(it["nomes"]) + " " + it["busca"], quote=True)
+        html_itens.append(
+            f'      <li class="palavra" id="{ident}" data-busca="{busca}">'
+            f"<h3>{html.escape(nome)}</h3>{outros}"
+            f"<p>{inline(' '.join(it['texto']))}</p>"
+            f'<a class="ler-cartilha" href="cartilha.html#{{{{secao:{it["secao"]}}}}}">Ler na cartilha ›</a></li>'
+        )
+    return "\n".join(html_itens), len(itens)
+
+
 def trocar_secoes(pagina, sumario):
     """Troca {{secao:N}} pelo id da seção cujo título começa com "N."."""
     ids = {}
@@ -625,7 +665,7 @@ def trocar_secoes(pagina, sumario):
 # Endereço do site publicado. Usado na prévia do link (WhatsApp, redes sociais),
 # que precisa de endereço completo para achar a imagem.
 SITE_URL = "https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/"
-PAGINAS = ["index", "cartilha", "pra-onde", "conheca", "teste", "direitos", "sobre"]
+PAGINAS = ["index", "cartilha", "pra-onde", "conheca", "teste", "direitos", "sobre", "palavras"]
 
 
 def meta_compartilhar(nome):
@@ -690,6 +730,11 @@ def main():
 
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
+    palavras_md = (RAIZ / "conteudo" / "palavras.md").read_text(encoding="utf-8")
+    lista_palavras, total_palavras = gerar_palavras(palavras_md)
+    pagina = (SITE / "template-palavras.html").read_text(encoding="utf-8").replace("{{palavras}}", lista_palavras)
+    (SITE / "palavras.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
+
     for nome in PAGINAS:
         meta_compartilhar(nome)
 
@@ -698,12 +743,13 @@ def main():
     nao_achou = (SITE / "template-404.html").read_text(encoding="utf-8").replace("{{base}}", base)
     (SITE / "404.html").write_text(trocar_secoes(nao_achou, sumario), encoding="utf-8")
 
-    todos = md + roteiro_md + teste_md
+    todos = md + roteiro_md + teste_md + palavras_md
     revisar = len(re.findall(r"\[REVISAR", todos))
     local = todos.count("[TELEFONE LOCAL]")
-    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html, sobre.html e 404.html")
+    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html, sobre.html, palavras.html e 404.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
-    avisar_palavras([("cartilha.md", md), ("pra-onde-eu-vou.md", roteiro_md), ("teste.md", teste_md)])
+    print(f"Palavras do SUS: {total_palavras}")
+    avisar_palavras([("cartilha.md", md), ("pra-onde-eu-vou.md", roteiro_md), ("teste.md", teste_md), ("palavras.md", palavras_md)])
     if "RASCUNHO" in todos:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não publicar.")
 

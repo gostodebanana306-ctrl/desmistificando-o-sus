@@ -2,7 +2,7 @@
 
 Cartilha interativa "Desmistificando o SUS", com cara de aplicativo e feita primeiro para o celular. O plano completo está em `PLANO_SITE.md`. A identidade visual segue `videos/GUIA_DE_ESTILO.md`.
 
-**Etapa atual: 5 de 6.** Prontas: identidade visual, tela inicial, "Pra onde eu vou?", "Conheça o SUS", "Teste seus conhecimentos", "Seus direitos", "Sobre o projeto", acessibilidade e modo sem internet. Falta a etapa 6: a revisão dos autores.
+**Etapa atual: 5 de 6.** Prontas: identidade visual, tela inicial, "Pra onde eu vou?", "Conheça o SUS", "Teste seus conhecimentos", "Seus direitos", "Palavras do SUS", "Sobre o projeto", acessibilidade e modo sem internet. Falta a etapa 6: a revisão dos autores.
 
 ## Como editar o texto
 
@@ -11,6 +11,7 @@ O texto **não** é escrito aqui. Ele vem de `conteudo/`:
 - `conteudo/cartilha.md`: a cartilha completa.
 - `conteudo/pra-onde-eu-vou.md`: as perguntas e os resultados de "Pra onde eu vou?". O começo do arquivo explica como editar.
 - `conteudo/teste.md`: os cartões de "Mito ou verdade" e os casos de "Você decide". O começo do arquivo explica como editar.
+- `conteudo/palavras.md`: as "Palavras do SUS" (pequeno dicionário). Cada explicação vem da cartilha; se ela mudar na cartilha, mude aqui também.
 - `conteudo/contatos.md`: os telefones e endereços de Vitória. Nos textos, eles aparecem como `{{contato:nome}}`. Quando um número for confirmado, mude só neste arquivo.
 
 1. Edite o arquivo em `conteudo/` (pode ser pelo próprio GitHub).
@@ -44,6 +45,7 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os 
 | `site/sw.js` e `site/manifest.webmanifest` | Deixam instalar o site como aplicativo e abrir sem internet |
 | `site/icones/` | Ícone do aplicativo |
 | `site/compartilhar.jpg` | Imagem que aparece quando alguém manda o link no WhatsApp. Para refazer: `node site/ferramentas/gerar-imagem.js` (desenho em `site/ferramentas/imagem-compartilhar.html`) |
+| `site/template-palavras.html` e `site/palavras.js` | "Palavras do SUS": a lista vem de `conteudo/palavras.md`, e a busca acha a palavra mesmo sem acento |
 | `site/template-404.html` | Página de endereço errado ("Esta porta não existe"). O `build.py` gera o `404.html` |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
 | `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, botões de ouvir e de compartilhar, modo sem internet e contador de visitas (GoatCounter) |

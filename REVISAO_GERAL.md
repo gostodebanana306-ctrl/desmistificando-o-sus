@@ -76,7 +76,7 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 
 ## C. Funcionalidades novas
 
-> **Feito em 5 dez. 2026: C1, C2, C5, C6, C9, C10 e C12** (e C8, junto com o grupo A). Faltam C3, C4 e C11, que dependem da decisão dos autores, e C7.
+> **Feito em 5 dez. 2026: C1, C2, C5, C6, C7, C9, C10 e C12** (e C8, junto com o grupo A). Faltam C3, C4 e C11, que dependem da decisão dos autores. Em C7, as 36 palavras de `conteudo/palavras.md` usam só explicações que já estão na cartilha, com as mesmas fontes e marcas `[REVISAR]`; os autores precisam revisar.
 
 | # | Ideia | Para quê | Quem | Esforço |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 | C4 | **"Esta página ajudou? Sim / Não"**, anônimo | avaliação simples da clareza. ⚠ É consulta a pessoas: falar com o CEP antes (ver `PROXIMOS_PASSOS.md`) | A decide, C faz | ● |
 | C5 | ✔ **Botão de ouvir em cada pergunta e em cada resultado** de "Pra onde eu vou?" (ícone de alto-falante ao lado) | ajuda quem lê com dificuldade, justamente no momento da dúvida | C | ● |
 | C6 | ✔ **"Como chegar"** no resultado UPA ou postinho: abre o mapa do celular buscando "UPA 24h perto de mim" ou "Unidade Básica de Saúde perto de mim" | a pessoa sai do resultado já com o caminho. Não inventa endereço: é uma busca no mapa | C | ● |
-| C7 | **Página "Palavras do SUS"** (glossário, item B3), com busca | consulta rápida; serve também para o impresso | C escreve a partir da cartilha, A revisa | ●● |
+| C7 | ✔ **Página "Palavras do SUS"** (glossário, item B3), com busca | consulta rápida; serve também para o impresso | C escreve a partir da cartilha, A revisa | ●● |
 | C8 | ✔ **"Atualizado em" (data)** no rodapé de todas as páginas, gerado automaticamente | material de saúde precisa mostrar se está atualizado | C | ● |
 | C9 | ✔ **Versão para computador**: hoje é uma coluna de celular no meio da tela. Em telas largas, ilustração à esquerda e botões à direita; no computador, o 192 mostra "Ligue 192 do seu telefone" em vez de tentar ligar | apresentações na banca, em eventos e em computadores das UBS | C | ●● |
 | C10 | ✔ **Página de "não encontrado" (404)** com o visual do site e o botão de voltar ao início | hoje um link errado mostra a página padrão do GitHub | C | ● |

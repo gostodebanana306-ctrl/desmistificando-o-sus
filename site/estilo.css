@@ -255,6 +255,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.15; le
 }
 
 .sumario { margin: 0 0 1rem; }
+.link-palavras { display: block; margin-top: 0.6rem; padding: 0.7rem 1rem; border-radius: var(--raio-p); background: var(--azul-claro); text-decoration: none; font-weight: 700; }
 .sumario details { background: var(--cartao); border-radius: var(--raio-p); box-shadow: var(--sombra); padding: 0.8rem 1.1rem; }
 .sumario summary { cursor: pointer; font-family: var(--titulo); font-weight: 800; font-size: 1.15rem; color: var(--azul-texto); }
 .sumario ol { list-style: none; padding: 0; margin: 0.5rem 0 0.2rem; }
@@ -432,7 +433,7 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 .sobre .referencias li { word-break: break-word; margin-bottom: 0.6rem; }
 
 /* links da tela inicial */
-.mais-links { list-style: none; margin: 0.4rem 0.75rem 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.mais-links { list-style: none; margin: 0.4rem 0.75rem 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
 .mais-links a {
   display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center;
   padding: 0.8rem 0.3rem; border-radius: 18px; background: var(--cartao); box-shadow: var(--sombra);
@@ -547,6 +548,25 @@ button.botao-texto { width: 100%; border: 0; background: none; font: inherit; fo
 }
 .nav-emergencia .emergencia { position: static; transform: none; pointer-events: auto; }
 
+/* ---------- Palavras do SUS ---------- */
+.busca { margin-top: 0.9rem; }
+.busca label { display: block; font-weight: 800; margin-bottom: 0.3rem; }
+.busca input {
+  width: 100%; min-height: 54px; padding: 0.6rem 1rem 0.6rem 2.8rem; border-radius: 16px;
+  border: 2px solid var(--azul); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%230055A5' stroke-width='2.6'/%3E%3Cpath d='M15.5 15.5L21 21' stroke='%230055A5' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0.9rem center / 22px;
+  font: inherit; font-size: 1.1rem; color: var(--texto);
+}
+.contagem { margin: 0.5rem 0 0; color: var(--suave); font-size: 0.95rem; font-weight: 700; }
+.lista-palavras { list-style: none; margin: 0; padding: 0 0.75rem; display: grid; gap: 0.7rem; }
+.palavra { background: var(--cartao); border-radius: var(--raio-p); box-shadow: var(--sombra); padding: 0.9rem 1.1rem 0.8rem; border-left: 6px solid var(--azul); }
+.palavra:nth-child(3n+2) { border-left-color: var(--verde); }
+.palavra:nth-child(3n) { border-left-color: var(--amarelo); }
+.palavra h3 { margin: 0; font-size: 1.35rem; color: var(--azul-texto); }
+.outros-nomes { display: block; font-size: 0.9rem; font-weight: 700; color: var(--suave); }
+.palavra p { margin: 0.35rem 0 0.2rem; }
+.ler-cartilha { display: inline-block; padding: 0.4rem 0; font-weight: 800; text-decoration: none; }
+.palavras .sem-resultado { margin: 0 0.75rem; }
+
 /* ---------- troca de tela: a nova tela entra deslizando ---------- */
 .tela.entra-dir { animation: entra-dir 0.32s ease-out both; }
 .tela.entra-esq { animation: entra-esq 0.32s ease-out both; }
@@ -582,7 +602,7 @@ button.botao-texto { width: 100%; border: 0; background: none; font: inherit; fo
 }
 
 @media print {
-  .emergencia, .nav-emergencia, .barra, .sumario, .pular, .botao-acess, .painel-acess, [vw] { display: none !important; }
+  .emergencia, .nav-emergencia, .barra, .sumario, .busca, .pular, .botao-acess, .painel-acess, [vw] { display: none !important; }
   .app { box-shadow: none; max-width: none; }
   .secao { box-shadow: none; }
 }
