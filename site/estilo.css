@@ -405,13 +405,36 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 .topo-pagina { text-align: center; }
 .ilustra-direitos { width: 110px; height: 110px; display: block; margin: 0 auto 0.4rem; }
 .titulo-lista { font-size: 1.45rem; margin: 0.6rem 0.4rem -0.2rem; color: var(--azul-texto); }
-.lista-direitos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-.direito {
-  display: flex; gap: 0.8rem; align-items: flex-start;
-  background: var(--cartao); border-radius: 20px; box-shadow: var(--sombra); padding: 0.9rem 1rem;
+.cabeca-lista { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin: 0.6rem 0.4rem -0.2rem; }
+.cabeca-lista .titulo-lista { margin: 0; }
+.abrir-todos {
+  font: inherit; font-weight: 800; font-size: 0.95rem; min-height: 44px; padding: 0.4rem 1rem; cursor: pointer;
+  border: 2px solid var(--azul); border-radius: 999px; background: var(--cartao); color: var(--azul-texto);
 }
-.direito > div > strong { display: block; font-family: var(--titulo); font-weight: 800; font-size: 1.2rem; line-height: 1.2; color: var(--texto); }
-.direito p { margin: 0.25rem 0 0; color: var(--suave); line-height: 1.45; font-size: 1rem; }
+.dica-lista { margin: -0.3rem 0.4rem 0; color: var(--suave); font-size: 0.95rem; }
+.grupo-direitos h3 {
+  display: flex; align-items: center; gap: 0.55rem; margin: 0.3rem 0.4rem 0.55rem;
+  font-family: var(--titulo); font-size: 1.3rem; color: var(--texto);
+}
+.ico-grupo svg { width: 40px; height: 40px; display: block; }
+.lista-direitos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.direito { background: var(--cartao); border-radius: 20px; box-shadow: var(--sombra); }
+.direito summary, .direito .sem-mais {
+  display: flex; gap: 0.8rem; align-items: center; padding: 0.85rem 1rem; min-height: 44px;
+  list-style: none; cursor: pointer;
+}
+.direito .sem-mais { cursor: default; }
+.direito summary::-webkit-details-marker { display: none; }
+.direito summary::after {
+  content: ""; flex: none; margin-left: auto; width: 10px; height: 10px;
+  border: solid var(--azul-texto); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.25s;
+}
+.direito details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.direito strong { font-family: var(--titulo); font-weight: 800; font-size: 1.15rem; line-height: 1.2; color: var(--texto); }
+.direito p { margin: 0; padding: 0 1rem 1rem 3.95rem; color: var(--suave); line-height: 1.5; font-size: 1.02rem; }
+.direito details[open] p { animation: abrir-direito 0.25s ease-out; }
+@keyframes abrir-direito { from { opacity: 0; transform: translateY(-4px); } }
 .marca-ok {
   flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--verde-claro); position: relative; margin-top: 0.05rem;
 }
@@ -616,6 +639,15 @@ dialog.painel-secoes::backdrop { background: rgba(16, 42, 84, 0.45); }
 }
 .aviso-ligar strong { display: block; font-family: var(--titulo); font-size: 2.6rem; line-height: 1.1; color: #FFD43B; }
 
+/* ---------- teste: "Reveja o que você errou" ---------- */
+.reveja { margin: 0.8rem 0 1rem; text-align: left; border: 2px solid var(--linha); border-radius: 18px; background: var(--fundo); }
+.reveja summary { padding: 0.8rem 1rem; min-height: 44px; font-weight: 800; color: var(--azul-texto); cursor: pointer; }
+.reveja ol { margin: 0; padding: 0 0.8rem 0.8rem 2.2rem; }
+.reveja li { padding: 0.7rem 0 0.5rem; border-top: 1px solid var(--linha); }
+.reveja li p { margin: 0 0 0.35rem; line-height: 1.45; }
+.reveja .rev-texto { font-weight: 800; }
+.reveja .rev-certa strong { color: var(--verde-texto); }
+
 /* ---------- os 5 passos do encaminhamento (seção 3 e andar 2) ---------- */
 ol.passos-encaminhamento { list-style: none; margin: 1rem 0; padding: 0; counter-reset: passo; }
 .passos-encaminhamento li {
@@ -694,6 +726,8 @@ a.termo {
   text-decoration-thickness: 2px; text-underline-offset: 0.22em; cursor: help;
 }
 a.termo:hover { background: var(--azul-claro); border-radius: 4px; }
+.porta-samu .topo-resultado a.termo { text-decoration-color: currentColor; }
+.porta-samu .topo-resultado a.termo:hover { background: rgba(255, 255, 255, 0.2); }
 dialog.balao-palavra {
   width: min(92vw, 26rem); max-height: 80dvh; padding: 1rem 1.1rem 1.1rem;
   border: none; border-radius: 22px; background: var(--cartao); color: var(--texto);
@@ -854,7 +888,23 @@ dialog.balao-palavra::backdrop { background: rgba(16, 42, 84, 0.4); }
 .suas-respostas .mudar { font-weight: 800; color: var(--azul-texto); text-decoration: underline; font-size: 0.92rem; }
 
 .bloco { padding: 0.2rem 1.2rem 0.4rem; border-top: 1px solid var(--linha); }
-.bloco h3 { font-size: 1.2rem; margin: 1rem 0 0.5rem; color: var(--azul-texto); }
+.bloco h3 { font-size: 1.2rem; margin: 0; color: var(--azul-texto); flex: 1; min-width: 0; }
+.bloco-cabeca, details.bloco summary { display: flex; align-items: center; gap: 0.7rem; margin: 0.8rem 0 0.5rem; }
+.ico-bloco svg { width: 36px; height: 36px; display: block; flex: none; }
+details.bloco { padding-bottom: 0; }
+details.bloco summary { margin: 0; padding: 0.75rem 0; min-height: 44px; cursor: pointer; list-style: none; }
+details.bloco summary::-webkit-details-marker { display: none; }
+details.bloco summary::after {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 0.3rem;
+  border: solid var(--azul-texto); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.25s;
+}
+details.bloco[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.bloco-miolo { padding: 0 0 0.6rem; }
+details.bloco[open] .bloco-miolo { animation: abrir-direito 0.25s ease-out; }
+/* barra do topo com a cor da porta (Pra onde eu vou?) */
+.barra-samu .barra { background: rgba(253, 227, 229, 0.95); box-shadow: inset 0 -4px 0 #E63946; }
+.barra-upa .barra { background: rgba(255, 246, 209, 0.95); box-shadow: inset 0 -4px 0 #FFD43B; }
+.barra-ubs .barra { background: rgba(226, 246, 234, 0.95); box-shadow: inset 0 -4px 0 #00A859; }
 .fim-resultado { padding: 1rem 1.2rem 1.2rem; border-top: 1px solid var(--linha); }
 
 .botao.ligar-grande {

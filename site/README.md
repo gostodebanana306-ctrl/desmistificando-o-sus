@@ -143,6 +143,18 @@ Na tela inicial e nos resultados do postinho há o cartão **"Minha UBS"**. A pe
 
 A lista numerada da seção 3 ("Como chegar ao especialista: o encaminhamento") ganha um desenho em cada passo, na cartilha e no 2º andar do "Conheça o SUS". Cada passo acende quando aparece na tela. Os desenhos ficam em `ICONES_PASSOS`, no `build.py`, na ordem dos passos; se o número de passos mudar, o `build.py` avisa e mostra a lista sem desenho.
 
+## Seus direitos em grupos
+
+A página "Seus direitos" mostra os direitos da seção 7 em 4 grupos com ícone (Atendimento, Respeito, Informação e Remédios e documentos). Cada direito é um cartão que abre e fecha; o botão "Abrir todos" abre todos. O texto é o mesmo da cartilha. O grupo de cada direito sai das palavras do título, em `GRUPOS_DIREITOS` no `build.py`. Se um direito novo não couber em nenhum grupo, o `build.py` avisa.
+
+## Resultado do "Pra onde eu vou?"
+
+Os blocos do resultado (o que faz, o que levar, horário, onde fica...) têm ícone e abrem e fecham, com o primeiro aberto. No resultado do SAMU, tudo fica aberto: na emergência, nada para tocar. A barra do topo (e a cor do navegador no celular) fica vermelha no SAMU, amarela na UPA e verde no postinho. O botão Ouvir lê também os blocos fechados.
+
+## Teste
+
+Cada jogo sorteia uma ordem nova para os cartões e os casos. No fim, "Reveja o que você errou" mostra a explicação de cada erro.
+
 ## No computador
 
 - A tela inicial fica em duas colunas: o desenho à esquerda e os botões à direita. As outras páginas continuam numa coluna de celular, que é mais fácil de ler.

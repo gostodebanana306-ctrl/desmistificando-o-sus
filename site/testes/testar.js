@@ -114,6 +114,11 @@ function servidor() {
     await p.waitForTimeout(100);
   }
   ok((await p.$(".fim-teste .placar")) !== null, "Mito ou verdade vai até o fim");
+  {
+    // Sempre "Mito": erra todas as verdades. A revisão mostra uma explicação por erro.
+    const verdades = dados.mitos.filter((m) => m.resposta === "verdade").length;
+    ok((await p.$$(".reveja li")).length === verdades, "\"Reveja o que você errou\" mostra os " + verdades + " erros");
+  }
   await p.goto(BASE + "teste.html#casos");
   await p.waitForTimeout(300);
   // O jogo pode sortear a ordem: a resposta certa é lida do próprio caso na tela.

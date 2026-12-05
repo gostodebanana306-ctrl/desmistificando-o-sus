@@ -149,15 +149,39 @@
       "<ol>" + itens + "</ol></details>";
   }
 
+  // Ícone de cada bloco do resultado, pelo título (sem título conhecido: um "i").
+  var ICONES_BLOCO = [
+    [/levar/i, '<rect x="5" y="9" width="22" height="16" rx="3" fill="#0055A5"/><path d="M12 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#0055A5" stroke-width="2.4" fill="none"/><rect x="5" y="14" width="22" height="3" fill="#003a73"/>'],
+    [/hor[aá]rio/i, '<circle cx="16" cy="16" r="11" fill="#fff" stroke="#0055A5" stroke-width="2.6"/><path d="M16 9.5V16l4.5 3" stroke="#0055A5" stroke-width="2.6" fill="none" stroke-linecap="round"/>'],
+    [/onde fica/i, '<path d="M16 4a8 8 0 0 0-8 8c0 6 8 15 8 15s8-9 8-15a8 8 0 0 0-8-8z" fill="#E63946"/><circle cx="16" cy="12" r="3" fill="#fff"/>'],
+    [/piorar|aten[cç][aã]o/i, '<path d="M16 4 L29 27 H3 Z" fill="#FFD43B" stroke="#8a6a00" stroke-width="2" stroke-linejoin="round"/><rect x="14.6" y="12" width="2.8" height="8" rx="1.4" fill="#1a1a1a"/><circle cx="16" cy="23.3" r="1.6" fill="#1a1a1a"/>'],
+    [/atendido primeiro|fila/i, '<circle cx="8" cy="11" r="3.2" fill="#E63946"/><rect x="4.8" y="15" width="6.4" height="11" rx="3.2" fill="#E63946"/><circle cx="17" cy="11" r="3.2" fill="#0055A5"/><rect x="13.8" y="15" width="6.4" height="11" rx="3.2" fill="#0055A5"/><circle cx="26" cy="11" r="3.2" fill="#8FB8E3"/><rect x="22.8" y="15" width="6.4" height="11" rx="3.2" fill="#8FB8E3"/>'],
+    [/dica/i, '<path d="M16 4a8 8 0 0 0-5 14.3V22h10v-3.7A8 8 0 0 0 16 4z" fill="#FFD43B" stroke="#8a6a00" stroke-width="1.8"/><rect x="12" y="24" width="8" height="3" rx="1.5" fill="#8a6a00"/>'],
+    [/d[uú]vida/i, '<circle cx="16" cy="16" r="12" fill="#0055A5"/><text x="16" y="22" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="17" fill="#fff">?</text>'],
+    [/ligar|diga/i, '<path d="M9.6 14.8a13 13 0 0 0 5.7 5.7l1.9-1.9a.9.9 0 0 1 .9-.2 9.8 9.8 0 0 0 3.1.5.9.9 0 0 1 .9.9v3.1a.9.9 0 0 1-.9.9A14.6 14.6 0 0 1 6.6 9.2a.9.9 0 0 1 .9-.9h3a.9.9 0 0 1 .9.9c0 1.1.2 2.1.5 3.1a.9.9 0 0 1-.2.9z" fill="#E63946"/>'],
+    [/./, '<circle cx="16" cy="16" r="12" fill="#e3effa" stroke="#0055A5" stroke-width="2"/><circle cx="16" cy="10.5" r="1.9" fill="#0055A5"/><rect x="14.4" y="13.8" width="3.2" height="9" rx="1.6" fill="#0055A5"/>']
+  ];
+  function iconeBloco(titulo) {
+    var t = titulo.replace(/<[^>]+>/g, "");
+    for (var i = 0; i < ICONES_BLOCO.length; i++) {
+      if (ICONES_BLOCO[i][0].test(t)) return '<svg viewBox="0 0 32 32">' + ICONES_BLOCO[i][1] + "</svg>";
+    }
+    return "";
+  }
+
   function telaResultado(id) {
     var r = resultados[id];
     var desenho = r.porta === "samu" ? telefone() : predio(r.porta, id);
     var botao = r.botao
       ? '<a class="botao ligar-grande" href="tel:' + r.botao + '">Ligar ' + r.botao + " agora</a>"
       : "";
-    var blocos = r.blocos.map(function (b) {
-      return '<div class="bloco"><h3>' + b.titulo + "</h3>" + lista(b.itens) +
-        b.notas.map(function (n) { return "<p>" + n + "</p>"; }).join("") + "</div>";
+    // Emergência: tudo aberto (nada para tocar). Nos outros: cartões que abrem e fecham, o 1º aberto.
+    var blocos = r.blocos.map(function (b, k) {
+      var miolo = lista(b.itens) + b.notas.map(function (n) { return "<p>" + n + "</p>"; }).join("");
+      var cabeca = '<span class="ico-bloco" aria-hidden="true">' + iconeBloco(b.titulo) + "</span><h3>" + b.titulo + "</h3>";
+      if (r.porta === "samu") return '<div class="bloco"><div class="bloco-cabeca">' + cabeca + "</div>" + miolo + "</div>";
+      return '<details class="bloco"' + (k === 0 ? " open" : "") + "><summary>" + cabeca + "</summary>" +
+        '<div class="bloco-miolo">' + miolo + "</div></details>";
     }).join("");
     return '<section class="tela tela-resultado porta-' + r.porta + '">' +
       '<div class="topo-resultado">' + desenho +
@@ -203,6 +227,10 @@
     }
     ordemAnterior = agora;
     document.body.classList.toggle("modo-samu", porta === "samu");
+    // A barra do topo (e a cor do navegador no celular) ganha a cor da porta.
+    ["samu", "upa", "ubs"].forEach(function (c) { document.body.classList.toggle("barra-" + c, porta === c); });
+    var cor = document.querySelector('meta[name="theme-color"]');
+    if (cor) cor.setAttribute("content", { samu: "#E63946", upa: "#FFD43B", ubs: "#00A859" }[porta] || "#0055A5");
     window.scrollTo(0, 0);
     var titulo = main.querySelector("h2");
     if (titulo && h) titulo.focus({ preventScroll: true });

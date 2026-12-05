@@ -114,11 +114,15 @@
     if (!falar || !alvo) return;
     // Não lê as fontes "(Fonte: 12)", as marcas de revisão nem os desenhos.
     raiz.classList.add("lendo");
+    // Lê também o que está dentro dos cartões fechados (<details>).
+    var fechados = [].slice.call(alvo.querySelectorAll("details:not([open])"));
+    fechados.forEach(function (d) { d.open = true; });
     // Cada linha (título, item de lista) vira uma frase, para a voz fazer uma pausa entre elas.
     var texto = alvo.innerText.split(/\n+/).map(function (l) {
       l = l.replace(/\s+/g, " ").trim();
       return l && !/[.!?:;]$/.test(l) ? l + "." : l;
     }).filter(Boolean).join(" ");
+    fechados.forEach(function (d) { d.open = false; });
     raiz.classList.remove("lendo");
     if (!texto) return;
     pararFala();
@@ -443,6 +447,25 @@
     ol.classList.add("acender");
     ol.querySelectorAll("li").forEach(function (li) { obs.observe(li); });
   });
+})();
+
+// ---------- "Abrir todos" (Seus direitos) ----------
+(function () {
+  var botao = document.querySelector(".abrir-todos");
+  if (!botao) return;
+  var cartoes = [].slice.call(document.querySelectorAll(".grupo-direitos details"));
+  botao.hidden = false;
+  function atualizar() {
+    var todos = cartoes.every(function (d) { return d.open; });
+    botao.textContent = todos ? "Fechar todos" : "Abrir todos";
+    botao.setAttribute("aria-pressed", todos ? "true" : "false");
+  }
+  botao.addEventListener("click", function () {
+    var abrir = !cartoes.every(function (d) { return d.open; });
+    cartoes.forEach(function (d) { d.open = abrir; });
+    atualizar();
+  });
+  cartoes.forEach(function (d) { d.addEventListener("toggle", atualizar); });
 })();
 
 // ---------- Palavras tocáveis ----------

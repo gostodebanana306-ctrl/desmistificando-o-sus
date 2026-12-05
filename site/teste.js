@@ -69,9 +69,27 @@
     focar();
   }
 
+  // Embaralha uma cópia da lista (Fisher-Yates).
+  function sortear(lista) {
+    var l = lista.slice();
+    for (var i = l.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = l[i]; l[i] = l[j]; l[j] = t;
+    }
+    return l;
+  }
+
+  // "Reveja o que você errou": no fim, a explicação de cada erro.
+  function reveja(linha) {
+    if (!estado.erros.length) return "";
+    var n = estado.erros.length;
+    return '<details class="reveja"><summary>Reveja o que você errou (' + n + ")</summary><ol>" +
+      estado.erros.map(linha).join("") + "</ol></details>";
+  }
+
   // ---------- mito ou verdade ----------
   function mito() {
-    var i = estado.i, item = dados.mitos[i];
+    var i = estado.i, item = estado.lista[i];
     main.innerHTML = '<section class="tela">' + progresso(i, dados.mitos.length) +
       '<p class="etapa">Mito ou verdade? <span class="contador">' + (i + 1) + "/" + dados.mitos.length + "</span>" + ouvir() + "</p>" +
       '<div class="cartao-vira"><div class="cartao-giro">' +
@@ -88,9 +106,9 @@
   }
 
   function responderMito(r) {
-    var item = dados.mitos[estado.i];
+    var item = estado.lista[estado.i];
     var certo = r === item.resposta;
-    if (certo) estado.acertos++;
+    if (certo) estado.acertos++; else estado.erros.push({ item: item, r: r });
     var verso = main.querySelector(".verso");
     verso.className = "face verso " + item.resposta + (certo ? " certo" : " errado");
     verso.innerHTML = '<p class="veredito">' + (certo ? "Acertou!" : "Não foi dessa vez") + "</p>" +
@@ -115,6 +133,10 @@
       '<div class="placar"><strong>' + a + "</strong><span>de " + t + "</span></div>" +
       '<h2 tabindex="-1">' + (a === t ? "Perfeito!" : a >= t * 0.75 ? "Muito bem!" : "Bom começo!") + "</h2>" +
       "<p>Você acertou " + a + " de " + t + " cartões. Agora teste na prática: escolha a porta certa em cada caso.</p>" +
+      reveja(function (e) {
+        return "<li><p class=\"rev-texto\">“" + e.item.texto + "”</p><p class=\"rev-certa\">É <strong>" +
+          (e.item.resposta === "mito" ? "MITO" : "VERDADE") + "</strong></p><p>" + e.item.explicacao + "</p></li>";
+      }) +
       '<a class="botao grande" href="#casos">Jogar "Você decide"</a>' +
       '<button class="botao-texto compartilhar" type="button" data-pagina="teste.html" data-texto="Fiz o teste Mito ou verdade sobre o SUS e acertei ' + a + " de " + t + '. Será que você acerta mais?">Desafiar um amigo</button>' +
       '<a class="botao-texto" href="#mitos" data-reiniciar>Jogar de novo</a>' +
@@ -131,7 +153,7 @@
   function quemConta(item, i) { return QUEM_CONTA[item.id] || RODIZIO[i % RODIZIO.length]; }
 
   function caso() {
-    var i = estado.i, item = dados.casos[i];
+    var i = estado.i, item = estado.lista[i];
     var botoes = ["ubs", "upa", "samu"].map(function (p) {
       return '<button class="porta-escolha p-' + p + '" type="button" data-r="' + p + '">' +
         '<span class="mini-porta" aria-hidden="true"></span>' + PORTAS[p].curto + "</button>";
@@ -139,7 +161,7 @@
     main.innerHTML = '<section class="tela">' + progresso(i, dados.casos.length) +
       '<p class="etapa">Qual é a porta certa? <span class="contador">' + (i + 1) + "/" + dados.casos.length + "</span>" + ouvir() + "</p>" +
       '<div class="balao-caso"><h2 tabindex="-1">' + item.texto + "</h2></div>" +
-      '<div class="quem-conta">' + window.SUS.desenhoPessoa(quemConta(item, i)) + "</div>" +
+      '<div class="quem-conta">' + window.SUS.desenhoPessoa(quemConta(item, dados.casos.indexOf(item))) + "</div>" +
       '<div class="portas-escolha">' + botoes + "</div>" +
       '<div class="retorno" aria-live="polite"></div></section>';
     main.querySelectorAll(".porta-escolha").forEach(function (b) {
@@ -149,9 +171,9 @@
   }
 
   function responderCaso(r) {
-    var item = dados.casos[estado.i];
+    var item = estado.lista[estado.i];
     var certo = r === item.resposta;
-    if (certo) estado.acertos++;
+    if (certo) estado.acertos++; else estado.erros.push({ item: item, r: r });
     main.querySelectorAll(".porta-escolha").forEach(function (b) {
       var p = b.getAttribute("data-r");
       b.disabled = true;
@@ -236,6 +258,10 @@
       '<h2 tabindex="-1">' + (ganhou ? "Você ganhou o selo!" : "Quase lá!") + "</h2>" +
       "<p>Você acertou " + a + " de " + t + " casos." +
       (ganhou ? " Agora você sabe por qual porta entrar no SUS." : " Para ganhar o selo, acerte " + Math.ceil(t * 0.75) + " ou mais.") + "</p>" +
+      reveja(function (e) {
+        return "<li><p class=\"rev-texto\">" + e.item.texto + "</p><p class=\"rev-certa\">Você escolheu: " + PORTAS[e.r].nome +
+          ". A porta certa é: <strong>" + PORTAS[e.item.resposta].nome + "</strong></p><p>" + e.item.explicacao + "</p></li>";
+      }) +
       (ganhou ? '<button class="botao grande compartilhar-selo" type="button">Compartilhar meu selo</button>' +
         '<a class="botao-texto salvar-selo" download="selo-sei-usar-o-sus.png" hidden>Salvar a imagem do selo</a>'
         : '<a class="botao grande" href="#casos" data-reiniciar>Tentar de novo</a>') +
@@ -249,7 +275,8 @@
   function mostrar() {
     var h = location.hash.slice(1);
     if (h === "mitos" || h === "casos") {
-      estado = { modo: h, i: 0, acertos: 0 };
+      // Cada jogo sorteia uma ordem nova para os cartões e os casos.
+      estado = { modo: h, i: 0, acertos: 0, erros: [], lista: sortear(dados[h]) };
       if (h === "mitos") mito(); else caso();
     } else {
       menu();

@@ -26,7 +26,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 | I2 ✔ | **"Suas respostas" no resultado de "Pra onde eu vou?"** Uma linha como "Você respondeu: dor no peito? Não · Falta de ar? Não · Atendimento rápido? Sim", com o botão "Mudar uma resposta". | A pessoa entende por que chegou naquele lugar e corrige um toque errado sem recomeçar. | ●●● | P |
 | I3 ✔ | **Os 5 passos do encaminhamento em desenho**, no andar 2 do "Conheça o SUS": postinho → papel de encaminhamento → fila da regulação → aviso da data → volta ao postinho. Cada passo acende ao rolar a tela. | É o ponto mais confuso para o público, e hoje é uma lista. O texto continua o mesmo da seção 3. | ●●● | M |
 | I4 | **Lista "O que levar"** para marcar antes de sair de casa: documento com foto, CPF, Cartão SUS, caderneta de vacina, receitas e exames. Fica guardada no celular. | Transforma uma dica da cartilha em uma ação. ⚠ A lista exata está marcada [REVISAR] na cartilha. | ●● | P (A?) |
-| I5 | **Teste melhor:** perguntas em ordem sorteada; no fim, "Reveja o que você errou", com a explicação de cada erro; jogar de novo mostra cartões em outra ordem. | Dá vontade de jogar de novo e ensina mais com os erros. | ●● | P |
+| I5 ✔ | **Teste melhor:** perguntas em ordem sorteada; no fim, "Reveja o que você errou", com a explicação de cada erro; jogar de novo mostra cartões em outra ordem. | Dá vontade de jogar de novo e ensina mais com os erros. | ●● | P |
 | I6 | **Mais perguntas no teste.** Hoje são 8 mitos e 8 casos. Exemplos de temas: direitos, nome social, prontuário, CAPS, vacinas. | Mais conteúdo para quem gosta do jogo. Os textos saem da cartilha. | ●● | P (A?) |
 | I7 | **Teste do AVC interativo:** três cartões grandes ("Sorria", "Levante os braços", "Repita uma frase") e, no fim, o botão de ligar 192. | Prático numa hora de nervoso. ⚠ Depende de os autores indicarem a fonte do teste em 3 passos (hoje está [REVISAR]). | ●● | P (A?) |
 | I8 | **Leitura automática no "Pra onde eu vou?":** uma opção no painel de acessibilidade para cada pergunta ser lida sozinha quando aparece. | Para quem não lê bem. Hoje é preciso tocar em "Ouvir" em cada tela. | ●● | P |
@@ -36,11 +36,11 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 | # | Ideia | Para quê | Impacto | Esforço |
 |---|---|---|---|---|
 | E1 | **Modo escuro**, que segue a configuração do celular, com um botão no painel de acessibilidade para forçar claro ou escuro. | Conforto à noite e economia de bateria. Hoje há cerca de 115 cores fixas no CSS e 77 nos desenhos: é preciso trocar por variáveis. | ●● | G |
-| E2 | **"Seus direitos" em grupos**, cada um com ícone: Atendimento, Respeito, Informação e Remédios e documentos. Os cartões abrem e fecham. Os deveres ganham o mesmo visual. | A lista longa vira 4 blocos fáceis de achar. O texto não muda. | ●● | M |
+| E2 ✔ | **"Seus direitos" em grupos**, cada um com ícone: Atendimento, Respeito, Informação e Remédios e documentos. Os cartões abrem e fecham. Os deveres ganham o mesmo visual. | A lista longa vira 4 blocos fáceis de achar. O texto não muda. | ●● | M |
 | E3 | **Desenho no topo de cada página** (Palavras, Sobre, Cartilha), no mesmo estilo das portas e dos personagens. | Essas três páginas ainda não têm desenho; as outras têm. Deixa o site mais uniforme e acolhedor. | ● | P |
-| E4 | **Resultado do "Pra onde eu vou?" mais visual:** os blocos (o que faz, o que levar, horário, onde fica) com ícones e em cartões que abrem e fecham, com o primeiro aberto. | Menos rolagem e leitura mais rápida no momento de dúvida. | ●● | M |
+| E4 ✔ | **Resultado do "Pra onde eu vou?" mais visual:** os blocos (o que faz, o que levar, horário, onde fica) com ícones e em cartões que abrem e fecham, com o primeiro aberto. | Menos rolagem e leitura mais rápida no momento de dúvida. | ●● | M |
 | E5 | **Pequenas animações:** o ✓ dos direitos se desenha ao aparecer na tela, botões afundam ao toque e a porta do "Conheça" acende o andar escolhido. Tudo some com "reduzir movimento". | Deixa o site mais vivo, sem pesar. | ● | P |
-| E6 | **Barra do topo com a cor da página:** vermelha no resultado do SAMU, verde no postinho, amarela na UPA (inclusive a cor do navegador no celular). | Reforça a porta certa pela cor. | ● | P |
+| E6 ✔ | **Barra do topo com a cor da página:** vermelha no resultado do SAMU, verde no postinho, amarela na UPA (inclusive a cor do navegador no celular). | Reforça a porta certa pela cor. | ● | P |
 
 ## 3. Funcionalidades novas
 
@@ -71,7 +71,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 
 1. ✔ **Pacote 1: proteger o que já existe.** O1, O3 e F4. Pequenos, e evitam que um erro chegue ao ar depois da revisão.
 2. ✔ **Pacote 2: o maior ganho para o público.** I1 (palavras tocáveis), I2 (suas respostas), F1 (Minha UBS) e I3 (passos do encaminhamento).
-3. **Pacote 3: deixar mais bonito e gostoso de usar.** E2 (direitos em grupos), E4 (resultado mais visual), I5 (teste melhor) e E6.
+3. ✔ **Pacote 3: deixar mais bonito e gostoso de usar.** E2 (direitos em grupos), E4 (resultado mais visual), I5 (teste melhor) e E6.
 4. **Pacote 4: maior.** E1 (modo escuro), F3 (busca geral) e F2 (cartão de bolso).
 5. **Com os autores:** I4, I6, I7, F6 (C3 e C4), F7 e O6.
 

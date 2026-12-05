@@ -477,6 +477,24 @@ def gerar_conheca(md, sumario):
 
 # ---------- "Seus direitos" (seção 7 da cartilha) e "Sobre" (seção 8) ----------
 
+# "Seus direitos": os direitos da seção 7 em 4 grupos, cada um com ícone. O texto não muda.
+# Cada direito vai para o 1º grupo que tiver uma das palavras no título (em minúsculas).
+GRUPOS_DIREITOS = [
+    ("Atendimento",
+     '<circle cx="16" cy="16" r="15" fill="#E2F6EA"/><path d="M8 13 L16 7 L24 13Z" fill="#00843F"/><rect x="10" y="12" width="12" height="11" rx="2" fill="#00A859"/><path d="M15 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z" fill="#fff"/>',
+     ["acolhido", "urgência", "acompanhante", "segunda opinião"]),
+    ("Respeito",
+     '<circle cx="16" cy="16" r="15" fill="#FDE3E5"/><path d="M16 25s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 24 14c0 6-8 11-8 11z" fill="#E63946"/>',
+     ["respeito", "nome", "sigilo"]),
+    ("Informação",
+     '<circle cx="16" cy="16" r="15" fill="#e3effa"/><circle cx="16" cy="9.5" r="2.4" fill="#0055A5"/><rect x="14" y="13.5" width="4" height="11" rx="2" fill="#0055A5"/>',
+     ["entender", "recusar", "prontuário"]),
+    ("Remédios e documentos",
+     '<circle cx="16" cy="16" r="15" fill="#FFF3C4"/><rect x="9" y="7" width="14" height="18" rx="2" fill="#fff" stroke="#8a6a00" stroke-width="1.8"/><path d="M12 12h8M12 16h8M12 20h5" stroke="#8a6a00" stroke-width="1.8" stroke-linecap="round"/>',
+     ["receita", "remédio", "laudo"]),
+]
+
+
 def gerar_direitos(md):
     global REF_ATUAL
     REF_ATUAL = "cartilha.html"
@@ -498,7 +516,7 @@ def gerar_direitos(md):
         def itens(trecho):
             return [l.strip()[2:] for l in trecho if l.strip().startswith("- ")]
 
-        cartoes = []
+        grupos = {g[0]: [] for g in GRUPOS_DIREITOS}
         for t in itens(linhas[i_dir:i_dev]):
             m = re.match(r"^\*\*(.+?)\*\*[,.:]?\s*(.*)$", t)
             if m:
@@ -507,10 +525,25 @@ def gerar_direitos(md):
                 titulo, resto = t, ""
             if resto:
                 resto = resto[0].upper() + resto[1:]
+            if resto:
+                cartao = ('<li class="direito"><details><summary><span class="marca-ok" aria-hidden="true"></span>'
+                          f'<strong>{inline(titulo)}</strong></summary><p>{inline(resto)}</p></details></li>')
+            else:
+                cartao = ('<li class="direito"><div class="sem-mais"><span class="marca-ok" aria-hidden="true"></span>'
+                          f'<strong>{inline(titulo)}</strong></div></li>')
+            nome = next((g[0] for g in GRUPOS_DIREITOS if any(c in titulo.lower() for c in g[2])), GRUPOS_DIREITOS[-1][0])
+            if not any(c in titulo.lower() for g in GRUPOS_DIREITOS for c in g[2]):
+                print(f"Atenção: o direito '{titulo}' não tem grupo em GRUPOS_DIREITOS (build.py). Foi para '{nome}'.")
+            grupos[nome].append(cartao)
+        cartoes = []
+        for nome, icone, _ in GRUPOS_DIREITOS:
+            if not grupos[nome]:
+                continue
+            ident = "grupo-" + re.sub(r"[^a-z]+", "-", unicodedata.normalize("NFD", nome.lower()).encode("ascii", "ignore").decode()).strip("-")
             cartoes.append(
-                '<li class="direito"><span class="marca-ok" aria-hidden="true"></span>'
-                f'<div><strong>{inline(titulo)}</strong>'
-                + (f"<p>{inline(resto)}</p>" if resto else "") + "</div></li>")
+                f'<section class="grupo-direitos" aria-labelledby="{ident}">'
+                f'<h3 id="{ident}"><span class="ico-grupo" aria-hidden="true"><svg viewBox="0 0 32 32">{icone}</svg></span>'
+                f'{html.escape(nome)}</h3><ul class="lista-direitos">' + "".join(grupos[nome]) + "</ul></section>")
         deveres = "".join(f"<li>{inline(t)}</li>" for t in itens(linhas[i_dev:i_rec]))
         reclamar = blocos(linhas[i_rec + 1:], [])
         return {"intro": intro, "direitos": "\n".join(cartoes),
