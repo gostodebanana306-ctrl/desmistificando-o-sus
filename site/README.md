@@ -100,6 +100,12 @@ Depois da primeira visita, o site fica guardado no celular e abre mesmo sem inte
 
 No "Sobre" e no fim da cartilha há um link para baixar o livreto em PDF. O GitHub publica a cópia de `impresso/pdf/cartilha-A5.pdf`. Depois de mudar o texto, gere o PDF de novo (ver `impresso/README.md`) e faça commit dele.
 
+## Ajudas de leitura
+
+- **Cartilha em texto:** uma linha verde no topo mostra quanto já foi lido. Depois de rolar uma tela, aparece o botão "Seções", com a lista das seções e a marca "você está aqui".
+- **Sem internet:** se o site abrir da cópia guardada, aparece o aviso "Sem internet".
+- **Selo:** quem ganha o selo no teste vê "Você já tem o selo" na tela inicial e no menu do teste. Fica guardado só no celular.
+
 ## No computador
 
 - A tela inicial fica em duas colunas: o desenho à esquerda e os botões à direita. As outras páginas continuam numa coluna de celular, que é mais fácil de ler.

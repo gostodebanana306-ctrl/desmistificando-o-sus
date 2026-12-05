@@ -11,6 +11,9 @@
     samu: { nome: "Ligar 192 (SAMU)", curto: "Ligar 192" }
   };
   var estado = null;
+  // O selo fica guardado no celular (só aqui; nada vai para a internet).
+  function temSelo() { try { return localStorage.getItem("sus-selo") === "1"; } catch (e) { return false; } }
+  function guardarSelo() { try { localStorage.setItem("sus-selo", "1"); } catch (e) { /* modo privado */ } }
   function ouvir() { return window.SUS && window.SUS.botaoOuvir ? window.SUS.botaoOuvir() : ""; }
 
   // ---------- confete ----------
@@ -53,7 +56,9 @@
     main.innerHTML = '<section class="tela">' +
       '<span class="selo-conceito">Teste</span>' +
       '<h2 tabindex="-1">Você sabe usar o SUS?</h2>' +
-      "<p>Escolha um jogo. Cada resposta vem com a explicação.</p></section>" +
+      "<p>Escolha um jogo. Cada resposta vem com a explicação.</p>" +
+      (temSelo() ? '<p class="ja-tem-selo"><span aria-hidden="true">🏅</span> Você já ganhou o selo “Sei usar o SUS”. Pode jogar de novo quando quiser.</p>' : "") +
+      "</section>" +
       '<ul class="acoes">' +
       '<li><a class="acao principal" href="#mitos"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="17" height="22" rx="4" fill="#FFD43B" transform="rotate(-8 12 17)"/><rect x="11" y="4" width="17" height="22" rx="4" fill="#fff"/><text x="19.5" y="20" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="13" fill="#0055A5">?</text></svg></span>' +
       '<span class="txt"><strong>Mito ou verdade</strong><span class="sub">' + dados.mitos.length + " cartões para virar.</span></span>" +
@@ -236,7 +241,7 @@
         : '<a class="botao grande" href="#casos" data-reiniciar>Tentar de novo</a>') +
       '<a class="botao' + (ganhou ? " grande" : "") + '" href="conheca.html">Conheça o SUS</a>' +
       '<a class="botao-texto" href="#inicio">Voltar ao menu</a></section>';
-    if (ganhou) { confete(90); prepararSelo(); }
+    if (ganhou) { confete(90); prepararSelo(); guardarSelo(); }
     focar();
   }
 

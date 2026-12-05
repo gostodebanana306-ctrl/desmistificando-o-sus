@@ -193,6 +193,93 @@
   }
 })();
 
+// ---------- Cartilha em texto: progresso de leitura e botão "Seções" ----------
+// A cartilha é longa. Uma linha no topo mostra quanto já foi lido, e o botão "Seções"
+// (aparece depois de rolar) abre a lista das seções, com a seção atual marcada.
+(function () {
+  var sumario = document.querySelector(".sumario ol");
+  var barra = document.querySelector(".barra");
+  if (!sumario || !barra) return;
+
+  var linha = document.createElement("div");
+  linha.className = "progresso-leitura";
+  linha.setAttribute("aria-hidden", "true");
+  barra.appendChild(linha);
+
+  var botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "botao-secoes";
+  botao.hidden = true;
+  botao.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Seções';
+  document.body.appendChild(botao);
+
+  var painel = document.createElement("dialog");
+  painel.className = "painel-secoes";
+  painel.setAttribute("aria-labelledby", "titulo-secoes");
+  painel.innerHTML = '<div class="acess-topo"><h2 id="titulo-secoes">Seções da cartilha</h2>' +
+    '<button class="fechar" type="button" aria-label="Fechar">×</button></div>' +
+    '<ol>' + sumario.innerHTML + '</ol>' +
+    '<a class="topo" href="#conteudo">↑ Voltar ao começo</a>';
+  document.body.appendChild(painel);
+  botao.addEventListener("click", function () { painel.showModal(); });
+  painel.querySelector(".fechar").addEventListener("click", function () { painel.close(); });
+  painel.addEventListener("click", function (ev) {
+    if (ev.target === painel || ev.target.closest("a")) painel.close();
+  });
+
+  var secoes = Array.prototype.slice.call(document.querySelectorAll("section.secao"));
+  var links = painel.querySelectorAll("ol a");
+  function atualizar() {
+    var alto = document.documentElement.scrollHeight - window.innerHeight;
+    var feito = alto > 0 ? Math.min(1, window.scrollY / alto) : 0;
+    linha.style.transform = "scaleX(" + feito + ")";
+    botao.hidden = window.scrollY < window.innerHeight;
+    // seção atual: a última cujo começo já passou do meio da tela
+    var atual = -1;
+    secoes.forEach(function (sec, i) { if (sec.getBoundingClientRect().top < window.innerHeight / 2) atual = i; });
+    links.forEach(function (a, i) {
+      if (i === atual) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", atualizar, { passive: true });
+  window.addEventListener("resize", atualizar);
+  atualizar();
+})();
+
+// ---------- Selo na tela inicial ----------
+// Quem já ganhou o selo no teste vê um aviso no botão do teste.
+(function () {
+  var teste = document.querySelector(".acao.teste .txt");
+  var tem = false;
+  try { tem = localStorage.getItem("sus-selo") === "1"; } catch (e) { /* modo privado */ }
+  if (!teste || !tem) return;
+  var selo = document.createElement("span");
+  selo.className = "tem-selo";
+  selo.textContent = "✓ Você já tem o selo";
+  teste.appendChild(selo);
+})();
+
+// ---------- Sem internet ----------
+// Quando o site abre sem internet (cópia guardada no celular), um aviso discreto avisa.
+(function () {
+  var aviso = null;
+  function mostrar() {
+    if (navigator.onLine) { if (aviso) aviso.hidden = true; return; }
+    if (!aviso) {
+      aviso = document.createElement("p");
+      aviso.className = "aviso-offline";
+      aviso.setAttribute("role", "status");
+      aviso.textContent = "Sem internet. Você está vendo a cópia guardada no celular.";
+      var barra = document.querySelector(".barra");
+      if (barra) barra.after(aviso); else document.body.prepend(aviso);
+    }
+    aviso.hidden = false;
+  }
+  window.addEventListener("online", mostrar);
+  window.addEventListener("offline", mostrar);
+  mostrar();
+})();
+
 // ---------- No computador, "ligar" mostra o número ----------
 // Computador não faz ligação. Em vez de abrir outro programa, mostra o número para discar no telefone.
 (function () {
