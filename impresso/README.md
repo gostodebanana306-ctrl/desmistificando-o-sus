@@ -9,6 +9,8 @@ Versão impressa da cartilha: livreto A5 (uma folha A4 dobrada ao meio), 500 exe
 | Arquivo | Para quê |
 |---|---|
 | `pdf/cartilha-A5.pdf` | **O livreto para ler e revisar**, página por página. É também o arquivo para mandar à gráfica. |
+| `pdf/banner-60x90.pdf` | **O banner** vertical de 60 x 90 cm (PDF vetorial: pode ser ampliado para 80 x 120 cm sem perder qualidade). |
+| `template-banner.html` e `banner.css` | Texto e visual do banner. As frases foram copiadas da cartilha (seções 1, 2, 3 e 5), com as fontes. Se a cartilha mudar, confira o banner. |
 | `template-cartilha.html` | Capa, "Antes de começar", guia rápido, contracapa e a ordem das partes |
 | `impresso.css` | Tamanho da página, cores, fontes e números de página |
 | `build_impresso.py` | Junta o texto de `conteudo/` com o template e gera `cartilha-impressa.html` |
@@ -49,6 +51,12 @@ O texto **não** é escrito aqui. Ele vem dos mesmos arquivos do site: `conteudo
 7. Contracapa: QR code do site, os números 192, 136 e 188, e os créditos.
 
 Letra do texto: 10,5 pt (Nunito). Títulos em Baloo 2. As mesmas cores do site.
+
+## O banner
+
+De cima para baixo: título "Por qual porta entrar?", a ilustração das três portas, "Na maioria das vezes, o caminho começa no postinho", três cartões (Postinho, UPA 24h e Ligue 192, com exemplos da cartilha), a frase sobre especialista e hospital, e o QR code do site.
+
+⚠ O cartão "Ligue 192" põe dor no peito e sinais de AVC no SAMU, como a cartilha faz hoje. Isso depende da decisão UPA × SAMU (item B da `REVISAO_GERAL.md`). Se os autores mudarem a cartilha, mudem também o banner.
 
 ## Decisões dos autores (ver `PROXIMOS_PASSOS.md`, tarefa 3.1)
 

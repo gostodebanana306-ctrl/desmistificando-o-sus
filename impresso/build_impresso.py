@@ -94,6 +94,13 @@ def main():
         sys.exit("Erro: sobrou um {{...}} sem trocar no impresso: " + re.search(r"\{\{[^}]*\}\}", pagina).group(0))
     (PASTA / "cartilha-impressa.html").write_text(pagina, encoding="utf-8")
     print("Gerado: impresso/cartilha-impressa.html")
+
+    banner = (PASTA / "template-banner.html").read_text(encoding="utf-8")
+    for chave, valor in {"capa": desenho_capa(), "qr": (PASTA / "qr-site.svg").read_text(encoding="utf-8").strip(),
+                         "site_url": b.SITE_URL}.items():
+        banner = banner.replace("{{" + chave + "}}", valor)
+    (PASTA / "banner.html").write_text(banner, encoding="utf-8")
+    print("Gerado: impresso/banner.html")
     if "RASCUNHO" in md:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não mandar para a gráfica.")
 

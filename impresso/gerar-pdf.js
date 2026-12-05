@@ -3,6 +3,7 @@
 //   python3 impresso/build_impresso.py && node impresso/gerar-pdf.js
 // Saídas em impresso/pdf/ (fora do git):
 //   cartilha-A5.pdf   páginas na ordem de leitura (para ler na tela e revisar)
+//   banner-60x90.pdf  banner vertical
 // Um livreto dobrado precisa de um número de páginas múltiplo de 4. Se faltar, o script
 // acrescenta páginas de "Anotações" antes da contracapa.
 const fs = require("fs");
@@ -40,5 +41,11 @@ function contarPaginas(buf) {
   }
   fs.writeFileSync(path.join(saida, "cartilha-A5.pdf"), pdf);
   console.log("Gerado: impresso/pdf/cartilha-A5.pdf (" + total + " páginas" + (faltam ? ", com " + faltam + " de anotações" : "") + ")");
+  // Banner 60 x 90 cm
+  const banner = await navegador.newPage();
+  await banner.goto("file://" + path.join(pasta, "banner.html"));
+  await banner.evaluate(() => document.fonts.ready);
+  fs.writeFileSync(path.join(saida, "banner-60x90.pdf"), await banner.pdf(opcoes));
+  console.log("Gerado: impresso/pdf/banner-60x90.pdf");
   await navegador.close();
 })();
