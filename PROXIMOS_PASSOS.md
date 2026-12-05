@@ -107,7 +107,7 @@ Quem faz: **A** = autores, **O** = orientador, **C** = Claude.
 
 | # | Tarefa | Quem |
 |---|---|---|
-| 4.1 | Roteiros de vídeos curtos (um por porta, um de mitos), usando o texto de `conteudo/` e o `videos/GUIA_DE_ESTILO.md`. | C escreve, A revisa |
+| 4.1 | ✔ Rascunho feito em 5 dez. 2026 (`videos/roteiros.md`): roteiros de vídeos curtos (um por porta, um de mitos), usando o texto de `conteudo/` e o `videos/GUIA_DE_ESTILO.md`. | C escreve, A revisa |
 | 4.2 | Contato com a Semus Vitória, escolas e ONGs. Levar a cartilha revisada e o link do site. | A |
 | 4.3 | Acompanhar visitas pelo GoatCounter e registrar para o TCC. | A |
 | 4.4 | Resumo para congresso (o orçamento prevê submissão). | A + O |

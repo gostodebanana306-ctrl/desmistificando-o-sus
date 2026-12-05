@@ -32,7 +32,7 @@ Baseado na análise de um reel de referência (canal de medicina baseada em evid
 - Uma voz única do canal (gravada por um dos autores ou voz sintética).
 
 ## Estrutura do roteiro (igual à referência)
-1. **Gancho (0–5 s):** uma situação ou número que surpreende. Ex.: "Sete em cada dez brasileiros nunca aprenderam como o SUS funciona."
+1. **Gancho (0–5 s):** uma situação ou número que surpreende. Ex.: "Sete em cada dez brasileiros nunca aprenderam como o SUS funciona." ⚠ Este número é só um exemplo de formato, sem fonte: não usar sem uma referência da revisão de literatura (regra do projeto: não inventar dados).
 2. **Contexto (5–20 s):** a situação do dia a dia que todo mundo já viveu.
 3. **A lógica "óbvia" (20–35 s):** o que as pessoas fazem e por que parece certo ("tô passando mal, vou direto pro pronto-socorro").
 4. **A virada (35–60 s):** o conceito que muda tudo, com o selo verde (ex.: "PORTA DE ENTRADA"), explicado com a metáfora do caminho e das portas.
