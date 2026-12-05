@@ -998,6 +998,8 @@ def main():
         (SITE / f"{nome}.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
 
     cartao = (SITE / "template-cartao.html").read_text(encoding="utf-8").replace("{{numeros}}", gerar_cartao(md))
+    qr = (RAIZ / "impresso" / "qr-site.svg").read_text(encoding="utf-8").strip()
+    cartao = cartao.replace("{{qr}}", qr.replace("<svg ", '<svg class="qr-cartao" role="img" aria-label="QR code com o endereço do site" ', 1))
     cartao = cartao.replace("{{rascunho}}", " <span class=\"rascunho-cartao\">Rascunho: falta a revisão dos autores.</span>" if "RASCUNHO" in md else "")
     (SITE / "cartao.html").write_text(trocar_secoes(cartao, sumario), encoding="utf-8")
 

@@ -1095,11 +1095,14 @@ dialog.painel::backdrop { background: rgba(16, 33, 52, 0.55); }
 .numeros-cartao strong { white-space: nowrap; font-size: 1.1em; }
 .cartao-rodape { margin: 0.4em 0 0; font-size: 0.85em; font-weight: 700; color: #4c5668; }
 .rascunho-cartao { display: block; color: #b3202c; }
-.ubs-cartao { flex: 1; display: grid; align-content: start; gap: 0.35em; }
+.ubs-cartao { flex: 1; display: grid; align-content: start; gap: 0.3em; }
 .ubs-cartao p { margin: 0; display: flex; gap: 0.4em; align-items: baseline; }
 .ubs-cartao p span:first-child { font-weight: 700; white-space: nowrap; }
 .ubs-cartao strong { overflow-wrap: anywhere; }
 .linha-escrever { flex: 1; border-bottom: 1px solid #7a8699; min-height: 1.1em; }
+.cartao-qr { display: flex; align-items: flex-end; gap: 0.6em; margin-top: 0.4em; }
+.cartao-qr .cartao-rodape { margin: 0; }
+.qr-cartao { flex: none; width: 6em; height: 6em; display: block; }
 @media print {
   @page { size: A4; margin: 15mm; }
   .cartao-bolso .so-tela, .cartao-bolso + *, .rascunho { display: none !important; }
@@ -1204,3 +1207,27 @@ a.andar.escolhido .janelas i { background: #FFF1A6; }
 .pergunta-avc { font-size: 1.25rem; font-weight: 800; margin: 0 0 0.8rem; }
 .tela-avc .botao.grande { margin-top: 0.6rem; }
 .botao.ligar-avc { margin-top: 0.6rem; background: var(--vermelho-botao); box-shadow: 0 4px 0 #9e1f2a; }
+
+/* ---------- cartilha: continuar de onde parou ---------- */
+.continuar-leitura {
+  position: relative; margin: 0.8rem 0.75rem 0.7rem; padding: 0.9rem 3rem 0.9rem 1rem; border-radius: 18px;
+  background: var(--azul-claro); color: var(--texto);
+}
+.continuar-leitura p { margin: 0 0 0.6rem; line-height: 1.4; }
+.continuar-leitura strong { display: block; color: var(--azul-texto); }
+.continuar-leitura .botao { width: auto; display: inline-flex; margin: 0; }
+.continuar-leitura .fechar {
+  position: absolute; top: 0.4rem; right: 0.4rem; min-width: 44px; min-height: 44px;
+  border: 0; background: none; color: var(--texto); font: inherit; font-size: 1.1rem; cursor: pointer;
+}
+
+/* ---------- pôr o site na tela do celular ---------- */
+.instalar { margin: 0.2rem 1rem 0.6rem; }
+.instalar[hidden], .instalar [hidden] { display: none; }
+.botao-instalar {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 48px;
+  padding: 0.7rem 1rem; border: 2px solid var(--verde-texto); border-radius: 999px; background: var(--cartao);
+  color: var(--verde-texto); font: inherit; font-weight: 800; cursor: pointer;
+}
+.botao-instalar svg { width: 22px; height: 22px; }
+.dica-iphone { margin: 0; padding: 0.8rem 1rem; border-radius: 16px; background: var(--verde-claro); font-size: 0.98rem; line-height: 1.45; }

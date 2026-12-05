@@ -288,7 +288,33 @@
     links.forEach(function (a, i) {
       if (i === atual) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
+    // Guarda onde a pessoa parou (só depois que ela rolou a tela de verdade).
+    if (atual >= 0 && window.scrollY > window.innerHeight && atual !== guardada) {
+      guardada = atual;
+      try { localStorage.setItem("sus-cartilha-parou", secoes[atual].id); } catch (e) {}
+    }
   }
+  var guardada = null;
+
+  // "Continuar de onde parou": na próxima visita (sem endereço de seção), oferece voltar à seção guardada.
+  (function () {
+    var id;
+    try { id = localStorage.getItem("sus-cartilha-parou"); } catch (e) { id = null; }
+    var alvo = id && document.getElementById(id);
+    if (!alvo || location.hash || secoes.indexOf(alvo) < 1) return;
+    var titulo = alvo.querySelector("h2");
+    var aviso = document.createElement("div");
+    aviso.className = "continuar-leitura";
+    aviso.innerHTML = '<p>Você parou em <strong></strong></p>' +
+      '<a class="botao" href="#' + id + '">Continuar de onde parei</a>' +
+      '<button type="button" class="fechar" aria-label="Fechar o aviso">✕</button>';
+    aviso.querySelector("strong").textContent = titulo ? titulo.textContent : "";
+    aviso.querySelector("a").addEventListener("click", function () { aviso.remove(); });
+    aviso.querySelector(".fechar").addEventListener("click", function () { aviso.remove(); });
+    var nav = document.querySelector("nav.sumario") || sumario;
+    nav.parentNode.insertBefore(aviso, nav);
+  })();
+
   window.addEventListener("scroll", atualizar, { passive: true });
   window.addEventListener("resize", atualizar);
   atualizar();
@@ -616,6 +642,40 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     document.body.appendChild(aviso);
   });
 }
+
+// ---------- Pôr o site na tela do celular (instalar como aplicativo) ----------
+// Android/Chrome: o navegador avisa que dá para instalar (beforeinstallprompt) e o botão aparece.
+// iPhone: não há esse aviso; mostramos como fazer pelo menu Compartilhar.
+// Quem já abriu pelo ícone (modo aplicativo) não vê nada.
+(function () {
+  var caixa = document.querySelector(".instalar");
+  if (!caixa) return;
+  var jaInstalado = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  if (jaInstalado) return;
+  var botao = caixa.querySelector(".botao-instalar");
+  var pedido = null;
+  window.addEventListener("beforeinstallprompt", function (ev) {
+    ev.preventDefault();
+    pedido = ev;
+    caixa.hidden = false;
+    botao.hidden = false;
+  });
+  botao.addEventListener("click", function () {
+    if (!pedido) return;
+    pedido.prompt();
+    pedido.userChoice.then(function (r) {
+      if (window.SUS.contar) window.SUS.contar("instalar/" + (r && r.outcome === "accepted" ? "aceitou" : "desistiu"));
+      pedido = null;
+      caixa.hidden = true;
+    });
+  });
+  window.addEventListener("appinstalled", function () { caixa.hidden = true; });
+  var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (iphone) {
+    caixa.hidden = false;
+    caixa.querySelector(".dica-iphone").hidden = false;
+  }
+})();
 
 // ---------- Contador de visitas (GoatCounter) ----------
 // Ligado: conta as visitas no GoatCounter (gratuito, sem cookies e sem dados pessoais).

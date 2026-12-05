@@ -173,6 +173,12 @@ No "Palavras do SUS", com 3 letras ou mais, a busca mostra também os trechos da
 - No painel de acessibilidade, **"Ler as perguntas sozinho"** faz o "Pra onde eu vou?" e o teste lerem cada tela quando ela aparece (chave `sus-ler-sozinho`).
 - No resultado do "Pra onde eu vou?", **"Mandar este resultado para alguém"** manda o link direto daquele resultado (ex.: `pra-onde.html#r-upa`).
 
+## Continuar de onde parou, instalar e QR code
+
+- **Cartilha:** o site guarda no celular a última seção lida (`sus-cartilha-parou`). Na próxima visita, aparece "Você parou em ... · Continuar de onde parei".
+- **Tela inicial:** no Android, quando o navegador permite instalar, aparece o botão "Pôr o site na tela do celular". No iPhone, aparece como fazer pelo menu Compartilhar. Quem já abriu pelo ícone não vê nada.
+- **Cartão de bolso:** o verso traz o QR code do site (o mesmo de `impresso/qr-site.svg`).
+
 ## Teste rápido do AVC
 
 Na pergunta do AVC do "Pra onde eu vou?", o link "Faça o teste rápido do AVC" abre os passos do "Teste rápido do AVC" da seção 5 da cartilha, um por tela (`#avc-1`, `#avc-2`...). "Sim" (deu errado) leva ao resultado do 192; "Não" passa ao próximo passo. O texto sai da cartilha (`ler_teste_avc`, no `build.py`), com a marca [REVISAR] que estiver logo depois da lista. Se o teste sair da cartilha, o link some.
@@ -212,6 +218,7 @@ Além das visitas, o site conta **onde as pessoas chegam e o que usam**. No pain
 | `teste/mitos/6-de-8`, `teste/casos/7-de-8` (etc.) | Pontuação no fim de cada jogo |
 | `teste/selo` | Ganhou o selo "Sei usar o SUS" |
 | `palavra/regulacao` (etc.) | Tocou numa palavra sublinhada (mostra quais palavras confundem mais) |
+| `instalar/aceitou`, `instalar/desistiu` | Tocou em "Pôr o site na tela do celular" e aceitou ou desistiu |
 | `ligar/192`, `ligar/193`, `ligar/136`, `ligar/188`, `ligar/minha-ubs`, `ligar/outro` | Tocou num botão de ligar (nunca o número do "Minha UBS") |
 | `mapa/upa`, `mapa/ubs` | Tocou em "Ver no mapa o mais perto" |
 | `minha-ubs/guardada` | Guardou o "Minha UBS" (só o fato; os dados ficam no celular) |

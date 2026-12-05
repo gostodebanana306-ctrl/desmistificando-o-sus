@@ -76,6 +76,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 5. ✔ **Itens menores (5 dez. 2026):** F5, I8, E3, E5 e O2. Ficaram de fora O4 e O5, de ganho pequeno: precisam de ferramentas (esbuild, fonttools) que não pude instalar nesta sessão.
 6. ✔ **I7 em rascunho (5 dez. 2026):** o teste do AVC interativo usa só o texto da seção 5 da cartilha e mostra o [REVISAR] da fonte. Se os autores retirarem o teste da cartilha, ele some do site sozinho.
 7. ✔ **C3 (5 dez. 2026):** eventos no GoatCounter, sem dados pessoais. Lista em `site/README.md`.
-8. **Com os autores:** I4, I6, F6 (C4), F7 e O6.
+8. ✔ **Extras (5 dez. 2026):** "Continuar de onde parei" na cartilha, botão "Pôr o site na tela do celular" e QR code do site no cartão de bolso.
+9. **Com os autores:** I4, I6, F6 (C4), F7 e O6.
 
 Nenhum item muda o conteúdo médico. Os que usam texto novo estão marcados com **A?** e só entram depois da revisão dos autores.
