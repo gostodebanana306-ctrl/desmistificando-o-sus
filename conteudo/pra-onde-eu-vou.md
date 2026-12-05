@@ -131,7 +131,7 @@ Resumo: Seu caso precisa de atendimento rápido. A UPA fica aberta 24 horas, tod
 - 24 horas, todos os dias. (Fonte: 13)
 
 #### Onde fica
-- UPAs em Vitória: [TELEFONE LOCAL]
+- UPAs em Vitória: {{contato:upas-vitoria}}
 
 #### Se piorar
 - Se aparecer um sinal de alerta, ligue 192.
@@ -155,7 +155,7 @@ Resumo: No SUS, você não marca o especialista direto. O médico do postinho av
 - Documento com foto, CPF e Cartão SUS, se tiver. [REVISAR]
 
 #### Dúvidas sobre consulta marcada
-- [TELEFONE LOCAL]
+- {{contato:consulta-marcada}}
 
 ### ubs
 Porta: ubs
@@ -177,7 +177,7 @@ Resumo: O postinho é a principal porta de entrada do SUS. Ele resolve a maior p
 
 #### Onde fica
 - Procure a UBS mais perto da sua casa. [REVISAR: confirmar regra de território em Vitória]
-- Para achar sua UBS: [TELEFONE LOCAL]
+- Para achar sua UBS: {{contato:achar-ubs}}
 
 #### Se piorar
 - Se aparecer um sinal de alerta, ligue 192.
@@ -192,7 +192,7 @@ Resumo: Na maioria das vezes, o caminho começa no postinho. Ele avalia seu caso
 
 #### Onde fica
 - Procure a UBS mais perto da sua casa. [REVISAR: confirmar regra de território em Vitória]
-- Para achar sua UBS: [TELEFONE LOCAL]
+- Para achar sua UBS: {{contato:achar-ubs}}
 
 #### Se piorar
 - Se aparecer um sinal de alerta, ligue 192.

@@ -22,9 +22,11 @@ Visual: site/estilo.css. Interações: site/app.js.
 Nos templates, {{secao:N}} vira o endereço da seção "## N. ..." da cartilha.
 """
 
+import datetime
 import html
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -52,6 +54,9 @@ def fontes(m, ref=""):
     return f'<span class="fonte">(Fonte: {links})</span>'
 
 
+# Data mostrada em "Atualizado em" (preenchida em main).
+ATUALIZADO = ""
+
 # Página onde ficam as referências. Vazio = a mesma página (cartilha.html).
 REF_ATUAL = ""
 
@@ -61,6 +66,9 @@ def inline(texto, ref=None):
     if ref is None:
         ref = REF_ATUAL
     t = html.escape(texto, quote=False)
+    # aspas tipográficas: "postinho" vira “postinho”
+    t = re.sub(r'(^|[\s(\[—–/])"', "\\1“", t)
+    t = t.replace('"', "”")
     # links
     t = re.sub(r"(https?://[^\s<]+[^\s<.,;:)])", r'<a href="\1">\1</a>', t)
     # marcas para os autores
@@ -368,6 +376,14 @@ def tabela_niveis(linhas):
     return niveis
 
 
+# Ícones dos andares de "Conheça o SUS" (1: cuidado do dia a dia, 2: especialista, 3: hospital)
+ICONES_ANDAR = {
+    1: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M6.5 12h3l1.5-2.5 2 5 1.5-2.5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    2: '<svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 13v2a5 5 0 0 0 10 0v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    3: '<svg viewBox="0 0 24 24"><path d="M3 6v13M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="11.5" r="2" fill="currentColor"/></svg>',
+}
+
+
 def gerar_conheca(md, sumario):
     global REF_ATUAL
     REF_ATUAL = "cartilha.html"
@@ -393,9 +409,11 @@ def gerar_conheca(md, sumario):
             ancora = next((ident for ident, t in sumario if t.startswith(f"{i + 1}.")), "")
             andares.append(
                 f'<a class="andar andar-{i}" href="#andar-{i}" aria-haspopup="dialog">'
+                f'<span class="ico-andar" aria-hidden="true">{ICONES_ANDAR[i]}</span>'
                 f'<span class="andar-num">{html.escape(nv["degrau"])} andar</span>'
                 f'<strong>{inline(nv["nome"])}</strong>'
                 f'<span class="andar-onde">{inline(nv["onde"])}</span>'
+                f'<span class="ver-andar" aria-hidden="true">Ver o que faz ›</span>'
                 f'<span class="janelas" aria-hidden="true"><i></i><i></i><i></i></span></a>')
             paineis.append(
                 f'<dialog class="painel andar-{i}" id="painel-{i}" aria-labelledby="titulo-painel-{i}">'
@@ -512,6 +530,52 @@ def ler_teste(md):
 
 
 
+# ---------- Contatos locais (conteudo/contatos.md) ----------
+
+def ler_contatos():
+    arq = RAIZ / "conteudo" / "contatos.md"
+    contatos, atual = {}, None
+    if not arq.exists():
+        return contatos
+    for linha in arq.read_text(encoding="utf-8").splitlines():
+        s = linha.strip()
+        if s.startswith("### "):
+            atual = s[4:].strip()
+        elif atual and s.startswith("Contato:"):
+            contatos[atual] = s[len("Contato:"):].strip()
+    return contatos
+
+
+def aplicar_contatos(texto, nome, contatos):
+    """Troca {{contato:chave}} pelo contato de conteudo/contatos.md (menos nas notas '>')."""
+    linhas = []
+    for n, linha in enumerate(texto.splitlines(), 1):
+        if not linha.lstrip().startswith(">"):
+            def troca(m):
+                chave = m.group(1)
+                if chave not in contatos:
+                    sys.exit(f"Erro em conteudo/{nome}, linha {n}: o contato '{chave}' não existe em conteudo/contatos.md")
+                return contatos[chave]
+            linha = re.sub(r"\{\{contato:([\w-]+)\}\}", troca, linha)
+        linhas.append(linha)
+    return "\n".join(linhas) + ("\n" if texto.endswith("\n") else "")
+
+
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
+         "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+
+def data_atualizacao():
+    """Data do último commit (no GitHub, a da publicação). Sem git, a data de hoje."""
+    try:
+        iso = subprocess.run(["git", "log", "-1", "--format=%cs"], cwd=RAIZ,
+                             capture_output=True, text=True, check=True).stdout.strip()
+        d = datetime.date.fromisoformat(iso)
+    except Exception:
+        d = datetime.date.today()
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
 # ---------- Aviso de palavras difíceis (conteudo/PALAVRAS_DIFICEIS.md) ----------
 
 def avisar_palavras(textos):
@@ -554,11 +618,15 @@ def trocar_secoes(pagina, sumario):
             sys.exit(f"Erro: o template pede a seção {n}, mas a cartilha não tem '## {n}. ...'")
         return ids[n]
 
+    pagina = pagina.replace("{{atualizado}}", ATUALIZADO)
     return re.sub(r"\{\{secao:(\d+)\}\}", troca, pagina)
 
 
 def main():
-    md = ORIGEM.read_text(encoding="utf-8")
+    contatos = ler_contatos()
+    global ATUALIZADO
+    ATUALIZADO = data_atualizacao()
+    md = aplicar_contatos(ORIGEM.read_text(encoding="utf-8"), "cartilha.md", contatos)
     sumario = []
     corpo = blocos(md.splitlines(), sumario)
 
@@ -567,7 +635,7 @@ def main():
     cartilha = cartilha.replace("{{sumario}}", itens).replace("{{conteudo}}", corpo)
     (SITE / "cartilha.html").write_text(trocar_secoes(cartilha, sumario), encoding="utf-8")
 
-    roteiro_md = ROTEIRO.read_text(encoding="utf-8")
+    roteiro_md = aplicar_contatos(ROTEIRO.read_text(encoding="utf-8"), "pra-onde-eu-vou.md", contatos)
     dados = json.dumps(ler_roteiro(roteiro_md), ensure_ascii=False).replace("</", "<\\/")
     pra_onde = TEMPLATE_PRA_ONDE.read_text(encoding="utf-8").replace("{{roteiro}}", dados)
     (SITE / "pra-onde.html").write_text(trocar_secoes(pra_onde, sumario), encoding="utf-8")
@@ -578,7 +646,7 @@ def main():
         conheca = conheca.replace("{{" + chave + "}}", valor)
     (SITE / "conheca.html").write_text(trocar_secoes(conheca, sumario), encoding="utf-8")
 
-    teste_md = (RAIZ / "conteudo" / "teste.md").read_text(encoding="utf-8")
+    teste_md = aplicar_contatos((RAIZ / "conteudo" / "teste.md").read_text(encoding="utf-8"), "teste.md", contatos)
     dados_teste = json.dumps(ler_teste(teste_md), ensure_ascii=False).replace("</", "<\\/")
     teste = (SITE / "template-teste.html").read_text(encoding="utf-8").replace("{{teste}}", dados_teste)
     (SITE / "teste.html").write_text(trocar_secoes(teste, sumario), encoding="utf-8")

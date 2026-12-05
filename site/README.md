@@ -11,6 +11,7 @@ O texto **não** é escrito aqui. Ele vem de `conteudo/`:
 - `conteudo/cartilha.md`: a cartilha completa.
 - `conteudo/pra-onde-eu-vou.md`: as perguntas e os resultados de "Pra onde eu vou?". O começo do arquivo explica como editar.
 - `conteudo/teste.md`: os cartões de "Mito ou verdade" e os casos de "Você decide". O começo do arquivo explica como editar.
+- `conteudo/contatos.md`: os telefones e endereços de Vitória. Nos textos, eles aparecem como `{{contato:nome}}`. Quando um número for confirmado, mude só neste arquivo.
 
 1. Edite o arquivo em `conteudo/` (pode ser pelo próprio GitHub).
 2. Faça commit na `main`. O GitHub gera e publica o site sozinho em 1 ou 2 minutos (aba **Actions**).
@@ -72,6 +73,8 @@ O gerador entende o Markdown usado na cartilha: títulos, parágrafos, listas, t
 - `ligue 192`, `ligue 188` etc. viram botões que fazem a ligação no celular.
 - Em "Pra onde eu vou?", o parágrafo com uma linha que começa com `→` vira um cartão colorido: vermelho se a resposta tiver 192 ou 188, amarelo se tiver UPA, verde nos outros casos (postinho).
 - `[REVISAR: ...]` e `[TELEFONE LOCAL]` aparecem destacados, para os autores acharem fácil.
+- Aspas retas (`"postinho"`) viram aspas tipográficas (“postinho”).
+- O rodapé mostra "Atualizado em" com a data da última mudança publicada.
 - A nota do começo da cartilha (o bloco que começa com `STATUS: RASCUNHO`) é só para os autores: ela não aparece no site.
 
 ## Acessibilidade

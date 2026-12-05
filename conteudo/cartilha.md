@@ -8,6 +8,7 @@
 > Marcas usadas neste rascunho:
 > - **[REVISAR]**: ponto com dúvida, ou que muda de cidade para cidade.
 > - **[TELEFONE LOCAL]**: lugar para pôr um telefone ou endereço de Vitória/ES.
+> - **{{contato:nome}}**: o telefone ou endereço fica em `contatos.md`, para mudar em todos os lugares de uma vez.
 > - **(Fonte: …)**: de onde veio a informação. O número indica a lista de referências no fim.
 >
 > Conferência de fontes: as páginas do gov.br foram abertas e comparadas com o texto em 4 dez. 2026, e as leis do planalto.gov.br em 5 dez. 2026. As portarias e uma publicação do Ministério da Saúde **não puderam ser abertas** (o site bvsms.saude.gov.br recusa o acesso automático). Elas estão marcadas como "não conferido" nas referências.
@@ -81,7 +82,7 @@ A maior parte dos problemas de saúde pode ser resolvida no postinho. Veja exemp
 - Leve **documento com foto, CPF e Cartão SUS**, se tiver. [REVISAR]
 - Pergunte como marcar consulta. Cada UBS tem seu jeito de agendar. [REVISAR]
 - Horário de funcionamento: [REVISAR: horário das UBS de Vitória]
-- Para achar sua UBS: [TELEFONE LOCAL]
+- Para achar sua UBS: {{contato:achar-ubs}}
 
 ---
 
@@ -109,7 +110,7 @@ No SUS, você **não marca o especialista direto**. O caminho é este:
 
 **Dica:** mudou de telefone ou de endereço? Avise o postinho. Assim você não perde o aviso da consulta.
 
-Dúvidas sobre sua consulta marcada: [TELEFONE LOCAL]
+Dúvidas sobre sua consulta marcada: {{contato:consulta-marcada}}
 
 ---
 
@@ -164,13 +165,13 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 - Atende casos que precisam de atendimento rápido. Exemplos: febre acima de 39 °C, corte com pouco sangue, suspeita de fratura, queda com torção e dor forte, cólica de rim e vômito que não para. (Fonte: 13)
 - A UPA faz o primeiro atendimento. Se você precisar ser internado, ela encaminha para o hospital. (Fonte: 13)
 - Use quando o problema não pode esperar e o postinho está fechado.
-- UPAs em Vitória: [TELEFONE LOCAL]
+- UPAs em Vitória: {{contato:upas-vitoria}}
 
 **Pronto-socorro do hospital**
 
 - Fica dentro do hospital. Atende os **casos mais graves**, que podem precisar de cirurgia ou UTI. [REVISAR]
 - Muitas vezes o paciente chega pelo SAMU ou é transferido da UPA. (Fonte: 12, 13)
-- Prontos-socorros de referência em Vitória: [TELEFONE LOCAL] [REVISAR]
+- Prontos-socorros de referência em Vitória: {{contato:pronto-socorro-vitoria}}
 
 ### Quem é atendido primeiro?
 
@@ -318,8 +319,8 @@ O SUS tem uma carta com os direitos e deveres de quem usa os serviços de saúde
 ### Como reclamar ou elogiar
 
 - **Ouvidoria do SUS: ligue 136.** Também dá para usar o formulário na internet ou o WhatsApp. A Ouvidoria garante o sigilo, e você pode se manifestar sem se identificar. (Fonte: 18)
-- Ouvidoria da Secretaria de Saúde de Vitória: [TELEFONE LOCAL]
-- Ouvidoria da Secretaria de Saúde do Espírito Santo: [TELEFONE LOCAL]
+- Ouvidoria da Secretaria de Saúde de Vitória: {{contato:ouvidoria-vitoria}}
+- Ouvidoria da Secretaria de Saúde do Espírito Santo: {{contato:ouvidoria-es}}
 
 ---
 

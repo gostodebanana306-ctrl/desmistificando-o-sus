@@ -679,14 +679,21 @@ dialog.painel-acess[open] { animation: subir 0.3s cubic-bezier(.2,.9,.3,1); }
 .andar-onde { display: block; font-weight: 700; font-size: 1rem; opacity: 0.95; max-width: 70%; }
 .janelas { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(3, 18px); gap: 6px; }
 .janelas i { width: 18px; height: 22px; border-radius: 5px; background: rgba(255,255,255,0.75); }
-.andar::after {
-  content: "›"; position: absolute; right: 0.8rem; bottom: 0.3rem;
-  font-size: 1.6rem; font-weight: 900; opacity: 0.8;
+.ico-andar {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 0.4rem;
+  border-radius: 50%; background: rgba(255,255,255,0.22); vertical-align: middle;
 }
+.ico-andar svg { width: 20px; height: 20px; }
+.andar.andar-2 .ico-andar { background: rgba(255,255,255,0.45); }
+.ver-andar {
+  display: inline-block; margin-top: 0.45rem; padding: 0.15rem 0.65rem; border-radius: 999px;
+  background: rgba(255,255,255,0.2); font-weight: 800; font-size: 0.85rem;
+}
+.andar.andar-2 .ver-andar { background: rgba(255,255,255,0.5); }
 .andar.andar-3 { background: var(--azul); }
 .andar.andar-2 { background: #f2b705; color: #2a2000; }
 .andar.andar-2 .janelas i { background: rgba(255,255,255,0.7); }
-.andar.andar-1 { background: var(--verde); padding-bottom: 1.4rem; min-height: 140px; }
+.andar.andar-1 { background: #00843F; padding-bottom: 1.4rem; min-height: 140px; }
 .andar.andar-1 .janelas { display: none; }
 .andar.andar-1::before {
   content: ""; position: absolute; right: 1.4rem; bottom: 0;
@@ -709,7 +716,7 @@ dialog.painel::backdrop { background: rgba(16, 33, 52, 0.55); }
 @keyframes subir { from { transform: translateY(100%); } to { transform: none; } }
 .painel-topo { position: relative; padding: 1.1rem 3.6rem 0.9rem 1.2rem; color: #fff; flex: none; }
 .painel-topo h2 { margin: 0.4rem 0 0; font-size: 1.55rem; }
-.painel.andar-1 .painel-topo { background: var(--verde); }
+.painel.andar-1 .painel-topo { background: #00843F; }
 .painel.andar-2 .painel-topo { background: #f2b705; color: #2a2000; }
 .painel.andar-3 .painel-topo { background: var(--azul); }
 .fechar {
