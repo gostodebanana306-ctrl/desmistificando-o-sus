@@ -22,9 +22,9 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 
 | # | Ideia | Para quê | Impacto | Esforço |
 |---|---|---|---|---|
-| I1 | **Palavras tocáveis.** Na cartilha, no "Conheça o SUS" e nos resultados, as 36 palavras do "Palavras do SUS" ficam sublinhadas com pontinhos. Ao tocar, abre um balão com a explicação. | A pessoa entende a palavra difícil na hora, sem sair da página. Usa o texto que já existe em `palavras.md`. | ●●● | M |
-| I2 | **"Suas respostas" no resultado de "Pra onde eu vou?"** Uma linha como "Você respondeu: dor no peito? Não · Falta de ar? Não · Atendimento rápido? Sim", com o botão "Mudar uma resposta". | A pessoa entende por que chegou naquele lugar e corrige um toque errado sem recomeçar. | ●●● | P |
-| I3 | **Os 5 passos do encaminhamento em desenho**, no andar 2 do "Conheça o SUS": postinho → papel de encaminhamento → fila da regulação → aviso da data → volta ao postinho. Cada passo acende ao rolar a tela. | É o ponto mais confuso para o público, e hoje é uma lista. O texto continua o mesmo da seção 3. | ●●● | M |
+| I1 ✔ | **Palavras tocáveis.** Na cartilha, no "Conheça o SUS" e nos resultados, as 36 palavras do "Palavras do SUS" ficam sublinhadas com pontinhos. Ao tocar, abre um balão com a explicação. | A pessoa entende a palavra difícil na hora, sem sair da página. Usa o texto que já existe em `palavras.md`. | ●●● | M |
+| I2 ✔ | **"Suas respostas" no resultado de "Pra onde eu vou?"** Uma linha como "Você respondeu: dor no peito? Não · Falta de ar? Não · Atendimento rápido? Sim", com o botão "Mudar uma resposta". | A pessoa entende por que chegou naquele lugar e corrige um toque errado sem recomeçar. | ●●● | P |
+| I3 ✔ | **Os 5 passos do encaminhamento em desenho**, no andar 2 do "Conheça o SUS": postinho → papel de encaminhamento → fila da regulação → aviso da data → volta ao postinho. Cada passo acende ao rolar a tela. | É o ponto mais confuso para o público, e hoje é uma lista. O texto continua o mesmo da seção 3. | ●●● | M |
 | I4 | **Lista "O que levar"** para marcar antes de sair de casa: documento com foto, CPF, Cartão SUS, caderneta de vacina, receitas e exames. Fica guardada no celular. | Transforma uma dica da cartilha em uma ação. ⚠ A lista exata está marcada [REVISAR] na cartilha. | ●● | P (A?) |
 | I5 | **Teste melhor:** perguntas em ordem sorteada; no fim, "Reveja o que você errou", com a explicação de cada erro; jogar de novo mostra cartões em outra ordem. | Dá vontade de jogar de novo e ensina mais com os erros. | ●● | P |
 | I6 | **Mais perguntas no teste.** Hoje são 8 mitos e 8 casos. Exemplos de temas: direitos, nome social, prontuário, CAPS, vacinas. | Mais conteúdo para quem gosta do jogo. Os textos saem da cartilha. | ●● | P (A?) |
@@ -46,7 +46,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 
 | # | Ideia | Para quê | Impacto | Esforço |
 |---|---|---|---|---|
-| F1 | **"Minha UBS":** a pessoa escreve o nome e o telefone do postinho dela, e do agente comunitário se quiser. Fica guardado só no celular e aparece na tela inicial e no resultado "Vá ao postinho", com botão de ligar. | Resolve, para cada pessoa, a falta dos telefones locais (hoje [TELEFONE LOCAL]). O site não inventa nenhum número: quem escreve é a pessoa. | ●●● | M |
+| F1 ✔ | **"Minha UBS":** a pessoa escreve o nome e o telefone do postinho dela, e do agente comunitário se quiser. Fica guardado só no celular e aparece na tela inicial e no resultado "Vá ao postinho", com botão de ligar. | Resolve, para cada pessoa, a falta dos telefones locais (hoje [TELEFONE LOCAL]). O site não inventa nenhum número: quem escreve é a pessoa. | ●●● | M |
 | F2 | **Cartão de bolso para imprimir:** 192, 136, 188 e "Minha UBS" (F1), no tamanho de um cartão. | Para ter na carteira ou na geladeira. Útil para idosos. | ●● | P |
 | F3 | **Busca geral:** a busca do "Palavras do SUS" passa a achar também trechos da cartilha e dos direitos ("vacina" mostra a palavra, a seção 2 e a situação 3 da seção 6). | Achar uma informação sem saber em que página ela está. | ●● | M |
 | F4 ✔ | **Aviso de "versão nova":** quando o site for atualizado, quem tem a cópia guardada vê "Tem uma versão nova. Toque para atualizar." | Depois da revisão dos autores, garante que ninguém fique com o texto antigo. | ●● | P |
@@ -70,7 +70,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 ## Ordem sugerida
 
 1. ✔ **Pacote 1: proteger o que já existe.** O1, O3 e F4. Pequenos, e evitam que um erro chegue ao ar depois da revisão.
-2. **Pacote 2: o maior ganho para o público.** I1 (palavras tocáveis), I2 (suas respostas), F1 (Minha UBS) e I3 (passos do encaminhamento).
+2. ✔ **Pacote 2: o maior ganho para o público.** I1 (palavras tocáveis), I2 (suas respostas), F1 (Minha UBS) e I3 (passos do encaminhamento).
 3. **Pacote 3: deixar mais bonito e gostoso de usar.** E2 (direitos em grupos), E4 (resultado mais visual), I5 (teste melhor) e E6.
 4. **Pacote 4: maior.** E1 (modo escuro), F3 (busca geral) e F2 (cartão de bolso).
 5. **Com os autores:** I4, I6, I7, F6 (C3 e C4), F7 e O6.

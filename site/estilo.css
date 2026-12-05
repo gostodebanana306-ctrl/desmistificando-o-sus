@@ -616,6 +616,101 @@ dialog.painel-secoes::backdrop { background: rgba(16, 42, 84, 0.45); }
 }
 .aviso-ligar strong { display: block; font-family: var(--titulo); font-size: 2.6rem; line-height: 1.1; color: #FFD43B; }
 
+/* ---------- os 5 passos do encaminhamento (seção 3 e andar 2) ---------- */
+ol.passos-encaminhamento { list-style: none; margin: 1rem 0; padding: 0; counter-reset: passo; }
+.passos-encaminhamento li {
+  position: relative; display: flex; gap: 0.9rem; align-items: flex-start;
+  margin: 0; padding: 0 0 1.1rem; counter-increment: passo;
+}
+.passos-encaminhamento li:not(:last-child)::before {
+  content: ""; position: absolute; left: 31px; top: 64px; bottom: 0; width: 3px; border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, #8FB8E3 0 6px, transparent 6px 11px);
+}
+.passo-ico {
+  position: relative; flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--azul-claro); border: 3px solid #BFD6EF;
+  transition: background 0.4s, border-color 0.4s, transform 0.4s;
+}
+.passo-ico svg { width: 42px; height: 42px; }
+.passo-ico::after {
+  content: counter(passo); position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--azul); color: #fff; font-weight: 900; font-size: 0.9rem;
+  border: 2px solid var(--cartao);
+}
+.passo-texto { flex: 1; min-width: 0; padding-top: 0.3rem; }
+.passos-encaminhamento li:first-child .passo-ico, .passos-encaminhamento li:last-child .passo-ico { background: #E2F6EA; border-color: #A5DDBC; }
+/* acender ao rolar (só com JavaScript e sem "reduzir movimento") */
+.passos-encaminhamento.acender li .passo-ico { opacity: 0.35; transform: scale(0.8); transition: opacity 0.45s, transform 0.45s cubic-bezier(.2,.9,.3,1.4); }
+.passos-encaminhamento.acender li.aceso .passo-ico { opacity: 1; transform: none; }
+
+/* ---------- Minha UBS (guardada só no celular) ---------- */
+.minha-ubs:empty { display: none; }
+.tela-resultado .minha-ubs { margin: 0.8rem 1.2rem 0; }
+.inicio-texto ~ .minha-ubs, main > .minha-ubs { margin: 0.4rem 1rem 0.8rem; }
+.cartao-ubs {
+  display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem;
+  border-radius: 20px; background: #E2F6EA; border: 2px solid #BFE8CF; color: var(--texto);
+}
+.cartao-ubs.vazio { background: var(--cartao); border-style: dashed; border-color: #8FD3AA; }
+.ico-ubs svg { width: 44px; height: 44px; display: block; }
+.cartao-ubs > div { flex: 1; min-width: 0; }
+.cartao-ubs h2 { margin: 0 0 0.3rem; font-family: var(--titulo); font-size: 1.3rem; line-height: 1.15; color: #00602f; overflow-wrap: anywhere; }
+.cartao-ubs p { margin: 0 0 0.5rem; }
+.rotulo-ubs { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #00602f; }
+.agente-ubs { margin-top: 0.6rem !important; }
+.cartao-ubs .botao-texto, .botoes-ubs .botao-texto { width: auto; padding-left: 0; padding-right: 0; }
+.botao-ubs, a.ligar-ubs {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.55rem 1.1rem;
+  border: 0; border-radius: 999px; background: #00703b; color: #fff; font: inherit; font-weight: 800;
+  text-decoration: none; cursor: pointer; margin: 0.2rem 0.4rem 0.3rem 0; width: auto;
+}
+a.ligar-ubs svg { width: 20px; height: 20px; }
+a.ligar-ubs span { font-weight: 700; white-space: nowrap; }
+.tela .cartao-ubs h2 { font-size: 1.3rem; margin: 0 0 0.3rem; text-align: left; }
+.tela .cartao-ubs { text-align: left; }
+dialog.form-ubs {
+  width: min(94vw, 28rem); max-height: 90dvh; padding: 1.2rem; border: none; border-radius: 24px;
+  background: var(--cartao); color: var(--texto); font-family: var(--corpo); box-shadow: var(--sombra-forte);
+}
+dialog.form-ubs::backdrop { background: rgba(16, 42, 84, 0.45); }
+.form-ubs h2 { margin: 0 0 0.4rem; font-family: var(--titulo); color: #00602f; }
+.nota-ubs { margin: 0 0 0.8rem; font-size: 0.98rem; }
+.form-ubs label { display: block; margin-top: 0.8rem; font-weight: 800; }
+.form-ubs .dica { display: block; font-size: 0.9rem; color: var(--suave); }
+.form-ubs input {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 0.3rem; padding: 0.7rem 0.8rem; min-height: 48px;
+  font: inherit; font-size: 1.05rem; border: 2px solid var(--linha); border-radius: 12px; background: #fff; color: #1a1a1a;
+}
+.form-ubs input:focus { border-color: var(--azul); outline: 3px solid var(--azul-claro); }
+.erro-ubs { margin: 0.6rem 0 0; color: #B3261E; font-weight: 800; }
+.erro-ubs:empty { display: none; }
+.botoes-ubs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 1rem; }
+.botoes-ubs .botao { width: auto; margin: 0; }
+.apagar-ubs { color: #B3261E !important; }
+
+/* ---------- palavras tocáveis (balão com a explicação) ---------- */
+a.termo {
+  color: inherit; text-decoration: underline dotted var(--azul-texto);
+  text-decoration-thickness: 2px; text-underline-offset: 0.22em; cursor: help;
+}
+a.termo:hover { background: var(--azul-claro); border-radius: 4px; }
+dialog.balao-palavra {
+  width: min(92vw, 26rem); max-height: 80dvh; padding: 1rem 1.1rem 1.1rem;
+  border: none; border-radius: 22px; background: var(--cartao); color: var(--texto);
+  font-family: var(--corpo); box-shadow: var(--sombra-forte);
+}
+dialog.balao-palavra[open] { animation: subir 0.25s cubic-bezier(.2,.9,.3,1); }
+dialog.balao-palavra::backdrop { background: rgba(16, 42, 84, 0.4); }
+.balao-topo { display: flex; align-items: center; gap: 0.4rem; }
+.balao-topo h2 { flex: 1; margin: 0; font-family: var(--titulo); font-size: 1.45rem; color: var(--azul-texto); line-height: 1.15; }
+.balao-topo .fechar {
+  font: inherit; font-size: 1.1rem; border: 0; border-radius: 50%; min-width: 44px; min-height: 44px;
+  background: var(--azul-claro); color: var(--texto); cursor: pointer;
+}
+.balao-texto { margin: 0.7rem 0 0.9rem; font-size: 1.08rem; line-height: 1.5; }
+.balao-rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.balao-mais { font-weight: 800; }
+
 /* ---------- aviso de versão nova (sw.js atualizado) ---------- */
 .aviso-versao {
   position: fixed; z-index: 70; left: 50%; bottom: 6.5rem; transform: translateX(-50%);
@@ -652,7 +747,7 @@ dialog.painel-secoes::backdrop { background: rgba(16, 42, 84, 0.45); }
 }
 
 @media print {
-  .emergencia, .nav-emergencia, .barra, .sumario, .busca, .botao-secoes, .painel-secoes, .aviso-offline, .aviso-versao, .pular, .botao-acess, .painel-acess, [vw] { display: none !important; }
+  .emergencia, .nav-emergencia, .barra, .sumario, .busca, .botao-secoes, .painel-secoes, .aviso-offline, .aviso-versao, .form-ubs, [data-editar-ubs], .pular, .botao-acess, .painel-acess, [vw] { display: none !important; }
   .app { box-shadow: none; max-width: none; }
   .secao { box-shadow: none; }
 }
@@ -740,6 +835,24 @@ dialog.painel-secoes::backdrop { background: rgba(16, 42, 84, 0.45); }
   75% { transform: translate(10px, -2px); } 100% { transform: translateX(0); }
 }
 @media (prefers-reduced-motion: reduce) { .predio .chegando { animation: none; } }
+/* "Suas respostas" no resultado: o caminho que levou até aqui, com "Mudar" */
+.suas-respostas { margin: 0.4rem 1.2rem 0.8rem; border: 2px solid var(--linha); border-radius: 18px; background: var(--cartao); }
+.suas-respostas summary {
+  padding: 0.75rem 1rem; min-height: 44px; font-weight: 800; color: var(--azul-texto); cursor: pointer;
+}
+.suas-respostas summary span { color: var(--suave); }
+.suas-respostas ol { list-style: none; margin: 0; padding: 0 0.5rem 0.5rem; }
+.suas-respostas li { border-top: 1px solid var(--linha); }
+.suas-respostas a {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.5rem;
+  min-height: 44px; color: var(--texto); text-decoration: none;
+}
+.suas-respostas .pergunta-curta { flex: 1 1 auto; min-width: 0; }
+.suas-respostas .r-nao, .suas-respostas .r-sim { padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.92rem; }
+.suas-respostas .r-nao { background: var(--azul-claro); color: var(--azul-texto); }
+.suas-respostas .r-sim { background: #DFF5E8; color: #00602f; }
+.suas-respostas .mudar { font-weight: 800; color: var(--azul-texto); text-decoration: underline; font-size: 0.92rem; }
+
 .bloco { padding: 0.2rem 1.2rem 0.4rem; border-top: 1px solid var(--linha); }
 .bloco h3 { font-size: 1.2rem; margin: 1rem 0 0.5rem; color: var(--azul-texto); }
 .fim-resultado { padding: 1rem 1.2rem 1.2rem; border-top: 1px solid var(--linha); }

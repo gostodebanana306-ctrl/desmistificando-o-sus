@@ -89,7 +89,12 @@ function servidor() {
     await p.click("a.botao.sim");
     await p.waitForTimeout(150);
     ok(p.url().endsWith("#r-" + q.sim) && (await p.$(".tela-resultado")) !== null, "pergunta " + q.id + ": Sim leva a " + q.sim);
+    ok((await p.$$(".suas-respostas li")).length === i + 1, "pergunta " + q.id + ": \"Suas respostas\" mostra " + (i + 1));
   }
+  await p.click(".suas-respostas summary");
+  await p.click(".suas-respostas li:first-child a");
+  await p.waitForTimeout(150);
+  ok(p.url().endsWith("#p-" + roteiro.perguntas[0].id), "\"Mudar\" volta para a pergunta");
   for (const id of Object.keys(roteiro.resultados)) {
     await p.goto(BASE + "pra-onde.html#r-" + id);
     await p.waitForTimeout(150);
@@ -129,6 +134,53 @@ function servidor() {
   ok((await p.$$eval(".palavra:not([hidden])", (l) => l.length)) >= 1, "a busca sem acento acha \"Regulação\"");
   await p.fill("#busca", "xyzw");
   ok(await p.isVisible(".sem-resultado"), "busca sem resultado mostra o aviso");
+
+  // 8. Palavras tocáveis, Minha UBS e passos do encaminhamento
+  console.log("8. Palavras tocáveis, Minha UBS e passos");
+  async function axeAqui(nome) {
+    await p.addScriptTag({ path: AXE });
+    const r = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations
+      .map((v) => v.id + " (" + v.nodes.length + ")"));
+    ok(r.length === 0, nome + " sem erro de acessibilidade" + (r.length ? ": " + r.join(", ") : ""));
+  }
+  for (const pg of ["cartilha.html", "conheca.html", "direitos.html", "pra-onde.html"]) {
+    await p.goto(BASE + pg);
+    const falta = await p.evaluate(() => {
+      const el = document.getElementById("palavras-dados");
+      const dados = el ? JSON.parse(el.textContent) : {};
+      const ids = [...document.querySelectorAll("a.termo")].map((a) => a.dataset.palavra);
+      const rot = document.getElementById("roteiro");
+      const doRoteiro = rot ? (rot.textContent.match(/data-palavra="[^"]+"/g) || []).map((m) => m.slice(14, -1)) : [];
+      return ids.concat(doRoteiro).filter((id) => !dados[id]);
+    });
+    ok(falta.length === 0, pg + ": toda palavra marcada tem explicação" + (falta.length ? ": " + falta.join(", ") : ""));
+  }
+  await p.goto(BASE + "cartilha.html");
+  await p.locator("a.termo").first().click();
+  await p.waitForTimeout(300);
+  ok(await p.isVisible("dialog.balao-palavra[open] h2"), "tocar numa palavra abre o balão");
+  await axeAqui("balão da palavra");
+  const limparUbs = () => p.evaluate(() => localStorage.setItem("sus-minha-ubs", "null"));
+  await p.goto(BASE + "index.html");
+  await limparUbs();
+  await p.reload();
+  await p.click("[data-editar-ubs]");
+  await axeAqui("formulário Minha UBS");
+  await p.fill("#ubs-nome", "UBS de teste");
+  await p.fill("#ubs-tel", "12");
+  await p.click(".botoes-ubs button[value=guardar]");
+  ok(await p.isVisible(".erro-ubs"), "Minha UBS: telefone curto mostra o aviso");
+  await p.fill("#ubs-tel", "(27) 3333-4444");
+  await p.click(".botoes-ubs button[value=guardar]");
+  ok((await p.getAttribute("a.ligar-ubs", "href")) === "tel:2733334444", "Minha UBS: guarda e mostra o botão de ligar");
+  await axeAqui("tela inicial com Minha UBS");
+  await p.goto(BASE + "pra-onde.html#r-ubs");
+  await p.waitForTimeout(300);
+  ok(await p.isVisible(".tela-resultado a.ligar-ubs"), "Minha UBS aparece no resultado do postinho");
+  await limparUbs();
+  await p.goto(BASE + "conheca.html#andar-2");
+  await p.waitForTimeout(300);
+  ok((await p.$$("#painel-2 .passos-encaminhamento li .passo-ico")).length === 5, "andar 2 mostra os 5 passos do encaminhamento com desenho");
 
   // 6. Links internos
   console.log("6. Links internos");

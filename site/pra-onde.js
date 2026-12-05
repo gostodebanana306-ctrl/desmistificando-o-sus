@@ -120,6 +120,35 @@
       "</section>";
   }
 
+  // ---------- suas respostas ----------
+  // Guarda a última resposta (qual pergunta e se foi Sim ou Não). Como as perguntas vêm em ordem,
+  // e o "Não" leva à próxima, dá para saber todas as respostas até o resultado.
+  var CHAVE = "sus-ultima-resposta";
+  main.addEventListener("click", function (ev) {
+    var a = ev.target.closest(".respostas a");
+    if (!a) return;
+    var i = indice(decodeURIComponent(location.hash.slice(3)));
+    try { sessionStorage.setItem(CHAVE, JSON.stringify({ i: i, sim: a.classList.contains("sim") })); } catch (e) {}
+  });
+
+  function suasRespostas(id) {
+    var u;
+    try { u = JSON.parse(sessionStorage.getItem(CHAVE) || "null"); } catch (e) { u = null; }
+    if (!u || u.i < 0 || !perguntas[u.i]) return "";
+    var p = perguntas[u.i];
+    // Confere se a resposta guardada leva mesmo a este resultado (quem abriu um link direto não vê a lista).
+    if (u.sim ? p.sim !== id : p.nao !== id) return "";
+    var itens = "";
+    for (var k = 0; k <= u.i; k++) {
+      var sim = k === u.i && u.sim;
+      itens += '<li><a href="#p-' + perguntas[k].id + '"><span class="pergunta-curta">' + (perguntas[k].curta || perguntas[k].pergunta) + "?</span> " +
+        '<strong class="' + (sim ? "r-sim" : "r-nao") + '">' + (sim ? "Sim" : "Não") + "</strong>" +
+        '<span class="mudar">Mudar<span class="so-leitor"> esta resposta</span></span></a></li>';
+    }
+    return '<details class="suas-respostas"><summary>Suas respostas <span>(' + (u.i + 1) + ")</span> · Mudar uma resposta</summary>" +
+      "<ol>" + itens + "</ol></details>";
+  }
+
   function telaResultado(id) {
     var r = resultados[id];
     var desenho = r.porta === "samu" ? telefone() : predio(r.porta, id);
@@ -135,6 +164,8 @@
       '<p class="rotulo">' + (r.porta === "samu" ? "Emergência" : "Sua porta é") + "</p>" +
       '<h2 tabindex="-1">' + r.titulo + "</h2>" +
       "<p>" + r.resumo + "</p>" + botao + comoChegar(r.porta) + ouvir() + "</div>" +
+      (r.porta === "ubs" ? '<div class="minha-ubs" data-minha-ubs></div>' : "") +
+      suasRespostas(id) +
       blocos +
       '<div class="fim-resultado">' +
       '<a class="botao" href="#inicio">Refazer as perguntas</a>' +
@@ -165,6 +196,7 @@
       html = telaInicio();
     }
     main.innerHTML = html;
+    if (window.SUS.minhaUbs) window.SUS.minhaUbs.preencher(main);
     var agora = ordem(h);
     if (ordemAnterior !== null && agora !== ordemAnterior) {
       main.querySelector(".tela").classList.add(agora > ordemAnterior ? "entra-dir" : "entra-esq");

@@ -279,7 +279,7 @@ def ler_roteiro(md):
             if not re.fullmatch(r"[a-z0-9-]+", nome):
                 erro(f"linha {n}: o nome '{nome}' deve ter só letras minúsculas, números e hífen")
             if parte == "perguntas":
-                atual = {"id": nome, "tipo": "normal", "pergunta": "", "itens": [], "fonte": "",
+                atual = {"id": nome, "tipo": "normal", "pergunta": "", "curta": "", "itens": [], "fonte": "",
                          "sim": None, "nao": None}
                 perguntas.append(atual)
             else:
@@ -293,13 +293,15 @@ def ler_roteiro(md):
             bloco = {"titulo": inline(s[5:].strip(), ref), "itens": [], "notas": []}
             atual["blocos"].append(bloco)
             continue
-        m = re.match(r"^(Tipo|Pergunta|Fonte|Se sim|Se não|Porta|Título|Resumo|Botão):\s*(.*)$", s)
+        m = re.match(r"^(Tipo|Pergunta|Curta|Fonte|Se sim|Se não|Porta|Título|Resumo|Botão):\s*(.*)$", s)
         if m and bloco is None:
             campo, valor = m.group(1), m.group(2).strip()
             if campo == "Tipo":
                 atual["tipo"] = valor
             elif campo == "Pergunta":
                 atual["pergunta"] = inline(valor, ref)
+            elif campo == "Curta":
+                atual["curta"] = inline(valor, ref)
             elif campo == "Fonte":
                 atual["fonte"] = inline(f"(Fonte: {valor})", ref)
             elif campo == "Se sim":
@@ -382,6 +384,48 @@ ICONES_ANDAR = {
     2: '<svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 13v2a5 5 0 0 0 10 0v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     3: '<svg viewBox="0 0 24 24"><path d="M3 6v13M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="11.5" r="2" fill="currentColor"/></svg>',
 }
+
+
+# ---------- Os 5 passos do encaminhamento, com desenho ----------
+# A lista numerada logo depois do título "... encaminhamento" (seção 3) ganha um desenho em cada passo.
+# O texto é o mesmo da cartilha. O app.js acende cada passo quando ele aparece na tela.
+ICONES_PASSOS = [
+    # 1. postinho
+    '<path d="M6 21 L24 8 L42 21Z" fill="#00843F"/><rect x="10" y="19" width="28" height="21" rx="3" fill="#00A859"/>'
+    '<rect x="20" y="27" width="8" height="13" rx="2" fill="#fff"/><rect x="13" y="24" width="5" height="5" rx="1" fill="#E2F6EA"/><rect x="30" y="24" width="5" height="5" rx="1" fill="#E2F6EA"/>',
+    # 2. papel do encaminhamento
+    '<rect x="12" y="6" width="24" height="34" rx="3" fill="#fff" stroke="#0055A5" stroke-width="2.5"/>'
+    '<path d="M17 14h14M17 20h14M17 26h9" stroke="#0055A5" stroke-width="2.5" stroke-linecap="round"/>'
+    '<path d="M27 33 l3 3 l6 -7" stroke="#00A859" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    # 3. fila da regulação: pessoas em fila, a mais grave na frente
+    '<circle cx="10" cy="17" r="4.5" fill="#E63946"/><rect x="5.5" y="23" width="9" height="15" rx="4.5" fill="#E63946"/>'
+    '<circle cx="24" cy="17" r="4.5" fill="#0055A5"/><rect x="19.5" y="23" width="9" height="15" rx="4.5" fill="#0055A5"/>'
+    '<circle cx="38" cy="17" r="4.5" fill="#0055A5" opacity=".6"/><rect x="33.5" y="23" width="9" height="15" rx="4.5" fill="#0055A5" opacity=".6"/>'
+    '<path d="M4 8 h40" stroke="#8a6a00" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 5"/>',
+    # 4. aviso da data: calendário com sino
+    '<rect x="7" y="10" width="28" height="28" rx="4" fill="#fff" stroke="#0055A5" stroke-width="2.5"/><rect x="7" y="10" width="28" height="8" rx="3" fill="#0055A5"/>'
+    '<path d="M14 6v7M28 6v7" stroke="#0055A5" stroke-width="2.5" stroke-linecap="round"/><rect x="13" y="23" width="6" height="5" rx="1" fill="#FFD43B"/>'
+    '<circle cx="36" cy="34" r="8" fill="#FFD43B"/><path d="M32.5 36.5h7M33.5 36.5v-3a2.5 2.5 0 0 1 5 0v3M35 39h2" stroke="#1a1a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+    # 5. volta ao postinho
+    '<path d="M14 21 L28 11 L42 21Z" fill="#00843F"/><rect x="17" y="20" width="22" height="18" rx="3" fill="#00A859"/><rect x="25" y="27" width="6" height="11" rx="1.5" fill="#fff"/>'
+    '<path d="M12 40 C4 40 4 28 10 26" stroke="#0055A5" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M6 24 l5 1.5 l-2 4.5" stroke="#0055A5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+]
+
+
+def passos_encaminhamento(pagina):
+    m = re.search(r'(<h3[^>]*>[^<]*encaminhamento</h3>(?:(?!<h[23]).)*?)<ol>(.*?)</ol>', pagina, re.S)
+    if not m:
+        print("Atenção: não achei a lista de passos do encaminhamento (seção 3) para desenhar.")
+        return pagina
+    itens = re.findall(r"<li([^>]*)>(.*?)</li>", m.group(2), re.S)
+    if len(itens) != len(ICONES_PASSOS):
+        print(f"Atenção: o encaminhamento tem {len(itens)} passos e há {len(ICONES_PASSOS)} desenhos. Os desenhos ficaram de fora.")
+        return pagina
+    lis = "".join(
+        f'<li{attrs}><span class="passo-ico" aria-hidden="true"><svg viewBox="0 0 48 48">{ico}</svg></span>'
+        f'<div class="passo-texto">{texto}</div></li>'
+        for (attrs, texto), ico in zip(itens, ICONES_PASSOS))
+    return pagina[:m.start()] + m.group(1) + f'<ol class="passos-encaminhamento">{lis}</ol>' + pagina[m.end():]
 
 
 def gerar_conheca(md, sumario):
@@ -640,6 +684,103 @@ def avisar_palavras(textos):
         print("\n".join(achados))
 
 
+# ---------- Palavras tocáveis: a palavra difícil abre um balão com a explicação ----------
+
+PALAVRAS = []  # preenchida por gerar_palavras: [{"id", "nomes", "texto"}]
+NAO_MARCAR = {"SUS"}  # aparece em todo lugar; marcar só atrapalharia a leitura
+PULAR_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "button", "script", "style", "svg", "title", "summary", "label", "strong"}
+
+
+def _regex_palavras():
+    nomes = []
+    for p in PALAVRAS:
+        for n in p["nomes"]:
+            if n not in NAO_MARCAR:
+                nomes.append((n, p["id"]))
+    nomes.sort(key=lambda x: -len(x[0]))
+    por_nome = {n.lower(): i for n, i in nomes}
+    padrao = re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n, _ in nomes) + r")(?![\w-])", re.I)
+    return padrao, por_nome
+
+
+def marcar_texto(texto, usados):
+    """Marca a 1ª vez que cada palavra aparece (o conjunto 'usados' guarda as já marcadas)."""
+    if not PALAVRAS:
+        return texto
+    padrao, por_nome = _regex_palavras()
+
+    def troca(m):
+        ident = por_nome[m.group(1).lower()]
+        if ident in usados:
+            return m.group(0)
+        usados.add(ident)
+        return f'<a class="termo" href="palavras.html#{ident}" data-palavra="{ident}">{m.group(1)}</a>'
+
+    partes = re.split(r"(<[^>]+>)", texto)
+    pilha = []
+    for k, parte in enumerate(partes):
+        if parte.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", parte)
+            if m and m.group(2).lower() in PULAR_TAGS and not parte.endswith("/>"):
+                if m.group(1):
+                    if pilha:
+                        pilha.pop()
+                else:
+                    pilha.append(m.group(2).lower())
+            continue
+        if not pilha and parte.strip():
+            partes[k] = padrao.sub(troca, parte)
+    return "".join(partes)
+
+
+def marcar_pagina(pagina, usadas_na_pagina):
+    """Marca as palavras dentro de <main>. Recomeça a cada seção ou painel. Pula as Referências."""
+    ini, fim = pagina.find("<main"), pagina.find("</main>")
+    if ini < 0 or fim < 0:
+        return pagina
+    miolo = pagina[ini:fim]
+    pedacos = re.split(r"(?=<section|<dialog)", miolo)
+    for k, ped in enumerate(pedacos):
+        if re.match(r'<section[^>]*id="[^"]*referencias', ped):
+            continue
+        usados = set()
+        pedacos[k] = marcar_texto(ped, usados)
+        usadas_na_pagina |= usados
+    return pagina[:ini] + "".join(pedacos) + pagina[fim:]
+
+
+def marcar_roteiro(roteiro):
+    """Pra onde eu vou?: marca as palavras em cada pergunta e em cada resultado (o texto vai em JSON)."""
+    todas = set()
+    for p in roteiro["perguntas"]:
+        usados = set()
+        p["itens"] = [marcar_texto(t, usados) for t in p["itens"]]
+        todas |= usados
+    for r in roteiro["resultados"].values():
+        usados = set()
+        r["resumo"] = marcar_texto(r["resumo"], usados)
+        for b in r["blocos"]:
+            b["itens"] = [marcar_texto(t, usados) for t in b["itens"]]
+            b["notas"] = [marcar_texto(t, usados) for t in b["notas"]]
+        todas |= usados
+    return todas
+
+
+def dados_palavras(usadas):
+    """JSON com a explicação só das palavras marcadas na página (lido pelo app.js)."""
+    dados = {p["id"]: {"nome": p["nomes"][0], "texto": p["texto"]} for p in PALAVRAS if p["id"] in usadas}
+    return ('<script type="application/json" id="palavras-dados">' +
+            json.dumps(dados, ensure_ascii=False).replace("</", "<\\/") + "</script>\n")
+
+
+def com_palavras(pagina, extra=frozenset()):
+    usadas = set(extra)
+    pagina = marcar_pagina(pagina, usadas)
+    if not usadas:
+        return pagina
+    return pagina.replace("</body>", dados_palavras(usadas) + "</body>", 1)
+
+
 def gerar_palavras(md):
     """Palavras do SUS (conteudo/palavras.md): um cartão por palavra, com link para a seção da cartilha."""
     global REF_ATUAL
@@ -671,6 +812,7 @@ def gerar_palavras(md):
         if len(it["nomes"]) > 1:
             outros = '<span class="outros-nomes">Também chamado: ' + ", ".join(html.escape(x) for x in it["nomes"][1:]) + "</span>"
         busca = html.escape(" ".join(it["nomes"]) + " " + it["busca"], quote=True)
+        PALAVRAS.append({"id": ident, "nomes": it["nomes"], "texto": inline(" ".join(it["texto"]))})
         html_itens.append(
             f'      <li class="palavra" id="{ident}" data-busca="{busca}">'
             f"<h3>{html.escape(nome)}</h3>{outros}"
@@ -736,21 +878,28 @@ def main():
     sumario = []
     corpo = blocos(md.splitlines(), sumario)
 
+    palavras_md = (RAIZ / "conteudo" / "palavras.md").read_text(encoding="utf-8")
+    lista_palavras, total_palavras = gerar_palavras(palavras_md)
+    pagina = (SITE / "template-palavras.html").read_text(encoding="utf-8").replace("{{palavras}}", lista_palavras)
+    (SITE / "palavras.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
+
     itens = "\n".join(f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in sumario)
     cartilha = TEMPLATE_CARTILHA.read_text(encoding="utf-8")
     cartilha = cartilha.replace("{{sumario}}", itens).replace("{{conteudo}}", corpo)
-    (SITE / "cartilha.html").write_text(trocar_secoes(cartilha, sumario), encoding="utf-8")
+    (SITE / "cartilha.html").write_text(trocar_secoes(com_palavras(passos_encaminhamento(cartilha)), sumario), encoding="utf-8")
 
     roteiro_md = aplicar_contatos(ROTEIRO.read_text(encoding="utf-8"), "pra-onde-eu-vou.md", contatos)
-    dados = json.dumps(ler_roteiro(roteiro_md), ensure_ascii=False).replace("</", "<\\/")
+    roteiro = ler_roteiro(roteiro_md)
+    usadas_roteiro = marcar_roteiro(roteiro)
+    dados = json.dumps(roteiro, ensure_ascii=False).replace("</", "<\\/")
     pra_onde = TEMPLATE_PRA_ONDE.read_text(encoding="utf-8").replace("{{roteiro}}", dados)
-    (SITE / "pra-onde.html").write_text(trocar_secoes(pra_onde, sumario), encoding="utf-8")
+    (SITE / "pra-onde.html").write_text(trocar_secoes(com_palavras(pra_onde, usadas_roteiro), sumario), encoding="utf-8")
 
     partes = gerar_conheca(md, sumario)
     conheca = (SITE / "template-conheca.html").read_text(encoding="utf-8")
     for chave, valor in partes.items():
         conheca = conheca.replace("{{" + chave + "}}", valor)
-    (SITE / "conheca.html").write_text(trocar_secoes(conheca, sumario), encoding="utf-8")
+    (SITE / "conheca.html").write_text(trocar_secoes(com_palavras(passos_encaminhamento(conheca)), sumario), encoding="utf-8")
 
     teste_md = aplicar_contatos((RAIZ / "conteudo" / "teste.md").read_text(encoding="utf-8"), "teste.md", contatos)
     dados_teste = json.dumps(ler_teste(teste_md), ensure_ascii=False).replace("</", "<\\/")
@@ -762,14 +911,12 @@ def main():
         pagina = (SITE / f"template-{nome}.html").read_text(encoding="utf-8")
         for chave, valor in partes.items():
             pagina = pagina.replace("{{" + chave + "}}", valor)
+        if nome == "direitos":
+            pagina = com_palavras(pagina)
         (SITE / f"{nome}.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
 
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
-    palavras_md = (RAIZ / "conteudo" / "palavras.md").read_text(encoding="utf-8")
-    lista_palavras, total_palavras = gerar_palavras(palavras_md)
-    pagina = (SITE / "template-palavras.html").read_text(encoding="utf-8").replace("{{palavras}}", lista_palavras)
-    (SITE / "palavras.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
 
     for nome in PAGINAS:
         meta_compartilhar(nome)

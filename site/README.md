@@ -127,6 +127,22 @@ cd site/testes && npm install && npx playwright install chromium && npm test
 - **Sem internet:** se o site abrir da cópia guardada, aparece o aviso "Sem internet".
 - **Selo:** quem ganha o selo no teste vê "Você já tem o selo" na tela inicial e no menu do teste. Fica guardado só no celular.
 
+## Palavras tocáveis
+
+As palavras de `conteudo/palavras.md` ficam sublinhadas com pontinhos na cartilha, no "Conheça o SUS", no "Pra onde eu vou?" e em "Seus direitos". O `build.py` marca a 1ª vez que cada palavra aparece em cada seção (não marca títulos, negritos, links nem as Referências; "SUS" nunca é marcado). Ao tocar, abre um balão com a explicação, o botão Ouvir e o link para o "Palavras do SUS". Para incluir uma palavra, basta pô-la em `palavras.md`.
+
+## Suas respostas (Pra onde eu vou?)
+
+No resultado, "Suas respostas" mostra o que a pessoa respondeu, com "Mudar" em cada pergunta. O texto curto de cada pergunta é a linha `Curta:` em `conteudo/pra-onde-eu-vou.md`. Quem abre um resultado por link direto não vê a lista.
+
+## Minha UBS
+
+Na tela inicial e nos resultados do postinho há o cartão **"Minha UBS"**. A pessoa escreve o nome e o telefone do postinho dela e, se quiser, o nome e o telefone do agente comunitário. Fica guardado só no aparelho (`localStorage`, chave `sus-minha-ubs`); nada é enviado. O site não inventa nenhum número.
+
+## Passos do encaminhamento
+
+A lista numerada da seção 3 ("Como chegar ao especialista: o encaminhamento") ganha um desenho em cada passo, na cartilha e no 2º andar do "Conheça o SUS". Cada passo acende quando aparece na tela. Os desenhos ficam em `ICONES_PASSOS`, no `build.py`, na ordem dos passos; se o número de passos mudar, o `build.py` avisa e mostra a lista sem desenho.
+
 ## No computador
 
 - A tela inicial fica em duas colunas: o desenho à esquerda e os botões à direita. As outras páginas continuam numa coluna de celular, que é mais fácil de ler.

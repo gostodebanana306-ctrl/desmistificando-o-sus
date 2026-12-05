@@ -2,6 +2,7 @@
 
 > **STATUS: RASCUNHO — pendente de revisão dos autores.**
 > Pequeno dicionário com as palavras difíceis da cartilha. Ele vira a página "Palavras do SUS" do site e pode entrar no impresso.
+> No site, essas palavras ficam sublinhadas com pontinhos na cartilha, no "Conheça o SUS", no "Pra onde eu vou?" e em "Seus direitos" (a 1ª vez em cada seção). Ao tocar, abre um balão com esta explicação.
 >
 > **Regra:** cada explicação foi tirada da própria `cartilha.md`, com as mesmas fontes e as mesmas marcas `[REVISAR]`. Não há informação nova aqui. Se uma explicação mudar na cartilha, mude aqui também.
 >

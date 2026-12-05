@@ -153,7 +153,7 @@
       var b = ev.target.closest(".ouvir-tela");
       if (!b) return;
       if (tocando === b) { pararFala(); return; }
-      lerElemento(b.closest(".tela") || document.getElementById("conteudo"), b);
+      lerElemento(b.closest(".tela, .balao-palavra") || document.getElementById("conteudo"), b);
     });
     var ouvir = document.getElementById("botao-ouvir");
     ouvir.addEventListener("click", function () {
@@ -321,6 +321,170 @@
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("button.compartilhar[data-texto]");
     if (b) window.SUS.compartilhar(b.getAttribute("data-texto"), b.getAttribute("data-pagina"));
+  });
+})();
+
+// ---------- Minha UBS ----------
+// A pessoa escreve o nome e o telefone do postinho dela (e do agente comunitário, se quiser).
+// Fica guardado só neste aparelho (localStorage). O site não inventa nenhum número.
+// Onde houver <div data-minha-ubs></div>, aparece o cartão. O pra-onde.js chama SUS.minhaUbs.preencher().
+(function () {
+  window.SUS = window.SUS || {};
+  var CHAVE = "sus-minha-ubs";
+  var form = null;
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function digitos(t) { return String(t || "").replace(/\D/g, ""); }
+  function ler() {
+    try { return JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { return null; }
+  }
+  function ligar(tel, rotulo) {
+    var d = digitos(tel);
+    if (d.length < 8) return "";
+    return '<a class="ligar-ubs" href="tel:' + d + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>' +
+      rotulo + " <span>" + esc(tel) + "</span></a>";
+  }
+
+  function cartao() {
+    var u = ler();
+    var icone = '<span class="ico-ubs" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 14 L16 4 L29 14Z" fill="#00843F"/><rect x="6" y="13" width="20" height="16" rx="3" fill="#00A859"/><rect x="13" y="18" width="6" height="11" rx="1.5" fill="#fff"/></svg></span>';
+    if (!u || !u.nome) {
+      return '<div class="cartao-ubs vazio">' + icone +
+        '<div><h2>Minha UBS</h2><p>Guarde o nome e o telefone do seu postinho para achar rápido quando precisar.</p>' +
+        '<button type="button" class="botao-ubs" data-editar-ubs>Guardar meu postinho</button></div></div>';
+    }
+    var agente = u.agente ? '<p class="agente-ubs">Agente comunitário: <strong>' + esc(u.agente) + "</strong></p>" : "";
+    return '<div class="cartao-ubs">' + icone +
+      '<div><p class="rotulo-ubs">Meu postinho</p><h2>' + esc(u.nome) + "</h2>" +
+      ligar(u.tel, "Ligar") + agente + ligar(u.agenteTel, "Ligar para o agente") +
+      '<button type="button" class="botao-texto" data-editar-ubs>Mudar<span class="so-leitor"> os dados do meu postinho</span></button></div></div>';
+  }
+
+  function preencher(raiz) {
+    (raiz || document).querySelectorAll("[data-minha-ubs]").forEach(function (el) { el.innerHTML = cartao(); });
+  }
+
+  function campo(id, rotulo, tipo, dica) {
+    return '<label for="' + id + '">' + rotulo + "</label>" +
+      (dica ? '<span class="dica" id="' + id + '-dica">' + dica + "</span>" : "") +
+      '<input id="' + id + '" name="' + id + '" type="' + tipo + '"' + (tipo === "tel" ? ' inputmode="tel"' : "") +
+      ' autocomplete="off"' + (dica ? ' aria-describedby="' + id + '-dica"' : "") + ">";
+  }
+
+  function abrir() {
+    if (!form) {
+      form = document.createElement("dialog");
+      form.className = "form-ubs";
+      form.setAttribute("aria-labelledby", "form-ubs-titulo");
+      form.innerHTML = '<form method="dialog">' +
+        '<h2 id="form-ubs-titulo">Minha UBS</h2>' +
+        '<p class="nota-ubs">Fica guardado <strong>só neste celular</strong>. Ninguém mais vê. Não sabe o telefone? Pergunte na recepção do postinho.</p>' +
+        campo("ubs-nome", "Nome do postinho", "text", "Ex.: UBS do seu bairro") +
+        campo("ubs-tel", "Telefone do postinho (se souber)", "tel") +
+        campo("ubs-agente", "Nome do agente comunitário de saúde (se tiver)", "text") +
+        campo("ubs-agente-tel", "Telefone do agente (se tiver)", "tel") +
+        '<p class="erro-ubs" role="alert"></p>' +
+        '<div class="botoes-ubs"><button type="submit" class="botao" value="guardar">Guardar</button>' +
+        '<button type="submit" class="botao-texto" value="cancelar" formnovalidate>Cancelar</button>' +
+        '<button type="submit" class="botao-texto apagar-ubs" value="apagar" formnovalidate>Apagar</button></div></form>';
+      document.body.appendChild(form);
+      form.querySelector("form").addEventListener("submit", function (ev) {
+        var acao = ev.submitter ? ev.submitter.value : "guardar";
+        if (acao === "apagar") { localStorage.removeItem(CHAVE); preencher(); return; }
+        if (acao !== "guardar") return;
+        var v = function (id) { return form.querySelector("#" + id).value.trim().slice(0, 80); };
+        var erro = form.querySelector(".erro-ubs");
+        if (!v("ubs-nome")) { ev.preventDefault(); erro.textContent = "Escreva o nome do postinho."; form.querySelector("#ubs-nome").focus(); return; }
+        var tels = [v("ubs-tel"), v("ubs-agente-tel")];
+        for (var i = 0; i < tels.length; i++) {
+          var d = digitos(tels[i]).length;
+          if (tels[i] && (d < 8 || d > 13)) {
+            ev.preventDefault();
+            erro.textContent = "Confira o telefone: ele deve ter de 8 a 13 números (com o DDD).";
+            form.querySelector(i ? "#ubs-agente-tel" : "#ubs-tel").focus();
+            return;
+          }
+        }
+        try {
+          localStorage.setItem(CHAVE, JSON.stringify({ nome: v("ubs-nome"), tel: v("ubs-tel"), agente: v("ubs-agente"), agenteTel: v("ubs-agente-tel") }));
+        } catch (e) {}
+        preencher();
+      });
+    }
+    var u = ler() || {};
+    form.querySelector("#ubs-nome").value = u.nome || "";
+    form.querySelector("#ubs-tel").value = u.tel || "";
+    form.querySelector("#ubs-agente").value = u.agente || "";
+    form.querySelector("#ubs-agente-tel").value = u.agenteTel || "";
+    form.querySelector(".erro-ubs").textContent = "";
+    form.querySelector(".apagar-ubs").hidden = !u.nome;
+    form.showModal();
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest("[data-editar-ubs]") && typeof HTMLDialogElement !== "undefined") abrir();
+  });
+  window.SUS.minhaUbs = { ler: ler, preencher: preencher };
+  preencher();
+})();
+
+// ---------- Passos do encaminhamento: cada passo acende quando aparece na tela ----------
+(function () {
+  var listas = document.querySelectorAll(".passos-encaminhamento");
+  if (!listas.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("aceso"); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.6 });
+  listas.forEach(function (ol) {
+    ol.classList.add("acender");
+    ol.querySelectorAll("li").forEach(function (li) { obs.observe(li); });
+  });
+})();
+
+// ---------- Palavras tocáveis ----------
+// As palavras do "Palavras do SUS" ficam sublinhadas com pontinhos (o build.py marca a 1ª vez em cada seção).
+// Ao tocar, abre um balão com a explicação. Sem JavaScript, o link leva à página "Palavras do SUS".
+(function () {
+  if (typeof HTMLDialogElement === "undefined") return;
+  var dados = null;  // lido no 1º toque (o JSON vem no fim da página, depois deste arquivo)
+  var balao = null;
+
+  function criar() {
+    balao = document.createElement("dialog");
+    balao.className = "balao-palavra";
+    balao.setAttribute("aria-labelledby", "balao-palavra-titulo");
+    balao.innerHTML = '<div class="balao-topo"><h2 id="balao-palavra-titulo"></h2>' +
+      '<button type="button" class="fechar" aria-label="Fechar">✕</button></div>' +
+      '<p class="balao-texto"></p>' +
+      '<div class="balao-rodape"><a class="balao-mais" href="palavras.html">Ver todas as Palavras do SUS ›</a></div>';
+    balao.querySelector(".fechar").addEventListener("click", function () { balao.close(); });
+    balao.addEventListener("click", function (ev) { if (ev.target === balao) balao.close(); });
+    document.body.appendChild(balao);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a.termo[data-palavra]");
+    if (!a) return;
+    if (!dados) {
+      var fonte = document.getElementById("palavras-dados");
+      dados = fonte ? JSON.parse(fonte.textContent) : {};
+    }
+    var p = dados[a.getAttribute("data-palavra")];
+    if (!p) return;
+    ev.preventDefault();
+    if (!balao) criar();
+    balao.querySelector("h2").textContent = p.nome;
+    balao.querySelector(".balao-texto").innerHTML = p.texto;
+    balao.querySelector(".balao-mais").href = "palavras.html#" + a.getAttribute("data-palavra");
+    var ouvir = balao.querySelector(".ouvir-tela");
+    if (!ouvir && window.SUS && window.SUS.botaoOuvir) {
+      balao.querySelector(".balao-rodape").insertAdjacentHTML("afterbegin", window.SUS.botaoOuvir());
+    }
+    balao.showModal();
   });
 })();
 

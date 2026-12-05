@@ -8,6 +8,7 @@
 > **Como editar:**
 > - Cada pergunta começa com `### ` e um nome curto, sem espaços (ex.: `### peito`).
 > - `Tipo: alerta` deixa a tela vermelha, para sinais de emergência. Sem `Tipo:`, a tela é normal. Pergunta de alerta sem `Se sim:` leva ao resultado `samu`.
+> - `Curta:` é a pergunta em poucas palavras. Aparece no resultado, na lista "Suas respostas".
 > - Linhas que começam com `- ` aparecem como lista na tela.
 > - Cada resultado começa com `### ` e o nome usado em `Se sim:` ou `Se não:`.
 > - `Porta:` escolhe o desenho e a cor do resultado: `samu`, `upa` ou `ubs`.
@@ -19,16 +20,19 @@
 ### peito
 Tipo: alerta
 Pergunta: Há dor forte no peito, que começou de repente?
+Curta: Dor forte no peito
 Fonte: 12
 
 ### ar
 Tipo: alerta
 Pergunta: Há falta de ar forte?
+Curta: Falta de ar forte
 Fonte: 12, 13
 
 ### avc
 Tipo: alerta
 Pergunta: Apareceu algum destes sinais de AVC (derrame)?
+Curta: Sinais de AVC (derrame)
 - Boca torta
 - Fraqueza ou formigamento de um lado do corpo
 - Fala enrolada ou dificuldade de entender
@@ -41,6 +45,7 @@ Fonte: 12, 15
 ### grave
 Tipo: alerta
 Pergunta: Aconteceu alguma destas situações?
+Curta: Convulsão, acidente ou outra situação grave
 - Convulsão (a pessoa se debate sem controle)
 - Desmaio, ou pessoa que não acorda [REVISAR]
 - Sangramento que não para [REVISAR]
@@ -55,6 +60,7 @@ Se sim: samu
 
 ### rapido
 Pergunta: O problema precisa de atendimento rápido? Por exemplo:
+Curta: Precisa de atendimento rápido
 - Febre acima de 39 °C
 - Corte com pouco sangue, que pode precisar de ponto
 - Suspeita de fratura (osso quebrado)
@@ -66,12 +72,14 @@ Se sim: upa
 
 ### especialista
 Pergunta: Você quer passar com um médico especialista ou fazer um exame especial?
+Curta: Quer especialista ou exame especial
 - Por exemplo: cardiologista (coração), ortopedista (ossos), oftalmologista (olhos)
 - Ou exames como ultrassom, tomografia ou endoscopia
 Se sim: encaminhamento
 
 ### rotina
 Pergunta: É uma destas situações?
+Curta: Vacina, receita, sintoma leve ou rotina
 - Vacina
 - Pré-natal (consultas da gravidez)
 - Pressão alta ou diabetes
