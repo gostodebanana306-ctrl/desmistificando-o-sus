@@ -170,6 +170,11 @@ function servidor() {
     await p.waitForTimeout(120);
   }
   ok((await p.$(".selo-sus")) !== null, "Você decide: acertando tudo, ganha o selo");
+  {
+    const ev = await p.evaluate(() => window.SUS.eventos);
+    ok(ev.includes("teste/selo") && ev.includes("teste/casos/" + dados.casos.length + "-de-" + dados.casos.length),
+      "conta a pontuação e o selo do teste (" + ev.join(", ") + ")");
+  }
 
   // 7. Palavras do SUS
   console.log("7. Palavras do SUS");
@@ -229,6 +234,36 @@ function servidor() {
   await p.goto(BASE + "conheca.html#andar-2");
   await p.waitForTimeout(300);
   ok((await p.$$("#painel-2 .passos-encaminhamento li .passo-ico")).length === 5, "andar 2 mostra os 5 passos do encaminhamento com desenho");
+
+  // 9. Contagem para o TCC (C3): eventos certos e nenhum dado pessoal
+  console.log("9. Contagem de uso (GoatCounter)");
+  {
+    const eventos = () => p.evaluate(() => (window.SUS && window.SUS.eventos) || []);
+    await p.goto(BASE + "pra-onde.html");
+    await p.click("a.botao.grande");
+    await p.waitForTimeout(150);
+    await p.click(".respostas .sim");
+    await p.waitForTimeout(150);
+    let ev = await eventos();
+    ok(ev.includes("pra-onde/comecou") && ev.includes("resultado/samu"), "conta o começo e o resultado do Pra onde eu vou? (" + ev.join(", ") + ")");
+    // Minha UBS: guarda dados de mentira e confere que nada deles vai para a contagem.
+    await p.goto(BASE + "index.html");
+    await p.click("[data-editar-ubs]");
+    await p.fill("#ubs-nome", "Posto Fulano de Tal");
+    await p.fill("#ubs-tel", "(27) 99876-5432");
+    await p.click(".botoes-ubs button[value=guardar]");
+    await p.click("a.ligar-ubs");
+    ev = await eventos();
+    const vazou = ev.filter((e) => /fulano|98765|5432/i.test(e));
+    ok(ev.includes("minha-ubs/guardada") && ev.includes("ligar/minha-ubs") && vazou.length === 0,
+      "Minha UBS: conta só o uso, sem nome nem telefone (" + ev.join(", ") + ")");
+    await p.evaluate(() => localStorage.setItem("sus-minha-ubs", "null"));
+    await p.goto(BASE + "palavras.html");
+    await p.fill("#busca", "meu nome secreto");
+    await p.waitForTimeout(300);
+    ev = await eventos();
+    ok(!ev.some((e) => /secreto/.test(e)), "a busca não é enviada para a contagem");
+  }
 
   // 6. Links internos
   console.log("6. Links internos");

@@ -468,6 +468,7 @@
         try {
           localStorage.setItem(CHAVE, JSON.stringify({ nome: v("ubs-nome"), tel: v("ubs-tel"), agente: v("ubs-agente"), agenteTel: v("ubs-agente-tel") }));
         } catch (e) {}
+        if (window.SUS.contar) window.SUS.contar("minha-ubs/guardada"); // só o fato; os dados ficam no celular
         preencher();
       });
     }
@@ -622,12 +623,52 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 // Para desligar, troque o endereço abaixo por "". Para trocar de conta, coloque
 // o endereço da outra conta no formato https://NOME.goatcounter.com/count
 // Só conta no site publicado (https), não no computador de quem edita.
+//
+// Eventos para o TCC (C3): além das visitas, conta ONDE as pessoas chegam e O QUE usam, sem dados pessoais.
+// Nada do que a pessoa digita é enviado (nem a busca, nem o "Minha UBS"). Cada evento é só um nome, como
+// "resultado/upa" ou "teste/casos/7-de-8". No painel, os eventos aparecem com o nome começando por "evento/".
+// Lista completa dos eventos: site/README.md, seção "Contador de visitas".
 (function () {
   var CONTADOR = "https://desmistificando-sus.goatcounter.com/count";
-  if (!CONTADOR || location.protocol !== "https:") return;
+  var ligado = !!CONTADOR && location.protocol === "https:";
+  var fila = [];
+  window.SUS = window.SUS || {};
+  window.SUS.eventos = []; // os eventos desta visita (os testes automáticos conferem por aqui)
+  window.SUS.contar = function (nome, titulo) {
+    window.SUS.eventos.push(nome);
+    if (!ligado) return;
+    var ev = { path: "evento/" + nome, title: titulo || nome, event: true };
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(ev);
+    else fila.push(ev);
+  };
+  // Eventos de cliques que valem em todas as páginas.
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button, a");
+    if (!b) return;
+    if (b.matches("button.compartilhar")) window.SUS.contar("compartilhar/" + (b.getAttribute("data-pagina") || "site").replace(/\.html/, ""));
+    else if (b.matches(".compartilhar-selo")) window.SUS.contar("compartilhar/selo");
+    else if (b.matches("a.termo[data-palavra]")) window.SUS.contar("palavra/" + b.getAttribute("data-palavra").replace(/^palavra-/, ""));
+    else if (b.matches("[data-imprimir]")) window.SUS.contar("cartao-de-bolso/imprimir");
+    else if (b.matches(".como-chegar")) window.SUS.contar("mapa/" + (location.hash.slice(3) || "pagina"));
+    else if (b.matches("a.ligar-ubs")) window.SUS.contar("ligar/minha-ubs"); // o número da pessoa nunca é enviado
+    else if (b.matches('a[href^="tel:"]')) {
+      var numero = b.getAttribute("href").slice(4);
+      window.SUS.contar("ligar/" + (/^(192|193|136|188)$/.test(numero) ? numero : "outro"));
+    }
+    else if (b.matches(".ouvir-tela, #botao-ouvir")) window.SUS.contar("acessibilidade/ouvir");
+    else if (b.matches("#texto-maior")) window.SUS.contar("acessibilidade/texto-maior");
+    else if (b.matches("#botao-contraste, #botao-escuro, #botao-libras, #botao-ler-sozinho") && b.getAttribute("aria-pressed") === "false") {
+      window.SUS.contar("acessibilidade/" + b.id.replace("botao-", ""));
+    }
+  }, true);
+
+  if (!ligado) return;
   var sc = document.createElement("script");
   sc.async = true;
   sc.src = "https://gc.zgo.at/count.js";
   sc.setAttribute("data-goatcounter", CONTADOR);
+  sc.onload = function () {
+    while (fila.length && window.goatcounter && window.goatcounter.count) window.goatcounter.count(fila.shift());
+  };
   document.body.appendChild(sc);
 })();

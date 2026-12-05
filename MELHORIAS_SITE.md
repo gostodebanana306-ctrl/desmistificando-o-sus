@@ -51,7 +51,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 | F3 ✔ | **Busca geral:** a busca do "Palavras do SUS" passa a achar também trechos da cartilha e dos direitos ("vacina" mostra a palavra, a seção 2 e a situação 3 da seção 6). | Achar uma informação sem saber em que página ela está. | ●● | M |
 | F4 ✔ | **Aviso de "versão nova":** quando o site for atualizado, quem tem a cópia guardada vê "Tem uma versão nova. Toque para atualizar." | Depois da revisão dos autores, garante que ninguém fique com o texto antigo. | ●● | P |
 | F5 ✔ | **Compartilhar um resultado específico:** "Mandar este resultado", com link direto para ele (ex.: o resultado da UPA). | Um familiar manda para o outro o "Vá à UPA" com as orientações. | ● | P |
-| F6 | **Contagem de uso para o TCC (C3)** e **"Esta página ajudou?" (C4)**, já propostos na `REVISAO_GERAL.md`. | Números para o trabalho. ⚠ C4 é consulta a pessoas: falar com o CEP. | ●●● | P (A?) |
+| F6 (C3 ✔) | **Contagem de uso para o TCC (C3)** e **"Esta página ajudou?" (C4)**, já propostos na `REVISAO_GERAL.md`. | Números para o trabalho. ⚠ C4 é consulta a pessoas: falar com o CEP. | ●●● | P (A?) |
 | F7 | **Versão em espanhol** (imigrantes no ES) ou em **inglês**. | Alcance maior. ⚠ A tradução precisa de revisão. Vale só se os autores quiserem ampliar o escopo. | ● | G (A?) |
 
 ## 4. Otimização e qualidade
@@ -75,6 +75,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 4. ✔ **Pacote 4: maior.** E1 (modo escuro), F3 (busca geral) e F2 (cartão de bolso).
 5. ✔ **Itens menores (5 dez. 2026):** F5, I8, E3, E5 e O2. Ficaram de fora O4 e O5, de ganho pequeno: precisam de ferramentas (esbuild, fonttools) que não pude instalar nesta sessão.
 6. ✔ **I7 em rascunho (5 dez. 2026):** o teste do AVC interativo usa só o texto da seção 5 da cartilha e mostra o [REVISAR] da fonte. Se os autores retirarem o teste da cartilha, ele some do site sozinho.
-7. **Com os autores:** I4, I6, F6 (C3 e C4), F7 e O6.
+7. ✔ **C3 (5 dez. 2026):** eventos no GoatCounter, sem dados pessoais. Lista em `site/README.md`.
+8. **Com os autores:** I4, I6, F6 (C4), F7 e O6.
 
 Nenhum item muda o conteúdo médico. Os que usam texto novo estão marcados com **A?** e só entram depois da revisão dos autores.

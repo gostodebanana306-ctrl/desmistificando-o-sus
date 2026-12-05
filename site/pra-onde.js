@@ -278,6 +278,13 @@
       html = telaInicio();
     }
     main.innerHTML = html;
+    // C3: conta a chegada a cada resultado e o uso do teste do AVC (sem dados pessoais).
+    if (window.SUS.contar) {
+      if (porta) window.SUS.contar("resultado/" + h.slice(2), "Pra onde eu vou? Resultado: " + h.slice(2));
+      else if (h === "avc-1") window.SUS.contar("teste-avc/comecou");
+      else if (h === "avc-fim") window.SUS.contar("teste-avc/nenhum-deu-errado");
+      else if (h === "p-" + perguntas[0].id && ordemAnterior === 0) window.SUS.contar("pra-onde/comecou");
+    }
     if (window.SUS.minhaUbs) window.SUS.minhaUbs.preencher(main);
     var agora = ordem(h);
     if (ordemAnterior !== null && agora !== ordemAnterior) {

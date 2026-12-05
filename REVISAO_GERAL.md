@@ -76,7 +76,7 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 
 ## C. Funcionalidades novas
 
-> **Feito em 5 dez. 2026: C1, C2, C5, C6, C7, C9, C10 e C12** (e C8, junto com o grupo A). Faltam C3, C4 e C11, que dependem da decisão dos autores. Em C7, as 36 palavras de `conteudo/palavras.md` usam só explicações que já estão na cartilha, com as mesmas fontes e marcas `[REVISAR]`; os autores precisam revisar.
+> **Feito em 5 dez. 2026: C1, C2, C5, C6, C7, C9, C10 e C12** (e C8, junto com o grupo A). C3 feito em 5 dez. 2026 (eventos no GoatCounter, sem dados pessoais; lista em `site/README.md`). Faltam C4 e C11, que dependem da decisão dos autores. Em C7, as 36 palavras de `conteudo/palavras.md` usam só explicações que já estão na cartilha, com as mesmas fontes e marcas `[REVISAR]`; os autores precisam revisar.
 
 | # | Ideia | Para quê | Quem | Esforço |
 |---|---|---|---|---|
@@ -113,6 +113,6 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 ## Ordem sugerida
 
 1. **Agora, antes do impresso (C):** A1 a A10, B1.6, C8 e C12. São correções e ajustes sem mudar conteúdo médico. Entram junto D3 e D6, que são baratos.
-2. **Autores:** decidir os itens B1 e B2 (principalmente UPA × SAMU) e responder se querem C3, C4 e C11.
+2. **Autores:** decidir os itens B1 e B2 (principalmente UPA × SAMU) e responder se querem C4 e C11.
 3. **Depois (C):** C1, C2, C5 e C6, que ajudam na divulgação. Em seguida D1, D2 e D4. ✔ Feito em 5 dez. 2026.
 4. **Versão impressa:** começar depois dos itens 1 e 2, para o impresso já sair do texto revisado.

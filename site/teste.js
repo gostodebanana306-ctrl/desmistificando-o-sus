@@ -130,6 +130,7 @@
 
   function fimMitos() {
     var a = estado.acertos, t = dados.mitos.length;
+    if (window.SUS.contar) window.SUS.contar("teste/mitos/" + a + "-de-" + t, "Mito ou verdade: " + a + " de " + t);
     main.innerHTML = '<section class="tela fim-teste">' +
       '<div class="placar"><strong>' + a + "</strong><span>de " + t + "</span></div>" +
       '<h2 tabindex="-1">' + (a === t ? "Perfeito!" : a >= t * 0.75 ? "Muito bem!" : "Bom começo!") + "</h2>" +
@@ -254,6 +255,10 @@
   function fimCasos() {
     var a = estado.acertos, t = dados.casos.length;
     var ganhou = a >= Math.ceil(t * 0.75);
+    if (window.SUS.contar) {
+      window.SUS.contar("teste/casos/" + a + "-de-" + t, "Você decide: " + a + " de " + t);
+      if (ganhou) window.SUS.contar("teste/selo", "Ganhou o selo Sei usar o SUS");
+    }
     main.innerHTML = '<section class="tela fim-teste">' +
       (ganhou ? selo() : '<div class="placar"><strong>' + a + "</strong><span>de " + t + "</span></div>") +
       '<h2 tabindex="-1">' + (ganhou ? "Você ganhou o selo!" : "Quase lá!") + "</h2>" +
@@ -278,6 +283,7 @@
     if (h === "mitos" || h === "casos") {
       // Cada jogo sorteia uma ordem nova para os cartões e os casos.
       estado = { modo: h, i: 0, acertos: 0, erros: [], lista: sortear(dados[h]) };
+      if (window.SUS.contar) window.SUS.contar("teste/" + h + "/comecou");
       if (h === "mitos") mito(); else caso();
     } else {
       menu();

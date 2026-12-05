@@ -199,6 +199,28 @@ O site conta as visitas com o **GoatCounter** (gratuito, não usa cookies e não
 
 Para desligar, troque o endereço em `var CONTADOR = "..."` no fim de `site/app.js` por `""`. Abrir o site no próprio computador (fora do GitHub Pages) não conta visita.
 
+### Eventos para o TCC (C3)
+
+Além das visitas, o site conta **onde as pessoas chegam e o que usam**. No painel, cada evento aparece com o nome começando por `evento/`. Nenhum evento leva dado pessoal: nada do que a pessoa digita (busca, "Minha UBS") é enviado, e os testes automáticos conferem isso.
+
+| Evento | Quando conta |
+|---|---|
+| `pra-onde/comecou` | Tocou em "Começar" no "Pra onde eu vou?" |
+| `resultado/samu`, `resultado/upa`, `resultado/ubs`, `resultado/encaminhamento`, `resultado/duvida` | Chegou a esse resultado |
+| `teste-avc/comecou`, `teste-avc/nenhum-deu-errado` | Abriu o teste rápido do AVC / chegou ao fim sem nenhum "Sim" |
+| `teste/mitos/comecou`, `teste/casos/comecou` | Começou "Mito ou verdade" ou "Você decide" |
+| `teste/mitos/6-de-8`, `teste/casos/7-de-8` (etc.) | Pontuação no fim de cada jogo |
+| `teste/selo` | Ganhou o selo "Sei usar o SUS" |
+| `palavra/regulacao` (etc.) | Tocou numa palavra sublinhada (mostra quais palavras confundem mais) |
+| `ligar/192`, `ligar/193`, `ligar/136`, `ligar/188`, `ligar/minha-ubs`, `ligar/outro` | Tocou num botão de ligar (nunca o número do "Minha UBS") |
+| `mapa/upa`, `mapa/ubs` | Tocou em "Ver no mapa o mais perto" |
+| `minha-ubs/guardada` | Guardou o "Minha UBS" (só o fato; os dados ficam no celular) |
+| `compartilhar/...` | Tocou em compartilhar (o nome diz a página ou o resultado) |
+| `cartao-de-bolso/imprimir` | Tocou em "Imprimir o cartão" |
+| `acessibilidade/ouvir`, `texto-maior`, `contraste`, `escuro`, `libras`, `ler-sozinho` | Usou cada ajuda de acessibilidade (conta ao ligar) |
+
+O "Sobre" tem a seção "Sua privacidade", que explica isso ao público. Para o TCC, os números do painel podem ser exportados em CSV (no GoatCounter: Settings › Export).
+
 ## Antes de divulgar
 
 O site está no ar só para os autores verem no celular. Ele mostra a faixa "RASCUNHO · NÃO PUBLICAR" e pede aos buscadores que não o mostrem (`noindex`). Pela regra do projeto, todo conteúdo médico precisa ser revisado pelos autores antes de divulgar. Depois da revisão, tire a faixa `rascunho` e a linha `noindex` dos templates.
