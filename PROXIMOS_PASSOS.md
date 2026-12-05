@@ -71,6 +71,8 @@ Os ajustes técnicos podem ser feitos pelo Claude sem mexer no conteúdo.
 
 ## Plano
 
+> Antes da versão impressa, ver também `REVISAO_GERAL.md` (5 dez. 2026): correções, conteúdo, funcionalidades novas e estética, com a ordem sugerida.
+
 Quem faz: **A** = autores, **O** = orientador, **C** = Claude.
 
 ### Fase 1: revisão do conteúdo (prioridade máxima; nada é publicado antes)
