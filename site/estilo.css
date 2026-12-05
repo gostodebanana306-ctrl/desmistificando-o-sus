@@ -55,7 +55,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--fundo);
@@ -84,6 +84,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.15; le
   background: var(--fundo);
   position: relative;
   padding-bottom: 6rem; /* espaço para o botão de emergência */
+  overflow-x: clip; /* a tela que entra deslizando não alarga a página no celular */
 }
 @media (min-width: 34rem) {
   body { background: linear-gradient(180deg, var(--ceu) 0%, #dcecf8 40%, var(--fundo) 100%); }
@@ -342,7 +343,7 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 /* você decide */
 .balao-caso { background: var(--fundo); border-radius: 22px; padding: 1.1rem 1.1rem; position: relative; margin-bottom: 1.1rem; }
 .balao-caso::after { content: ""; position: absolute; left: 2rem; bottom: -12px; border: 12px solid transparent; border-bottom: 0; border-top-color: var(--fundo); }
-.quem-conta { margin: -0.5rem 0 0.5rem 0.55rem; }
+.quem-conta { margin: -0.5rem 0 0.5rem 0.55rem; pointer-events: none; }
 .quem-conta svg { display: block; width: 60px; height: auto; }
 .balao-caso h2 { margin: 0; font-size: clamp(1.35rem, 6vw, 1.65rem); line-height: 1.25; }
 .portas-escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
