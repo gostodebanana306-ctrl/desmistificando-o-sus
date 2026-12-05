@@ -91,7 +91,7 @@ Quem faz: **A** = autores, **O** = orientador, **C** = Claude.
 | # | Tarefa | Quem |
 |---|---|---|
 | 2.1 | Corrigir contraste do vermelho, `h1` da tela inicial, tabela e regiões (item 4). | C |
-| 2.2 | Testar em celulares reais: Android simples, iPhone, internet fraca, modo sem internet, VLibras, "Ouvir". | A |
+| 2.2 | Testar em celulares reais: Android simples, iPhone, internet fraca, modo sem internet, VLibras, "Ouvir". Roteiro pronto em `TESTES_NO_CELULAR.md`. | A |
 | 2.3 | Depois da revisão: tirar a faixa "RASCUNHO" e o `noindex`, e definir a licença (sugestão: Creative Commons BY-NC-SA, para secretarias poderem reproduzir). | A decide, C faz |
 
 ### Fase 3: versão impressa

@@ -63,7 +63,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 | O3 ✔ | **Aviso no `build.py` se o PDF do impresso ficar velho,** ou seja, se o texto de `conteudo/` mudou depois do último PDF. | Evita que o "Baixar para imprimir" mostre um texto diferente do site. | ●● | P |
 | O4 | **Arquivos menores:** compactar o CSS e o JS na publicação (cerca de 13 KB a menos) e pôr no próprio HTML a parte do CSS que desenha o topo da tela. | Ganho pequeno: o Lighthouse estima 0,4 a 0,7 s em internet 3G lenta. O site já é rápido. | ● | P |
 | O5 | **Fontes só com as letras do português.** | A fonte Nunito tem 39 KB e pode cair para cerca de 20 KB. Ganho pequeno. | ● | P |
-| O6 | **Testar em celulares reais** (tarefa 2.2 do `PROXIMOS_PASSOS.md`): Android simples, iPhone, internet fraca, sem internet, VLibras e Ouvir. | Algumas coisas só aparecem no aparelho de verdade: a voz, o menu de compartilhar, o VLibras. | ●●● | P (A) |
+| O6 | **Testar em celulares reais** (roteiro pronto: `TESTES_NO_CELULAR.md`) (tarefa 2.2 do `PROXIMOS_PASSOS.md`): Android simples, iPhone, internet fraca, sem internet, VLibras e Ouvir. | Algumas coisas só aparecem no aparelho de verdade: a voz, o menu de compartilhar, o VLibras. | ●●● | P (A) |
 
 ---
 
