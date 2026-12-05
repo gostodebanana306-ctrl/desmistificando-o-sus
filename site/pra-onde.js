@@ -230,7 +230,8 @@
     // A barra do topo (e a cor do navegador no celular) ganha a cor da porta.
     ["samu", "upa", "ubs"].forEach(function (c) { document.body.classList.toggle("barra-" + c, porta === c); });
     var cor = document.querySelector('meta[name="theme-color"]');
-    if (cor) cor.setAttribute("content", { samu: "#E63946", upa: "#FFD43B", ubs: "#00A859" }[porta] || "#0055A5");
+    if (cor) cor.setAttribute("content", { samu: "#E63946", upa: "#FFD43B", ubs: "#00A859" }[porta] ||
+      (document.documentElement.classList.contains("escuro") ? "#0f1722" : "#0055A5"));
     window.scrollTo(0, 0);
     var titulo = main.querySelector("h2");
     if (titulo && h) titulo.focus({ preventScroll: true });

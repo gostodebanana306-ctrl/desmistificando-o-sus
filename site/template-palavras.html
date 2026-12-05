@@ -13,6 +13,7 @@
 <link rel="preload" href="fontes/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script>try{var t=localStorage.getItem("sus-tema");if(localStorage.getItem("sus-contraste")!=="1"&&(t==="escuro"||(t!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.classList.add("escuro")}catch(e){}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -30,10 +31,10 @@
   <main id="conteudo" class="leitura-app palavras">
     <section class="tela">
       <h2>Palavras do SUS</h2>
-      <p>Não entendeu uma palavra? Procure aqui. As explicações vêm da cartilha.</p>
+      <p>Não entendeu uma palavra? Procure aqui. As explicações vêm da cartilha. A busca também acha os trechos da cartilha e dos seus direitos.</p>
       <form class="busca" role="search" onsubmit="return false">
-        <label for="busca">Procurar palavra</label>
-        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: postinho, fila, UPA" aria-describedby="contagem">
+        <label for="busca">Procurar palavra ou assunto</label>
+        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: postinho, vacina, fila" aria-describedby="contagem">
       </form>
       <p id="contagem" class="contagem" aria-live="polite"></p>
     </section>
@@ -41,7 +42,12 @@
     <ul class="lista-palavras">
 {{palavras}}
     </ul>
-    <p class="sem-resultado tela" hidden>Não achamos essa palavra. Tente outra, ou leia a <a href="cartilha.html">cartilha completa</a>.</p>
+    <section class="tela achados" hidden aria-labelledby="titulo-achados">
+      <h2 id="titulo-achados">Na cartilha</h2>
+      <ol></ol>
+      <p class="mais-trechos" hidden></p>
+    </section>
+    <p class="sem-resultado tela" hidden>Não achamos essa palavra nem um trecho com ela. Tente outra, ou leia a <a href="cartilha.html">cartilha completa</a>.</p>
     <p class="nota-tela">Este material informa e orienta. Ele não substitui a avaliação de um profissional de saúde.</p>
   </main>
 </div>

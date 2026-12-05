@@ -24,6 +24,7 @@
 <link rel="preload" href="fontes/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script>try{var t=localStorage.getItem("sus-tema");if(localStorage.getItem("sus-contraste")!=="1"&&(t==="escuro"||(t!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.classList.add("escuro")}catch(e){}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -41,10 +42,10 @@
   <main id="conteudo" class="leitura-app palavras">
     <section class="tela">
       <h2>Palavras do SUS</h2>
-      <p>Não entendeu uma palavra? Procure aqui. As explicações vêm da cartilha.</p>
+      <p>Não entendeu uma palavra? Procure aqui. As explicações vêm da cartilha. A busca também acha os trechos da cartilha e dos seus direitos.</p>
       <form class="busca" role="search" onsubmit="return false">
-        <label for="busca">Procurar palavra</label>
-        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: postinho, fila, UPA" aria-describedby="contagem">
+        <label for="busca">Procurar palavra ou assunto</label>
+        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: postinho, vacina, fila" aria-describedby="contagem">
       </form>
       <p id="contagem" class="contagem" aria-live="polite"></p>
     </section>
@@ -87,7 +88,12 @@
       <li class="palavra" id="palavra-urgencia" data-busca="Urgência "><h3>Urgência</h3><p>É quando o problema precisa de atendimento rápido, mas a vida não corre perigo agora. Exemplos: corte que precisa de ponto, febre alta que não baixa. <mark class="revisar">REVISAR: definições não conferidas em fonte oficial; a Portaria nº 1.600/2011 não pôde ser aberta</mark></p><a class="ler-cartilha" href="cartilha.html#5-urgencia-e-emergencia">Ler na cartilha ›</a></li>
       <li class="palavra" id="palavra-uti" data-busca="UTI Unidade de Terapia Intensiva"><h3>UTI</h3><p>Quer dizer Unidade de Terapia Intensiva. É o lugar do hospital para quem está muito grave. <mark class="revisar">REVISAR: exemplo não conferido em fonte oficial aberta</mark></p><a class="ler-cartilha" href="cartilha.html#4-atencao-terciaria-hospitais-e-casos-mais-graves">Ler na cartilha ›</a></li>
     </ul>
-    <p class="sem-resultado tela" hidden>Não achamos essa palavra. Tente outra, ou leia a <a href="cartilha.html">cartilha completa</a>.</p>
+    <section class="tela achados" hidden aria-labelledby="titulo-achados">
+      <h2 id="titulo-achados">Na cartilha</h2>
+      <ol></ol>
+      <p class="mais-trechos" hidden></p>
+    </section>
+    <p class="sem-resultado tela" hidden>Não achamos essa palavra nem um trecho com ela. Tente outra, ou leia a <a href="cartilha.html">cartilha completa</a>.</p>
     <p class="nota-tela">Este material informa e orienta. Ele não substitui a avaliação de um profissional de saúde.</p>
   </main>
 </div>

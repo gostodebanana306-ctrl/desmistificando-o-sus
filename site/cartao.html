@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartão de bolso · Desmistificando o SUS</title>
+<meta name="description" content="Cartão de bolso para imprimir, com os telefones úteis do SUS e o seu postinho.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Desmistificando o SUS">
+<meta property="og:title" content="Cartão de bolso · Desmistificando o SUS">
+<meta property="og:description" content="Cartão de bolso para imprimir, com os telefones úteis do SUS e o seu postinho.">
+<meta property="og:url" content="https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/cartao.html">
+<meta property="og:image" content="https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Desmistificando o SUS: por qual porta entrar? Postinho, UPA, hospital ou SAMU 192.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0055A5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preload" href="fontes/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>try{var t=localStorage.getItem("sus-tema");if(localStorage.getItem("sus-contraste")!=="1"&&(t==="escuro"||(t!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.classList.add("escuro")}catch(e){}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="app">
+  <aside class="rascunho" aria-label="Aviso">RASCUNHO · NÃO PUBLICAR · conteúdo em revisão</aside>
+
+  <header class="barra">
+    <a class="voltar" href="index.html" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1>Cartão de bolso</h1>
+    <a class="emergencia-barra" href="tel:192" aria-label="192: emergência, ligar para o SAMU">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="#fff"/></svg>192
+    </a>
+  </header>
+
+  <main id="conteudo" class="leitura-app cartao-bolso">
+    <!-- Os números vêm de "Outros números úteis" (seção 5 de conteudo/cartilha.md), gerados por site/build.py. -->
+    <section class="tela so-tela">
+      <h2>Cartão de bolso</h2>
+      <p>Imprima, recorte e dobre. Guarde na carteira ou cole na geladeira.</p>
+      <p>No verso vai o seu postinho. Se você guardou o <strong>"Minha UBS"</strong> neste celular, ele já aparece. Se não, há linhas para escrever à mão.</p>
+      <div class="botoes-cartao">
+        <button type="button" class="botao" data-imprimir hidden>Imprimir o cartão</button>
+        <button type="button" class="botao-texto" data-editar-ubs>Guardar ou mudar o meu postinho</button>
+      </div>
+    </section>
+
+    <div class="folha-cartao">
+      <p class="instrucao">✂ Recorte pela linha de fora. Dobre ao meio, na linha do meio.</p>
+      <div class="cartao-impresso">
+        <div class="face-cartao frente-cartao">
+          <p class="cartao-titulo">Telefones úteis do SUS</p>
+          <ul class="numeros-cartao">
+            <li><span class="nome-num">SAMU</span><strong>192</strong></li>
+            <li><span class="nome-num">Bombeiros</span><strong>193</strong></li>
+            <li><span class="nome-num">Disque Saúde</span><strong>136</strong></li>
+            <li><span class="nome-num">CVV</span><strong>188</strong></li>
+            <li><span class="nome-num">Disque-Intoxicação</span><strong>0800 722 6001</strong></li>
+          </ul>
+          <p class="cartao-rodape">Emergência: ligue 192. <span class="rascunho-cartao">Rascunho: falta a revisão dos autores.</span></p>
+        </div>
+        <div class="face-cartao verso-cartao">
+          <p class="cartao-titulo">Meu postinho (UBS)</p>
+          <div class="ubs-cartao" data-ubs-cartao>
+            <p><span>Nome:</span><span class="linha-escrever"></span></p>
+            <p><span>Telefone:</span><span class="linha-escrever"></span></p>
+            <p><span>Agente comunitário:</span><span class="linha-escrever"></span></p>
+            <p><span>Telefone:</span><span class="linha-escrever"></span></p>
+          </div>
+          <p class="cartao-rodape">Na dúvida, comece pelo postinho.<br>Desmistificando o SUS · EMESCAM</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

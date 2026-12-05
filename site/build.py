@@ -553,6 +553,28 @@ def gerar_direitos(md):
         REF_ATUAL = ""
 
 
+def gerar_cartao(md):
+    """Cartão de bolso: os números em negrito de "Outros números úteis" (seção 5 da cartilha)."""
+    secoes = secoes_md(md)
+    linhas = secoes.get("5", ("", []))[1]
+    ini = next((i for i, l in enumerate(linhas) if l.strip().startswith("### Outros números")), None)
+    if ini is None:
+        sys.exit("Erro: o cartão de bolso precisa do título '### Outros números úteis' na seção 5 da cartilha")
+    itens = []
+    for l in linhas[ini + 1:]:
+        l = l.strip()
+        if l.startswith("#"):
+            break
+        m = re.match(r"^- \*\*(.+?):\s*([\d ]+?)\.?\*\*", l)
+        if m:
+            nome = m.group(1).split(" (")[0]
+            numero = m.group(2).strip()
+            itens.append(f'            <li><span class="nome-num">{html.escape(nome)}</span><strong>{numero}</strong></li>')
+    if not itens:
+        sys.exit("Erro: não achei números em 'Outros números úteis' para o cartão de bolso")
+    return "\n".join(itens)
+
+
 def gerar_referencias(md):
     secoes = secoes_md(md)
     if "8" not in secoes:
@@ -876,7 +898,7 @@ def trocar_secoes(pagina, sumario):
 # Endereço do site publicado. Usado na prévia do link (WhatsApp, redes sociais),
 # que precisa de endereço completo para achar a imagem.
 SITE_URL = "https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/"
-PAGINAS = ["index", "cartilha", "pra-onde", "conheca", "teste", "direitos", "sobre", "palavras"]
+PAGINAS = ["index", "cartilha", "pra-onde", "conheca", "teste", "direitos", "sobre", "palavras", "cartao"]
 
 
 def meta_compartilhar(nome):
@@ -948,6 +970,10 @@ def main():
             pagina = com_palavras(pagina)
         (SITE / f"{nome}.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
 
+    cartao = (SITE / "template-cartao.html").read_text(encoding="utf-8").replace("{{numeros}}", gerar_cartao(md))
+    cartao = cartao.replace("{{rascunho}}", " <span class=\"rascunho-cartao\">Rascunho: falta a revisão dos autores.</span>" if "RASCUNHO" in md else "")
+    (SITE / "cartao.html").write_text(trocar_secoes(cartao, sumario), encoding="utf-8")
+
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
 
@@ -964,7 +990,7 @@ def main():
     todos = md + roteiro_md + teste_md + palavras_md
     revisar = len(re.findall(r"\[REVISAR", todos))
     local = todos.count("[TELEFONE LOCAL]")
-    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html, sobre.html, palavras.html e 404.html")
+    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html, sobre.html, palavras.html, cartao.html e 404.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
     print(f"Palavras do SUS: {total_palavras}")
     avisar_palavras([("cartilha.md", md), ("pra-onde-eu-vou.md", roteiro_md), ("teste.md", teste_md), ("palavras.md", palavras_md)])

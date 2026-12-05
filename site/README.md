@@ -45,7 +45,8 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os 
 | `site/sw.js` e `site/manifest.webmanifest` | Deixam instalar o site como aplicativo e abrir sem internet |
 | `site/icones/` | Ícone do aplicativo |
 | `site/compartilhar.jpg` | Imagem que aparece quando alguém manda o link no WhatsApp. Para refazer: `node site/ferramentas/gerar-imagem.js` (desenho em `site/ferramentas/imagem-compartilhar.html`) |
-| `site/template-palavras.html` e `site/palavras.js` | "Palavras do SUS": a lista vem de `conteudo/palavras.md`, e a busca acha a palavra mesmo sem acento |
+| `site/template-palavras.html` e `site/palavras.js` | "Palavras do SUS": a lista vem de `conteudo/palavras.md`. A busca acha a palavra mesmo sem acento e também os trechos da cartilha e dos direitos |
+| `site/template-cartao.html` | Cartão de bolso para imprimir: os números vêm de "Outros números úteis" (seção 5 da cartilha) e o verso traz o "Minha UBS" |
 | `site/template-404.html` | Página de endereço errado ("Esta porta não existe"). O `build.py` gera o `404.html` |
 | `site/personagens.js` | Os quatro personagens (pessoa da tela inicial, pessoa idosa, mãe com bebê e pessoa em cadeira de rodas), usados nos resultados e no teste |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
@@ -154,6 +155,18 @@ Os blocos do resultado (o que faz, o que levar, horário, onde fica...) têm íc
 ## Teste
 
 Cada jogo sorteia uma ordem nova para os cartões e os casos. No fim, "Reveja o que você errou" mostra a explicação de cada erro.
+
+## Modo escuro
+
+O site segue o modo escuro do celular. No painel de acessibilidade, o botão "Modo escuro" liga ou desliga, e a escolha fica guardada (`sus-tema`). Com "Alto contraste" ligado, o site fica claro. As cores do modo escuro estão no fim do `estilo.css` (bloco "MODO ESCURO"). Cada página tem no `<head>` um script curto que liga o modo escuro antes de desenhar a tela, para ela não piscar. Os testes rodam o axe também no modo escuro.
+
+## Busca geral
+
+No "Palavras do SUS", com 3 letras ou mais, a busca mostra também os trechos da cartilha e de "Seus direitos" que citam o que foi digitado ("vacina" acha a seção 2 e a situação da seção 6), com link para o lugar. O `palavras.js` lê as próprias páginas `cartilha.html` e `direitos.html`, então nada precisa ser mantido à parte. Dá para abrir já com uma busca: `palavras.html?q=vacina`.
+
+## Cartão de bolso
+
+`cartao.html` é um cartão do tamanho de um cartão de banco, para imprimir, recortar e dobrar. A frente tem os números em negrito de "Outros números úteis" (seção 5 da cartilha); o verso tem o "Minha UBS" guardado no celular ou linhas para escrever à mão. Enquanto a cartilha for rascunho, o cartão impresso diz isso. O link fica no "Sobre" e no cartão "Minha UBS".
 
 ## No computador
 

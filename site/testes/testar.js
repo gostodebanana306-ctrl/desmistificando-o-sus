@@ -21,7 +21,7 @@ const { chromium, devices } = require("playwright");
 const SITE = path.resolve(__dirname, "..");
 const AXE = process.env.AXE_PATH || require.resolve("axe-core/axe.min.js");
 const PAGINAS = ["index.html", "cartilha.html", "pra-onde.html", "conheca.html", "teste.html",
-  "direitos.html", "sobre.html", "palavras.html", "404.html"];
+  "direitos.html", "sobre.html", "palavras.html", "cartao.html", "404.html"];
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml",
   ".jpg": "image/jpeg", ".pdf": "application/pdf" };
@@ -77,6 +77,24 @@ function servidor() {
     const r = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations
       .map((v) => v.id + " (" + v.nodes.length + ")"));
     ok(r.length === 0, t + (r.length ? ": " + r.join(", ") : ""));
+  }
+
+  // 1b. As mesmas telas com o celular em modo escuro
+  console.log("1b. Acessibilidade no modo escuro (axe)");
+  {
+    const ctxEscuro = await navegador.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "dark" });
+    const pe = await ctxEscuro.newPage();
+    vigiar(pe);
+    for (const t of telas.concat(["conheca.html#andar-2"])) {
+      await pe.goto(BASE + t);
+      await pe.waitForTimeout(450);
+      const escuro = await pe.evaluate(() => document.documentElement.classList.contains("escuro"));
+      await pe.addScriptTag({ path: AXE });
+      const r = await pe.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations
+        .map((v) => v.id + " (" + v.nodes.length + ": " + v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ") + ")"));
+      ok(escuro && r.length === 0, t + " (escuro)" + (escuro ? "" : ": o modo escuro não ligou") + (r.length ? ": " + r.join(", ") : ""));
+    }
+    await ctxEscuro.close();
   }
 
   // 3. Pra onde eu vou?
@@ -137,7 +155,11 @@ function servidor() {
   await p.goto(BASE + "palavras.html");
   await p.fill("#busca", "regulacao");
   ok((await p.$$eval(".palavra:not([hidden])", (l) => l.length)) >= 1, "a busca sem acento acha \"Regulação\"");
+  await p.fill("#busca", "vacina");
+  await p.waitForSelector(".achados:not([hidden]) li", { timeout: 5000 }).catch(() => {});
+  ok((await p.$$(".achados li a[href^='cartilha.html#']")).length >= 1, "a busca geral acha \"vacina\" na cartilha");
   await p.fill("#busca", "xyzw");
+  await p.waitForTimeout(200);
   ok(await p.isVisible(".sem-resultado"), "busca sem resultado mostra o aviso");
 
   // 8. Palavras tocáveis, Minha UBS e passos do encaminhamento

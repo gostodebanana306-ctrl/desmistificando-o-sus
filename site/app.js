@@ -46,8 +46,28 @@
     var b = document.getElementById("botao-contraste");
     if (b) b.setAttribute("aria-pressed", ligado ? "true" : "false");
   }
+  // Modo escuro: segue o celular, a não ser que a pessoa escolha no painel ("sus-tema": "escuro" ou "claro").
+  // Com alto contraste ligado, fica claro.
+  var temaEscuroCelular = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function escuroLigado() {
+    if (raiz.classList.contains("alto-contraste")) return false;
+    var t = ler("sus-tema", "");
+    return t === "escuro" || (t !== "claro" && !!(temaEscuroCelular && temaEscuroCelular.matches));
+  }
+  function aplicarTema() {
+    var escuro = escuroLigado();
+    raiz.classList.toggle("escuro", escuro);
+    var b = document.getElementById("botao-escuro");
+    if (b) b.setAttribute("aria-pressed", escuro ? "true" : "false");
+    var cor = document.querySelector('meta[name="theme-color"]');
+    if (cor && !/barra-(samu|upa|ubs)/.test(document.body ? document.body.className : "")) {
+      cor.setAttribute("content", escuro ? "#0f1722" : "#0055A5");
+    }
+  }
+  if (temaEscuroCelular && temaEscuroCelular.addEventListener) temaEscuroCelular.addEventListener("change", aplicarTema);
   aplicarTamanho();
   aplicarContraste(ler("sus-contraste", "0") === "1");
+  aplicarTema();
 
   var falar = "speechSynthesis" in window;
   var app = document.querySelector(".app");
@@ -56,7 +76,7 @@
   var botao = document.createElement("button");
   botao.type = "button";
   botao.className = "botao-acess";
-  botao.setAttribute("aria-label", "Acessibilidade: ouvir, tamanho do texto, contraste e Libras");
+  botao.setAttribute("aria-label", "Acessibilidade: ouvir, tamanho do texto, contraste, modo escuro e Libras");
   botao.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path d="M4 8.2l8 1.6 8-1.6M12 9.8v5.2l-3.2 6.2M12 15l3.2 6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var painel = document.createElement("dialog");
@@ -70,6 +90,7 @@
     '<span class="mais-menos"><button type="button" id="texto-menor" aria-label="Diminuir o texto">A−</button>' +
     '<button type="button" id="texto-maior" aria-label="Aumentar o texto">A+</button></span></div>' +
     '<button class="opcao" type="button" id="botao-contraste" aria-pressed="false"><span class="ico-op contraste" aria-hidden="true"></span><span>Alto contraste</span><span class="chave" aria-hidden="true"></span></button>' +
+    '<button class="opcao" type="button" id="botao-escuro" aria-pressed="false"><span class="ico-op" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span><span>Modo escuro</span><span class="chave" aria-hidden="true"></span></button>' +
     '<button class="opcao" type="button" id="botao-libras" aria-pressed="false"><span class="ico-op" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21v-5.5L5.2 11a1.6 1.6 0 0 1 2.6-1.8L10 12V4.5a1.5 1.5 0 0 1 3 0V11l.1-6a1.5 1.5 0 0 1 3 0v6.5l.2-4.2a1.5 1.5 0 0 1 3 .1L19 15c0 3-2 6-5 6z" fill="currentColor"/></svg></span><span>Libras (VLibras)<small>Tradução para Libras. Precisa de internet.</small></span><span class="chave" aria-hidden="true"></span></button>' +
     '<p class="nota-acess" id="nota-libras" hidden>Libras ligada: toque no botão azul com as mãos, no canto da tela, e depois em um texto.</p>';
   // O botão fica na barra do topo (não cobre o conteúdo). Nas páginas com o 192 na barra, fica antes dele.
@@ -80,6 +101,7 @@
   document.body.appendChild(painel);
   aplicarTamanho();
   aplicarContraste(raiz.classList.contains("alto-contraste"));
+  aplicarTema();
 
   botao.addEventListener("click", function () { painel.showModal(); });
   painel.querySelector(".fechar").addEventListener("click", function () { painel.close(); });
@@ -95,6 +117,13 @@
     var ligado = !raiz.classList.contains("alto-contraste");
     guardar("sus-contraste", ligado ? "1" : "0");
     aplicarContraste(ligado);
+    aplicarTema();
+  });
+  document.getElementById("botao-escuro").addEventListener("click", function () {
+    var ligar = !raiz.classList.contains("escuro");
+    guardar("sus-tema", ligar ? "escuro" : "claro");
+    if (ligar && raiz.classList.contains("alto-contraste")) { guardar("sus-contraste", "0"); aplicarContraste(false); }
+    aplicarTema();
   });
 
   // Ouvir: lê um pedaço da tela com a voz do próprio celular.
@@ -362,11 +391,22 @@
     return '<div class="cartao-ubs">' + icone +
       '<div><p class="rotulo-ubs">Meu postinho</p><h2>' + esc(u.nome) + "</h2>" +
       ligar(u.tel, "Ligar") + agente + ligar(u.agenteTel, "Ligar para o agente") +
-      '<button type="button" class="botao-texto" data-editar-ubs>Mudar<span class="so-leitor"> os dados do meu postinho</span></button></div></div>';
+      '<button type="button" class="botao-texto" data-editar-ubs>Mudar<span class="so-leitor"> os dados do meu postinho</span></button>' +
+      ' · <a class="link-cartao" href="cartao.html">Cartão de bolso para imprimir</a></div></div>';
   }
 
   function preencher(raiz) {
     (raiz || document).querySelectorAll("[data-minha-ubs]").forEach(function (el) { el.innerHTML = cartao(); });
+    // Verso do cartão de bolso (cartao.html): o que foi guardado, ou linhas para escrever à mão.
+    var verso = document.querySelector("[data-ubs-cartao]");
+    if (verso) {
+      var u = ler() || {};
+      var linha = function (rotulo, valor) {
+        return "<p><span>" + rotulo + "</span>" + (valor ? "<strong>" + esc(valor) + "</strong>" : '<span class="linha-escrever"></span>') + "</p>";
+      };
+      verso.innerHTML = linha("Nome:", u.nome) + linha("Telefone:", u.tel) +
+        linha("Agente comunitário:", u.agente) + linha("Telefone:", u.agenteTel);
+    }
   }
 
   function campo(id, rotulo, tipo, dica) {
@@ -429,6 +469,12 @@
   document.addEventListener("click", function (ev) {
     if (ev.target.closest("[data-editar-ubs]") && typeof HTMLDialogElement !== "undefined") abrir();
   });
+  // Cartão de bolso: botão de imprimir.
+  var imprimir = document.querySelector("[data-imprimir]");
+  if (imprimir && window.print) {
+    imprimir.hidden = false;
+    imprimir.addEventListener("click", function () { window.print(); });
+  }
   window.SUS.minhaUbs = { ler: ler, preencher: preencher };
   preencher();
 })();

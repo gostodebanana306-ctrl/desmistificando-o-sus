@@ -35,7 +35,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 
 | # | Ideia | Para quê | Impacto | Esforço |
 |---|---|---|---|---|
-| E1 | **Modo escuro**, que segue a configuração do celular, com um botão no painel de acessibilidade para forçar claro ou escuro. | Conforto à noite e economia de bateria. Hoje há cerca de 115 cores fixas no CSS e 77 nos desenhos: é preciso trocar por variáveis. | ●● | G |
+| E1 ✔ | **Modo escuro**, que segue a configuração do celular, com um botão no painel de acessibilidade para forçar claro ou escuro. | Conforto à noite e economia de bateria. Hoje há cerca de 115 cores fixas no CSS e 77 nos desenhos: é preciso trocar por variáveis. | ●● | G |
 | E2 ✔ | **"Seus direitos" em grupos**, cada um com ícone: Atendimento, Respeito, Informação e Remédios e documentos. Os cartões abrem e fecham. Os deveres ganham o mesmo visual. | A lista longa vira 4 blocos fáceis de achar. O texto não muda. | ●● | M |
 | E3 | **Desenho no topo de cada página** (Palavras, Sobre, Cartilha), no mesmo estilo das portas e dos personagens. | Essas três páginas ainda não têm desenho; as outras têm. Deixa o site mais uniforme e acolhedor. | ● | P |
 | E4 ✔ | **Resultado do "Pra onde eu vou?" mais visual:** os blocos (o que faz, o que levar, horário, onde fica) com ícones e em cartões que abrem e fecham, com o primeiro aberto. | Menos rolagem e leitura mais rápida no momento de dúvida. | ●● | M |
@@ -47,8 +47,8 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 | # | Ideia | Para quê | Impacto | Esforço |
 |---|---|---|---|---|
 | F1 ✔ | **"Minha UBS":** a pessoa escreve o nome e o telefone do postinho dela, e do agente comunitário se quiser. Fica guardado só no celular e aparece na tela inicial e no resultado "Vá ao postinho", com botão de ligar. | Resolve, para cada pessoa, a falta dos telefones locais (hoje [TELEFONE LOCAL]). O site não inventa nenhum número: quem escreve é a pessoa. | ●●● | M |
-| F2 | **Cartão de bolso para imprimir:** 192, 136, 188 e "Minha UBS" (F1), no tamanho de um cartão. | Para ter na carteira ou na geladeira. Útil para idosos. | ●● | P |
-| F3 | **Busca geral:** a busca do "Palavras do SUS" passa a achar também trechos da cartilha e dos direitos ("vacina" mostra a palavra, a seção 2 e a situação 3 da seção 6). | Achar uma informação sem saber em que página ela está. | ●● | M |
+| F2 ✔ | **Cartão de bolso para imprimir:** 192, 136, 188 e "Minha UBS" (F1), no tamanho de um cartão. | Para ter na carteira ou na geladeira. Útil para idosos. | ●● | P |
+| F3 ✔ | **Busca geral:** a busca do "Palavras do SUS" passa a achar também trechos da cartilha e dos direitos ("vacina" mostra a palavra, a seção 2 e a situação 3 da seção 6). | Achar uma informação sem saber em que página ela está. | ●● | M |
 | F4 ✔ | **Aviso de "versão nova":** quando o site for atualizado, quem tem a cópia guardada vê "Tem uma versão nova. Toque para atualizar." | Depois da revisão dos autores, garante que ninguém fique com o texto antigo. | ●● | P |
 | F5 | **Compartilhar um resultado específico:** "Mandar este resultado", com link direto para ele (ex.: o resultado da UPA). | Um familiar manda para o outro o "Vá à UPA" com as orientações. | ● | P |
 | F6 | **Contagem de uso para o TCC (C3)** e **"Esta página ajudou?" (C4)**, já propostos na `REVISAO_GERAL.md`. | Números para o trabalho. ⚠ C4 é consulta a pessoas: falar com o CEP. | ●●● | P (A?) |
@@ -72,7 +72,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 1. ✔ **Pacote 1: proteger o que já existe.** O1, O3 e F4. Pequenos, e evitam que um erro chegue ao ar depois da revisão.
 2. ✔ **Pacote 2: o maior ganho para o público.** I1 (palavras tocáveis), I2 (suas respostas), F1 (Minha UBS) e I3 (passos do encaminhamento).
 3. ✔ **Pacote 3: deixar mais bonito e gostoso de usar.** E2 (direitos em grupos), E4 (resultado mais visual), I5 (teste melhor) e E6.
-4. **Pacote 4: maior.** E1 (modo escuro), F3 (busca geral) e F2 (cartão de bolso).
+4. ✔ **Pacote 4: maior.** E1 (modo escuro), F3 (busca geral) e F2 (cartão de bolso).
 5. **Com os autores:** I4, I6, I7, F6 (C3 e C4), F7 e O6.
 
 Nenhum item muda o conteúdo médico. Os que usam texto novo estão marcados com **A?** e só entram depois da revisão dos autores.

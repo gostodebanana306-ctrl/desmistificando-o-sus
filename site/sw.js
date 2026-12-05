@@ -1,10 +1,10 @@
 // Guarda o site no celular para funcionar sem internet.
 // Com internet, sempre busca a versão mais nova (e atualiza a cópia guardada).
 // Sem internet, ou se a internet demorar mais de 3 segundos, mostra a cópia guardada.
-var CACHE = "sus-v9";
+var CACHE = "sus-v10";
 var ARQUIVOS = [
   "./", "index.html", "cartilha.html", "pra-onde.html", "conheca.html", "teste.html",
-  "direitos.html", "sobre.html", "palavras.html", "palavras.js", "estilo.css", "app.js", "pra-onde.js", "conheca.js",
+  "direitos.html", "sobre.html", "palavras.html", "cartao.html", "palavras.js", "estilo.css", "app.js", "pra-onde.js", "conheca.js",
   "teste.js", "personagens.js", "fontes/nunito.woff2", "fontes/baloo2-800.woff2", "manifest.webmanifest",
   "icones/icone.svg", "icones/icone-192.png"
 ];

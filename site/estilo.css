@@ -592,6 +592,17 @@ button.botao-texto { width: 100%; border: 0; background: none; font: inherit; fo
 .palavra p { margin: 0.35rem 0 0.2rem; }
 .ler-cartilha { display: inline-block; padding: 0.4rem 0; font-weight: 800; text-decoration: none; }
 .palavras .sem-resultado { margin: 0 0.75rem; }
+.achados { margin: 0 0.75rem; }
+.achados h2 { margin-top: 0; font-size: 1.35rem; }
+.achados ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.achados a {
+  display: block; padding: 0.7rem 0.8rem; border-radius: 14px; background: var(--fundo);
+  color: var(--texto); text-decoration: none; line-height: 1.45;
+}
+.achados a:hover, .achados a:focus-visible { background: var(--azul-claro); }
+.achados .onde { display: block; font-size: 0.85rem; font-weight: 800; color: var(--azul-texto); margin-bottom: 0.2rem; }
+.achados mark { background: #FFE58A; color: #1a1a1a; border-radius: 3px; }
+.mais-trechos { margin: 0.6rem 0 0; color: var(--suave); font-size: 0.95rem; }
 
 /* ---------- cartilha: progresso de leitura e botão "Seções" ---------- */
 .progresso-leitura { position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--verde); transform: scaleX(0); transform-origin: left center; }
@@ -1062,3 +1073,104 @@ dialog.painel::backdrop { background: rgba(16, 33, 52, 0.55); }
 .o-que-e .leitura ul li { background: none; padding: 0; margin-bottom: 0.45rem; }
 .o-que-e .leitura ul li::before { display: none; }
 .painel-corpo ul { list-style: disc; }
+
+/* ---------- cartão de bolso (cartao.html) ---------- */
+.botoes-cartao { display: grid; gap: 0.4rem; }
+.link-cartao { font-weight: 800; font-size: 0.95rem; }
+.folha-cartao { margin: 0 0.75rem; }
+.instrucao { margin: 0 0 0.6rem; color: var(--suave); font-size: 0.95rem; text-align: center; }
+.cartao-impresso {
+  display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 172mm; margin: 0 auto;
+  border: 2px dashed #7a8699; border-radius: 6px; background: #fff; color: #18212f;
+}
+.face-cartao { aspect-ratio: 85.6 / 54; padding: 4% 5%; display: flex; flex-direction: column; min-width: 0; font-size: clamp(0.5rem, 2.3vw, 0.8rem); line-height: 1.25; }
+.frente-cartao { border-right: 2px dotted #7a8699; }
+.cartao-titulo { margin: 0 0 0.4em; font-family: var(--titulo); font-weight: 800; font-size: 1.25em; color: #0055A5; }
+.numeros-cartao { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15em; flex: 1; }
+.numeros-cartao li { display: flex; justify-content: space-between; gap: 0.5em; border-bottom: 1px solid #dfe4ea; padding-bottom: 0.1em; }
+.numeros-cartao li:first-child strong { color: #b3202c; }
+.numeros-cartao strong { white-space: nowrap; font-size: 1.1em; }
+.cartao-rodape { margin: 0.4em 0 0; font-size: 0.85em; font-weight: 700; color: #4c5668; }
+.rascunho-cartao { display: block; color: #b3202c; }
+.ubs-cartao { flex: 1; display: grid; align-content: start; gap: 0.35em; }
+.ubs-cartao p { margin: 0; display: flex; gap: 0.4em; align-items: baseline; }
+.ubs-cartao p span:first-child { font-weight: 700; white-space: nowrap; }
+.ubs-cartao strong { overflow-wrap: anywhere; }
+.linha-escrever { flex: 1; border-bottom: 1px solid #7a8699; min-height: 1.1em; }
+@media print {
+  @page { size: A4; margin: 15mm; }
+  .cartao-bolso .so-tela, .cartao-bolso + *, .rascunho { display: none !important; }
+  .cartao-bolso { display: block; padding: 0; }
+  .folha-cartao { margin: 0; }
+  .cartao-impresso { width: 171.2mm; max-width: none; margin: 0; }
+  .face-cartao { height: 54mm; aspect-ratio: auto; font-size: 8.5pt; }
+  body, html.escuro body, .cartao-bolso, .app { background: #fff !important; }
+}
+
+/* ============================================================
+   MODO ESCURO
+   A classe "escuro" vai no <html>: segue o celular ou a escolha do painel de acessibilidade.
+   (Um script curto no <head> de cada página aplica antes de desenhar, para a tela não piscar.)
+   Com "alto contraste" ligado, o modo escuro não se aplica.
+   ============================================================ */
+html.escuro {
+  color-scheme: dark;
+  --fundo: #0f1722;
+  --ceu: #1b3350;
+  --cartao: #1a2433;
+  --texto: #e8edf3;
+  --suave: #b4bfcd;
+  --linha: #314158;
+  --azul-texto: #8cc4ff;
+  --verde-texto: #6ad8a2;
+  --vermelho-texto: #ff9aa3;
+  --amarelo-texto: #ffd75e;
+  --azul-claro: #1d3452;
+  --verde-claro: #163a2a;
+  --amarelo-claro: #3a3214;
+  --vermelho-claro: #42222a;
+  --sombra: 0 6px 20px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --sombra-forte: 0 10px 28px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.escuro body { background: linear-gradient(180deg, #14263b 0%, var(--fundo) 40%, var(--fundo) 100%) fixed; }
+.escuro .barra { background: rgba(15, 23, 34, 0.92); }
+.escuro .nav-emergencia { background: linear-gradient(to top, var(--fundo) 60%, rgba(15, 23, 34, 0)); }
+/* fundos brancos fixos viram cartão escuro */
+.escuro .emergencia .icone, .escuro .ouvir-tela, .escuro .botao.como-chegar, .escuro .botao.nao,
+.escuro .porta-escolha, .escuro .deveres ul li, .escuro .painel-acess .opcao, .escuro .busca input,
+.escuro .form-ubs input, .escuro .abrir-todos,
+.escuro .nao-achou .botao ~ .botao, .escuro .fim-teste .botao ~ .botao {
+  background-color: var(--cartao); color: var(--texto);
+}
+.escuro .ouvir-tela, .escuro .botao.como-chegar, .escuro .botao.nao, .escuro .abrir-todos,
+.escuro .nao-achou .botao ~ .botao, .escuro .fim-teste .botao ~ .botao { color: var(--azul-texto); border-color: #4f8fd6; box-shadow: none; }
+.escuro .emergencia .icone { background: #fff; }
+.escuro .busca input, .escuro .form-ubs input { border-color: var(--linha); }
+.escuro .verso.mito, .escuro .retorno.errado, .escuro .porta-escolha.marcada-errada { background: var(--vermelho-claro); }
+.escuro .reveja { background: var(--cartao); }
+/* Minha UBS e passos */
+.escuro .cartao-ubs { background: var(--verde-claro); border-color: #2c6b4c; }
+.escuro .cartao-ubs.vazio { background: var(--cartao); border-color: #2c6b4c; }
+.escuro .cartao-ubs h2, .escuro .rotulo-ubs, .escuro .form-ubs h2 { color: var(--verde-texto); }
+.escuro .passo-ico { background: var(--azul-claro); border-color: #34557d; }
+.escuro .passos-encaminhamento li:first-child .passo-ico, .escuro .passos-encaminhamento li:last-child .passo-ico { background: var(--verde-claro); border-color: #2c6b4c; }
+.escuro .suas-respostas .r-sim { background: var(--verde-claro); color: var(--verde-texto); }
+.escuro .erro-ubs, .escuro .apagar-ubs { color: #ff9aa3 !important; }
+/* barra com a cor da porta */
+.escuro.barra-samu .barra, .escuro .barra-samu .barra { background: rgba(66, 34, 42, 0.95); }
+.escuro .barra-upa .barra { background: rgba(58, 50, 20, 0.95); }
+.escuro .barra-ubs .barra { background: rgba(22, 58, 42, 0.95); }
+/* palavras tocáveis */
+.escuro a.termo { color: inherit; text-decoration-color: var(--azul-texto); }
+/* imagens e desenhos com fundo claro continuam claros, mas sem brilho forte */
+.escuro .inicio-cena svg, .escuro .ilustra-inicio svg { filter: brightness(0.92); }
+@media (prefers-reduced-motion: no-preference) {
+  html.escuro body { transition: background-color 0.2s; }
+}
+/* elementos que continuam claros no modo escuro: o texto volta a ser escuro */
+.escuro .telhado span { color: #00478a; }
+.escuro .andar-num { color: #18212f; }
+.escuro .botao.ligar-grande { color: #b3202c; }
+.escuro .botao.verdade { background: #00703b; }
+/* avisos e o link "pular": fundo escuro azulado com texto branco */
+.escuro .pular, .escuro .aviso-offline, .escuro .aviso-ligar, .escuro .aviso-versao { background: #2a3c57; color: #fff; }
