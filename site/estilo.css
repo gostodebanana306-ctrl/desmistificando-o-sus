@@ -23,6 +23,7 @@
   --verde: #00A859;
   --amarelo: #FFD43B;
   --vermelho: #E63946;
+  --vermelho-botao: #D62839; /* fundo de botão com texto branco: contraste 5:1 */
   --fundo: #F4F6F8;
   --ceu: #BFE3FF;
 
@@ -129,7 +130,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.15; le
   transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 0.55rem;
   padding: 0.8rem 1.3rem 0.8rem 0.9rem;
-  background: var(--vermelho); color: #fff;
+  background: var(--vermelho-botao); color: #fff;
   border-radius: 999px; text-decoration: none;
   font-family: var(--titulo); font-weight: 800; font-size: 1.2rem; line-height: 1;
   box-shadow: 0 8px 22px rgba(230, 57, 70, 0.45), 0 2px 4px rgba(0,0,0,0.15);
@@ -238,7 +239,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.15; le
    ============================================================ */
 .leitura { padding: 0.5rem 0.75rem 1rem; }
 .leitura > h1 { font-size: clamp(2rem, 9vw, 2.4rem); color: var(--azul-texto); margin: 1rem 0.35rem 0.1rem; }
-.leitura > h1 + h3 { margin: 0 0.35rem 0.8rem; font-family: var(--corpo); font-weight: 700; font-size: 1.15rem; color: var(--suave); }
+.leitura > h1 + .subtitulo { margin: 0 0.35rem 0.8rem; font-family: var(--corpo); font-weight: 700; font-size: 1.15rem; color: var(--suave); }
 .leitura h2 { font-size: 1.6rem; color: var(--azul-texto); margin: 0 0 0.7rem; }
 .leitura h3 { font-size: 1.3rem; margin: 1.5rem 0 0.4rem; }
 .leitura p { margin: 0 0 0.85rem; }
@@ -285,7 +286,7 @@ mark.local::before { content: "☎ "; }
 
 a.tel {
   font-weight: 900; white-space: nowrap; text-decoration: none;
-  background: var(--vermelho); color: #fff;
+  background: var(--vermelho-botao); color: #fff;
   padding: 0.05rem 0.5rem; border-radius: 999px;
 }
 
@@ -310,7 +311,7 @@ a.tel {
    TESTE: Mito ou verdade e Você decide
    ============================================================ */
 button.botao { border: 0; cursor: pointer; width: 100%; }
-.botao.mito { background: var(--vermelho); box-shadow: 0 4px 0 #9e1f2a; }
+.botao.mito { background: var(--vermelho-botao); box-shadow: 0 4px 0 #9e1f2a; }
 .botao.verdade { background: var(--verde-texto); box-shadow: 0 4px 0 #00542c; }
 
 .cartao-vira { perspective: 1000px; margin: 0.4rem 0 0; }
@@ -352,7 +353,7 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 .p-ubs .mini-porta { background: var(--verde); }
 .p-upa .mini-porta { background: var(--amarelo); }
 .p-upa .mini-porta::after { background: var(--texto); }
-.p-samu .mini-porta { background: var(--vermelho); border-radius: 50%; width: 56px; height: 56px; margin: 3px 0; }
+.p-samu .mini-porta { background: var(--vermelho-botao); border-radius: 50%; width: 56px; height: 56px; margin: 3px 0; }
 .p-samu .mini-porta::after { content: "192"; width: auto; height: auto; background: none; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.05rem; }
 .porta-escolha:disabled { cursor: default; opacity: 0.45; }
 .porta-escolha.correta { opacity: 1; border-color: var(--verde); background: var(--verde-claro); }
@@ -498,6 +499,9 @@ dialog.painel-acess[open] { animation: subir 0.3s cubic-bezier(.2,.9,.3,1); }
 .alto-contraste .direito p, .alto-contraste .acao span.sub { color: #000; }
 .alto-contraste .acao.principal span.sub { color: #fff; }
 
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tabela:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -555,7 +559,7 @@ dialog.painel-acess[open] { animation: subir 0.3s cubic-bezier(.2,.9,.3,1); }
 .etapa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 800; font-size: 0.95rem; color: var(--suave); margin: 0 0 0.3rem; }
 .contador { margin-left: auto; font-weight: 800; color: var(--suave); }
 .selo-alerta {
-  background: var(--vermelho); color: #fff; border-radius: 999px;
+  background: var(--vermelho-botao); color: #fff; border-radius: 999px;
   padding: 0.12rem 0.6rem; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase;
 }
 .tela-pergunta.alerta { border-top: 8px solid var(--vermelho); }
@@ -567,7 +571,7 @@ dialog.painel-acess[open] { animation: subir 0.3s cubic-bezier(.2,.9,.3,1); }
 .botao.sim { background: var(--azul); }
 .botao.nao { background: #fff; color: var(--azul-texto); border: 3px solid var(--azul); box-shadow: 0 4px 0 #9fbfe3; }
 .botao.nao:active { box-shadow: 0 1px 0 #9fbfe3; }
-.tela-pergunta.alerta .botao.sim { background: var(--vermelho); box-shadow: 0 4px 0 #9e1f2a; }
+.tela-pergunta.alerta .botao.sim { background: var(--vermelho-botao); box-shadow: 0 4px 0 #9e1f2a; }
 
 /* tela de resultado */
 .tela-resultado { padding: 0; overflow: hidden; }
@@ -579,9 +583,9 @@ dialog.painel-acess[open] { animation: subir 0.3s cubic-bezier(.2,.9,.3,1); }
 .porta-ubs .rotulo { color: var(--verde-texto); }
 .porta-upa .topo-resultado { background: var(--amarelo-claro); }
 .porta-upa .rotulo { color: var(--amarelo-texto); }
-.porta-samu .topo-resultado { background: var(--vermelho); color: #fff; }
+.porta-samu .topo-resultado { background: var(--vermelho-botao); color: #fff; }
 .porta-samu .topo-resultado h2 { color: #fff; font-size: clamp(2.2rem, 10vw, 2.8rem); }
-.porta-samu .topo-resultado .fonte, .porta-samu .topo-resultado .fonte a { color: #ffe3e5; }
+.porta-samu .topo-resultado .fonte, .porta-samu .topo-resultado .fonte a { color: #fff; }
 .predio { display: block; width: 62%; max-width: 230px; margin: 0 auto 0.6rem; }
 .bloco { padding: 0.2rem 1.2rem 0.4rem; border-top: 1px solid var(--linha); }
 .bloco h3 { font-size: 1.2rem; margin: 1rem 0 0.5rem; color: var(--azul-texto); }
@@ -611,7 +615,7 @@ dialog.painel-acess[open] { animation: subir 0.3s cubic-bezier(.2,.9,.3,1); }
 .emergencia-barra {
   margin-left: auto; flex: none;
   display: inline-flex; align-items: center; gap: 0.35rem;
-  background: var(--vermelho); color: #fff; text-decoration: none;
+  background: var(--vermelho-botao); color: #fff; text-decoration: none;
   font-family: var(--titulo); font-weight: 800; font-size: 1.15rem; line-height: 1;
   padding: 0.55rem 0.9rem 0.55rem 0.7rem; border-radius: 999px;
   box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
@@ -727,7 +731,7 @@ dialog.painel::backdrop { background: rgba(16, 33, 52, 0.55); }
 @keyframes piscar { 50% { fill: #0055A5; } }
 .dois-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
 .dois-botoes .botao { font-size: 1.15rem; padding: 0.6rem; }
-.botao.ligar { background: var(--vermelho); box-shadow: 0 4px 0 #9e1f2a; }
+.botao.ligar { background: var(--vermelho-botao); box-shadow: 0 4px 0 #9e1f2a; }
 
 .o-que-e summary { cursor: pointer; font-family: var(--titulo); font-weight: 800; font-size: 1.35rem; color: var(--azul-texto); }
 .o-que-e .leitura { padding: 0.6rem 0 0; }

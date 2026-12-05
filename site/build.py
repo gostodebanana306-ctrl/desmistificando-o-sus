@@ -111,7 +111,7 @@ def tabela(linhas):
         return [c.strip() for c in l.strip().strip("|").split("|")]
     cab = celulas(linhas[0])
     corpo = [celulas(l) for l in linhas[2:]]
-    h = ['<div class="tabela"><table>', "<thead><tr>"]
+    h = ['<div class="tabela" tabindex="0" role="region" aria-label="Tabela (deslize para o lado para ver tudo)"><table>', "<thead><tr>"]
     h += [f'<th scope="col">{inline(c)}</th>' for c in cab]
     h.append("</tr></thead><tbody>")
     for linha in corpo:
@@ -163,6 +163,9 @@ def blocos(linhas, sumario, em_referencias=False):
                 out.append(f'<h2>{inline(texto)}</h2>')
             elif nivel == 1:
                 out.append(f'<h1 id="{ident}">{inline(texto)}</h1>')
+            elif out and out[-1].startswith("<h1"):
+                # subtítulo logo abaixo do título principal: não pula nível de título
+                out.append(f'<p class="subtitulo" id="{ident}">{inline(texto)}</p>')
             else:
                 out.append(f'<h{nivel} id="{ident}">{inline(texto)}</h{nivel}>')
             i += 1
