@@ -2,3 +2,5 @@ videos/out/
 *.mp4
 node_modules/
 _site/
+impresso/pdf/cartilha-livreto-A4.pdf
+__pycache__/

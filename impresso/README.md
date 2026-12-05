@@ -1,3 +1,60 @@
 # impresso/
 
-Arquivos da versão impressa: diagramação da cartilha (previsão de 500 exemplares), PDF final para gráfica e banners (previsão de 5).
+Versão impressa da cartilha: livreto A5 (uma folha A4 dobrada ao meio), 500 exemplares previstos, e banners (5 previstos).
+
+> **STATUS: RASCUNHO — pendente de revisão dos autores.** O PDF mostra as marcas ⚠ REVISAR e "telefone local" de propósito, para a revisão. Não mandar para a gráfica antes de a cartilha sair de rascunho.
+
+## O que tem aqui
+
+| Arquivo | Para quê |
+|---|---|
+| `pdf/cartilha-A5.pdf` | **O livreto para ler e revisar**, página por página. É também o arquivo para mandar à gráfica. |
+| `template-cartilha.html` | Capa, "Antes de começar", guia rápido, contracapa e a ordem das partes |
+| `impresso.css` | Tamanho da página, cores, fontes e números de página |
+| `build_impresso.py` | Junta o texto de `conteudo/` com o template e gera `cartilha-impressa.html` |
+| `gerar-pdf.js` | Gera o PDF. Se o número de páginas não for múltiplo de 4, põe páginas de "Anotações" antes da contracapa |
+| `livreto.py` | Monta `pdf/cartilha-livreto-A4.pdf` (fora do git), para imprimir em casa ou na escola: frente e verso, dobrar e grampear |
+| `qr-site.svg` | QR code do endereço do site (conferido com um leitor de QR code) |
+
+## Como gerar
+
+Na raiz do repositório:
+
+```bash
+python3 impresso/build_impresso.py
+```
+
+```bash
+node impresso/gerar-pdf.js
+```
+
+Para o livreto em A4 (opcional):
+
+```bash
+pip install pypdf && python3 impresso/livreto.py
+```
+
+O texto **não** é escrito aqui. Ele vem dos mesmos arquivos do site: `conteudo/cartilha.md`, `pra-onde-eu-vou.md` (o guia rápido), `palavras.md` e `contatos.md`. Mudou o texto lá, gere de novo aqui.
+
+## Como ficou (rascunho de 5 dez. 2026)
+
+**24 páginas A5**, nesta ordem:
+
+1. Capa, com a ilustração das três portas.
+2. Antes de começar: para que serve, o 192 em destaque e o sumário.
+3. Guia rápido "Pra onde eu vou?" (2 páginas): as 7 perguntas do site, em ordem. Pare no primeiro "Sim".
+4. Seções 1 a 7 da cartilha, uma atrás da outra (cada nível com a sua cor).
+5. Palavras do SUS.
+6. Referências.
+7. Contracapa: QR code do site, os números 192, 136 e 188, e os créditos.
+
+Letra do texto: 10,5 pt (Nunito). Títulos em Baloo 2. As mesmas cores do site.
+
+## Decisões dos autores (ver `PROXIMOS_PASSOS.md`, tarefa 3.1)
+
+- **Número de páginas e orçamento.** O projeto prevê R$ 2,90 por exemplar. 24 páginas coloridas podem passar disso: peçam orçamento à gráfica com este PDF. Se for preciso encurtar, as opções são, da mais simples para a mais trabalhosa:
+  - tirar "Palavras do SUS" e as referências do livreto e deixar só no site (o QR code leva até lá); fica com cerca de 18 páginas, ou seja, 20 com anotações;
+  - imprimir só a capa em cores e o miolo em preto e branco;
+  - fazer uma versão curta: capa, guia rápido, seções 2, 5 e 6 e contracapa.
+- **Ficha catalográfica e ISBN** (tarefa 3.3): o lugar dela é a página 2 ou o verso da capa. Hoje não existe.
+- **Marcas de revisão:** quando a cartilha sair de rascunho, as marcas ⚠ somem sozinhas do PDF, porque vêm do texto.

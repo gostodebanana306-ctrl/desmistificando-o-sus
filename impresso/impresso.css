@@ -1,0 +1,152 @@
+/* Cartilha impressa: livreto A5 (148 x 210 mm), a partir de uma folha A4 dobrada.
+   Mesmas cores e fontes do site (site/estilo.css e videos/GUIA_DE_ESTILO.md). */
+
+@font-face { font-family: "Nunito"; src: url("../site/fontes/nunito.woff2") format("woff2"); font-weight: 200 1000; }
+@font-face { font-family: "Baloo 2"; src: url("../site/fontes/baloo2-800.woff2") format("woff2"); font-weight: 800; }
+
+:root {
+  --azul: #0055A5; --verde: #00A859; --amarelo: #FFD43B; --vermelho: #E63946;
+  --azul-texto: #00478a; --verde-texto: #00703b; --vermelho-texto: #b3202c; --amarelo-texto: #6b5200;
+  --azul-claro: #e3effa; --verde-claro: #e2f6ea; --amarelo-claro: #fff6d1; --vermelho-claro: #fde8ea;
+  --texto: #18212f; --suave: #4c5668; --linha: #dfe4ea;
+  --titulo: "Baloo 2", "Nunito", sans-serif;
+}
+
+@page { size: 148mm 210mm; margin: 13mm 12mm 15mm; 
+  @bottom-center { content: counter(page); font-family: "Nunito", sans-serif; font-weight: 800; font-size: 9pt; color: #4c5668; }
+}
+@page capa { margin: 0; @bottom-center { content: none; } }
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { font-size: 10.5pt; }
+body { margin: 0; font-family: "Nunito", sans-serif; color: var(--texto); line-height: 1.4; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.12; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0 0 0.55em; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 0.6em; padding-left: 1.2em; }
+li { margin-bottom: 0.2em; }
+strong { font-weight: 800; }
+
+.fonte { font-size: 7.5pt; color: var(--suave); white-space: nowrap; }
+mark.revisar, mark.local {
+  background: var(--amarelo-claro); color: var(--amarelo-texto); border: 0.6pt solid #e0b000;
+  border-radius: 3pt; padding: 0 2pt; font-size: 7.5pt; font-weight: 800;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+mark.revisar::before { content: "⚠ "; }
+strong.tel { color: var(--vermelho-texto); }
+.nota { font-size: 8.5pt; color: var(--suave); }
+
+/* ---------- capa e contracapa (sem margem, sem número) ---------- */
+.capa, .contracapa { page: capa; break-after: page; width: 148mm; height: 210mm; position: relative; overflow: hidden; }
+.capa { background: var(--azul); color: #fff; display: flex; flex-direction: column; }
+.capa-topo { padding: 14mm 12mm 4mm; }
+.logo { display: flex; align-items: center; gap: 3mm; font-family: var(--titulo); font-weight: 800; font-size: 12pt; }
+.logo svg { width: 10mm; height: 10mm; }
+.capa h1 { font-size: 34pt; line-height: 0.98; margin: 7mm 0 3mm; color: #fff; }
+.capa-sub { font-size: 14pt; font-weight: 700; color: #eaf4ff; margin: 0; }
+.capa-desenho { flex: 1; margin: 2mm 12mm 0; border-radius: 6mm; overflow: hidden; background: #BFE3FF; }
+.capa-desenho svg { display: block; width: 100%; height: 100%; }
+.capa-pe { padding: 5mm 12mm 9mm; }
+.capa-pe p { margin: 3mm 0 0; font-size: 9pt; font-weight: 700; color: #eaf4ff; }
+.portas { display: flex; gap: 2mm; flex-wrap: wrap; }
+.portas b { font-family: var(--titulo); font-size: 11pt; padding: 1mm 3.5mm; border-radius: 99px; }
+.p-ubs { background: var(--verde); } .p-upa { background: var(--amarelo); color: var(--texto); }
+.p-hosp { background: #fff; color: var(--azul); } .p-192 { background: var(--vermelho); }
+.carimbo { position: absolute; top: 9mm; right: -14mm; transform: rotate(35deg); background: var(--amarelo); color: #3d2f00;
+  font-weight: 900; font-size: 8pt; letter-spacing: 0.05em; padding: 1.2mm 16mm; }
+
+.contracapa { break-before: page; break-after: auto; padding: 14mm 12mm 12mm; display: flex; flex-direction: column; gap: 6mm; background: var(--azul-claro); }
+.qr-bloco { display: flex; gap: 5mm; align-items: center; background: #fff; border-radius: 5mm; padding: 5mm; }
+.qr { flex: none; width: 34mm; height: 34mm; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.qr-bloco strong { font-family: var(--titulo); font-size: 14pt; color: var(--azul-texto); }
+.qr-bloco p { margin: 1.5mm 0 0; font-size: 9.5pt; }
+.qr-bloco .url { font-size: 7.5pt; color: var(--suave); word-break: break-all; }
+.numeros { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5mm; }
+.numeros li { display: flex; align-items: center; gap: 4mm; background: #fff; border-radius: 4mm; padding: 2.5mm 4mm; }
+.numeros b { font-family: var(--titulo); font-size: 22pt; color: var(--vermelho-texto); min-width: 16mm; }
+.numeros li:nth-child(2) b { color: var(--azul-texto); } .numeros li:nth-child(3) b { color: var(--verde-texto); }
+.creditos { margin-top: auto; font-size: 8pt; color: var(--suave); }
+.creditos p { margin-bottom: 2mm; }
+
+/* ---------- páginas internas ---------- */
+.pagina, .referencias-impresso, .cartilha .secao:first-child { break-before: page; }
+/* As seções seguem uma atrás da outra (economiza papel); o título nunca fica sozinho no pé da página. */
+.cartilha .secao + .secao { margin-top: 9mm; }
+.cartilha h2 { break-after: avoid; }
+.cartilha h2 + p, .cartilha h2 + * { break-before: avoid; }
+.titulo-pagina, .cartilha h2 {
+  font-size: 20pt; margin: 0 0 4mm; padding: 0 0 2mm; color: var(--azul-texto); border-bottom: 1.2mm solid var(--azul);
+}
+.cartilha h3, .abertura h3 { font-size: 13pt; margin: 4mm 0 1.5mm; color: var(--texto); break-after: avoid; }
+.cartilha h4 { font-size: 11pt; margin: 3mm 0 1mm; break-after: avoid; }
+
+/* cada nível com a sua cor, como no site */
+[id="2-atencao-primaria-o-postinho-e-a-porta-de-entrada"] h2 { color: var(--verde-texto); border-color: var(--verde); }
+[id="3-atencao-secundaria-especialistas-e-exames"] h2 { color: var(--amarelo-texto); border-color: var(--amarelo); }
+[id="4-atencao-terciaria-hospitais-e-casos-mais-graves"] h2 { color: var(--azul-texto); border-color: var(--azul); }
+[id="5-urgencia-e-emergencia"] h2 { color: var(--vermelho-texto); border-color: var(--vermelho); }
+
+.caixa-192 { display: flex; flex-direction: column; background: var(--vermelho); color: #fff; border-radius: 4mm; padding: 3.5mm 5mm; margin: 4mm 0; }
+.caixa-192 strong { font-family: var(--titulo); font-size: 17pt; }
+.caixa-192 .fonte { color: #fff; }
+.sumario { list-style: none; padding-left: 0; }
+.sumario li { padding: 1mm 0; border-bottom: 0.4pt solid var(--linha); font-weight: 700; }
+
+/* tabela dos níveis */
+.tabela { margin: 0 0 4mm; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+th { background: var(--azul); color: #fff; text-align: left; padding: 1.5mm; }
+td { padding: 1.5mm; border-bottom: 0.4pt solid var(--linha); vertical-align: top; }
+tr:nth-child(2) td { background: var(--verde-claro); }
+tr:nth-child(3) td { background: var(--amarelo-claro); }
+tr:nth-child(4) td { background: var(--azul-claro); }
+
+.aviso { background: var(--azul-claro); border-radius: 3mm; padding: 3mm 4mm; margin: 0 0 3mm; }
+
+/* situações da seção 6 */
+.situacao { break-inside: avoid; border-left: 2mm solid var(--verde); background: var(--verde-claro); border-radius: 2.5mm; padding: 2.5mm 3.5mm 1.5mm; margin: 0 0 2.5mm; }
+.situacao p { margin-bottom: 1mm; }
+.situacao .pergunta { font-weight: 800; }
+.situacao .destino { font-family: var(--titulo); font-size: 12pt; color: var(--verde-texto); }
+.situacao .destino::before { content: "→ "; }
+.situacao .porque { font-size: 9.5pt; }
+.situacao.upa { border-color: #e0b000; background: var(--amarelo-claro); } .situacao.upa .destino { color: var(--amarelo-texto); }
+.situacao.samu { border-color: var(--vermelho); background: var(--vermelho-claro); } .situacao.samu .destino { color: var(--vermelho-texto); }
+
+/* guia rápido */
+.guia-intro { font-weight: 800; margin-bottom: 2mm; }
+.guia-pagina .titulo-pagina { margin-bottom: 2mm; }
+.guia { list-style: none; padding: 0; margin: 0 0 3mm; }
+.passo { break-inside: avoid; border: 0.6pt solid var(--linha); border-radius: 3mm; margin-bottom: 1.6mm; overflow: hidden; }
+.passo .q { display: flex; gap: 2.5mm; padding: 1.5mm 3mm 0.5mm; }
+.passo .num { flex: none; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-size: 10pt; }
+.passo.alerta .num { background: var(--vermelho); }
+.passo .pergunta { font-weight: 800; margin: 0.3mm 0 0.5mm; }
+.passo ul { font-size: 8.5pt; line-height: 1.3; margin: 0 0 0.5mm; columns: 2; column-gap: 5mm; }
+.passo li { break-inside: avoid; margin: 0; }
+.saidas { display: flex; font-size: 9pt; }
+.saidas > div { flex: 1; padding: 1mm 3mm; }
+.sim { background: var(--verde-claro); }
+.porta-samu .sim { background: var(--vermelho-claro); color: var(--vermelho-texto); }
+.porta-upa .sim { background: var(--amarelo-claro); }
+.nao { background: #f4f6f8; color: var(--suave); }
+
+/* palavras do SUS */
+.palavras { list-style: none; padding: 0; columns: 2; column-gap: 5mm; font-size: 8.8pt; }
+.palavra { break-inside: avoid; margin: 0 0 2.5mm; padding-left: 2.5mm; border-left: 1mm solid var(--azul); }
+.palavra h3 { font-size: 11pt; margin: 0; color: var(--azul-texto); }
+.palavra p { margin: 0.5mm 0; }
+.outros-nomes, .ler-cartilha { display: block; font-size: 7.5pt; color: var(--suave); font-weight: 700; }
+
+/* referências */
+.referencias-impresso { font-size: 7.6pt; line-height: 1.35; }
+.referencias-impresso h2 { font-size: 16pt; }
+.referencias-impresso ol { padding-left: 2.2em; }
+.referencias-impresso li { word-break: break-word; margin-bottom: 1.2mm; }
+
+/* páginas de anotação (completam o livreto até um múltiplo de 4 páginas) */
+.anotacoes { break-before: page; }
+.anotacoes .linhas { height: 160mm; background: repeating-linear-gradient(to bottom, transparent 0 9.5mm, var(--linha) 9.5mm 10mm); }
+.cartilha p:has(> strong:only-child) { break-after: avoid; }

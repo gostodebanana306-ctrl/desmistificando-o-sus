@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desmistificando o SUS · cartilha impressa (A5)</title>
+<!-- Gerado por impresso/build_impresso.py. Não edite cartilha-impressa.html à mão: edite este template ou conteudo/. -->
+<link rel="stylesheet" href="impresso.css">
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="capa">
+  <div class="capa-topo">
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M12 33V18a8 8 0 0 1 16 0v15z" fill="#0055A5"/><path d="M15 33V19a5 5 0 0 1 10 0v14z" fill="#00A859"/><circle cx="22.4" cy="26" r="1.6" fill="#FFD43B"/></svg>Cartilha do SUS</div>
+    <h1>Desmistificando o SUS</h1>
+    <p class="capa-sub">Por qual porta entrar? Saiba onde procurar atendimento.</p>
+  </div>
+  <div class="capa-desenho">{{capa}}</div>
+  <div class="capa-pe">
+    <div class="portas"><b class="p-ubs">Postinho</b><b class="p-upa">UPA 24h</b><b class="p-hosp">Hospital</b><b class="p-192">192</b></div>
+    <p>TCC de Medicina · EMESCAM · Vitória/ES</p>
+  </div>
+  <div class="carimbo">RASCUNHO · em revisão</div>
+</section>
+
+<!-- PÁGINA 2: como usar e sumário -->
+<section class="pagina abertura">
+  <h2 class="titulo-pagina">Antes de começar</h2>
+  <p>Esta cartilha mostra <strong>onde e quando procurar cada serviço do SUS</strong>: o postinho, o especialista, o hospital e a urgência.</p>
+  <p>Na maioria das vezes, o caminho começa no <strong>postinho</strong>, a Unidade Básica de Saúde (UBS).</p>
+  <div class="caixa-192">
+    <strong>Emergência? Ligue 192.</strong>
+    <span>SAMU, a ambulância do SUS. A ligação é grátis. <span class="fonte">(Fonte: 12)</span></span>
+  </div>
+  <h3>O que tem aqui</h3>
+  <ul class="sumario">
+    <li>Guia rápido: pra onde eu vou?</li>
+{{sumario}}
+    <li>Palavras do SUS</li>
+    <li>Referências</li>
+  </ul>
+  <p class="nota">Os números entre parênteses, como <span class="fonte">(Fonte: 3)</span>, mostram de onde veio a informação. A lista está no fim da cartilha.</p>
+</section>
+
+<!-- GUIA RÁPIDO -->
+<section class="pagina guia-pagina">
+  <h2 class="titulo-pagina">Pra onde eu vou?</h2>
+  <p class="guia-intro">Responda de cima para baixo. Pare no primeiro <strong>Sim</strong>.</p>
+{{guia}}
+  <p class="nota">Este guia orienta. Ele não substitui a avaliação de um profissional de saúde.</p>
+</section>
+
+<!-- CARTILHA (seções 1 a 7) -->
+<div class="cartilha">
+{{conteudo}}
+</div>
+
+<!-- PALAVRAS DO SUS -->
+<section class="pagina palavras-pagina">
+  <h2 class="titulo-pagina">Palavras do SUS</h2>
+  <p>Não entendeu uma palavra? Procure aqui, em ordem alfabética.</p>
+  <ul class="palavras">
+{{palavras}}
+  </ul>
+</section>
+
+<!-- REFERÊNCIAS -->
+<div class="referencias-impresso">
+{{referencias}}
+</div>
+
+<!-- CONTRACAPA -->
+<section class="contracapa">
+  <div class="qr-bloco">
+    <div class="qr">{{qr}}</div>
+    <div>
+      <strong>Veja também no celular</strong>
+      <p>Aponte a câmera para o código. O site tem o guia “Pra onde eu vou?”, testes e a cartilha para ouvir.</p>
+      <p class="url">{{site_url}}</p>
+    </div>
+  </div>
+  <ul class="numeros">
+    <li><b>192</b><span>SAMU: emergência. Grátis, 24 horas. <span class="fonte">(Fonte: 12)</span></span></li>
+    <li><b>136</b><span>Disque Saúde: Ouvidoria do SUS. Dúvidas, reclamações e elogios. <span class="fonte">(Fonte: 18)</span></span></li>
+    <li><b>188</b><span>CVV: para conversar sobre sofrimento. Grátis, 24 horas. <span class="fonte">(Fonte: 16)</span></span></li>
+  </ul>
+  <div class="creditos">
+    <p><strong>Desmistificando o SUS</strong>: cartilha para orientar o uso correto dos níveis de atenção à saúde.</p>
+    <p>Trabalho de Conclusão de Curso de Medicina, EMESCAM, Vitória/ES.<br>
+    Autores: Gabriel Barreto de Sousa, Júlia Ferri Leal Borges e Luciano Rabelo Bragatto.<br>
+    Orientador: Prof. Dr. Dalton Valentim Vassallo.</p>
+    <p>Este material informa e orienta. Ele não substitui a avaliação de um profissional de saúde.<br>
+    Atualizado em {{atualizado}}.</p>
+  </div>
+</section>
+
+</body>
+</html>

@@ -9,7 +9,7 @@
 |---|---|
 | Texto da cartilha (`conteudo/cartilha.md`) | Rascunho completo, 8 seções. 53 marcas `[REVISAR]`, 11 `[TELEFONE LOCAL]`, 6 referências "Não conferido" (as 3 leis do Planalto foram conferidas em 5 dez. 2026). |
 | Site (`site/`) | Etapas 1 a 5 prontas e no ar como rascunho (faixa "RASCUNHO" e `noindex`). Contador de visitas ligado. |
-| Versão impressa (`impresso/`) | Não começou. O projeto prevê 500 exemplares e 5 banners. |
+| Versão impressa (`impresso/`) | Rascunho do livreto A5 (24 páginas) gerado de `conteudo/` em 5 dez. 2026. Ver `impresso/README.md`. Banner ainda não. |
 | Vídeos (`videos/`) | Só o guia de estilo. Nenhum roteiro. |
 | Divulgação | Não começou. |
 
@@ -99,7 +99,7 @@ Quem faz: **A** = autores, **O** = orientador, **C** = Claude.
 | # | Tarefa | Quem |
 |---|---|---|
 | 3.1 | Escolher formato e número de páginas. O orçamento é de R$ 2,90 por exemplar (500 unidades), o que sugere um livreto pequeno: pedir orçamento à gráfica antes de diagramar. | A |
-| 3.2 | Gerar a diagramação a partir de `conteudo/` (mesmo texto do site), com QR code para o site. | C |
+| 3.2 | ✔ Rascunho feito em 5 dez. 2026: gerar a diagramação a partir de `conteudo/` (mesmo texto do site), com QR code para o site. | C |
 | 3.3 | Ficha catalográfica com a biblioteca da EMESCAM; ver com o orientador se vale pedir ISBN. | A |
 | 3.4 | Banner (5 unidades) com o caminho das três portas e o QR code. | C faz, A aprova |
 
