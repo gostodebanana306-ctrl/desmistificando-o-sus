@@ -47,6 +47,7 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os 
 | `site/compartilhar.jpg` | Imagem que aparece quando alguém manda o link no WhatsApp. Para refazer: `node site/ferramentas/gerar-imagem.js` (desenho em `site/ferramentas/imagem-compartilhar.html`) |
 | `site/template-palavras.html` e `site/palavras.js` | "Palavras do SUS": a lista vem de `conteudo/palavras.md`, e a busca acha a palavra mesmo sem acento |
 | `site/template-404.html` | Página de endereço errado ("Esta porta não existe"). O `build.py` gera o `404.html` |
+| `site/personagens.js` | Os quatro personagens (pessoa da tela inicial, pessoa idosa, mãe com bebê e pessoa em cadeira de rodas), usados nos resultados e no teste |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
 | `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, botões de ouvir e de compartilhar, modo sem internet e contador de visitas (GoatCounter) |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
@@ -94,6 +95,10 @@ O botão com o bonequinho, na barra do topo de todas as telas, abre:
 ## Funcionar sem internet
 
 Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. Se a internet demorar mais de 3 segundos, mostra a cópia guardada. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
+
+## Cartilha em PDF
+
+No "Sobre" e no fim da cartilha há um link para baixar o livreto em PDF. O GitHub publica a cópia de `impresso/pdf/cartilha-A5.pdf`. Depois de mudar o texto, gere o PDF de novo (ver `impresso/README.md`) e faça commit dele.
 
 ## No computador
 

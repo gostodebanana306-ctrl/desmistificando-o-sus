@@ -95,7 +95,7 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 
 ## D. Estética (para deixar ainda mais bonito)
 
-> **Feito em 5 dez. 2026: D1, D2 (nos resultados), D4, D5, D6, D7 e D8.** D7 vale para Android; o iPhone mostra a tela branca padrão. Em D1, a ambulância ficou de fora: o resultado do SAMU mostra o telefone tocando, e o foco ali é ligar. Em D2, os personagens estão nos resultados de "Pra onde eu vou?": a pessoa da tela inicial (UPA), uma pessoa idosa com bengala (postinho), uma mãe com bebê (encaminhamento) e uma pessoa em cadeira de rodas (dúvida). No teste, ainda não.
+> **Feito em 5 dez. 2026: D1, D2, D4, D5, D6, D7 e D8.** D7 vale para Android; o iPhone mostra a tela branca padrão. Em D1, a ambulância ficou de fora: o resultado do SAMU mostra o telefone tocando, e o foco ali é ligar. Em D2, os personagens estão nos resultados de "Pra onde eu vou?": a pessoa da tela inicial (UPA), uma pessoa idosa com bengala (postinho), uma mãe com bebê (encaminhamento) e uma pessoa em cadeira de rodas (dúvida). No teste "Você decide", cada caso mostra quem conta a história (desenhos em `site/personagens.js`).
 
 | # | Ideia | Esforço |
 |---|---|---|

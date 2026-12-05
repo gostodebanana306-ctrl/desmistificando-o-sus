@@ -8,6 +8,7 @@ on:
     paths:
       - "conteudo/**"
       - "site/**"
+      - "impresso/pdf/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -34,6 +35,7 @@ jobs:
           mkdir _site
           cp -r site/*.html site/*.js site/estilo.css site/manifest.webmanifest site/compartilhar.jpg site/fontes site/icones _site/
           rm _site/template-*.html
+          cp impresso/pdf/cartilha-A5.pdf _site/cartilha-para-imprimir.pdf
       - uses: actions/configure-pages@v5
         with:
           enablement: true

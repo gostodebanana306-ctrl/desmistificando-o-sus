@@ -119,6 +119,12 @@
   }
 
   // ---------- você decide ----------
+  // Quem conta cada caso (só o desenho; o texto vem de teste.md). Casos novos usam um rodízio.
+  var QUEM_CONTA = { gripe: "pessoa", peito: "mae", vacina: "mae", corte: "pessoa", avc: "cadeirante",
+    cardiologista: "idosa", febre: "mae", braco: "pessoa" };
+  var RODIZIO = ["pessoa", "idosa", "mae", "cadeirante"];
+  function quemConta(item, i) { return QUEM_CONTA[item.id] || RODIZIO[i % RODIZIO.length]; }
+
   function caso() {
     var i = estado.i, item = dados.casos[i];
     var botoes = ["ubs", "upa", "samu"].map(function (p) {
@@ -128,6 +134,7 @@
     main.innerHTML = '<section class="tela">' + progresso(i, dados.casos.length) +
       '<p class="etapa">Qual é a porta certa? <span class="contador">' + (i + 1) + "/" + dados.casos.length + "</span>" + ouvir() + "</p>" +
       '<div class="balao-caso"><h2 tabindex="-1">' + item.texto + "</h2></div>" +
+      '<div class="quem-conta">' + window.SUS.desenhoPessoa(quemConta(item, i)) + "</div>" +
       '<div class="portas-escolha">' + botoes + "</div>" +
       '<div class="retorno" aria-live="polite"></div></section>';
     main.querySelectorAll(".porta-escolha").forEach(function (b) {

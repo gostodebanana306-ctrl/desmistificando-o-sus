@@ -342,6 +342,8 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 /* você decide */
 .balao-caso { background: var(--fundo); border-radius: 22px; padding: 1.1rem 1.1rem; position: relative; margin-bottom: 1.1rem; }
 .balao-caso::after { content: ""; position: absolute; left: 2rem; bottom: -12px; border: 12px solid transparent; border-bottom: 0; border-top-color: var(--fundo); }
+.quem-conta { margin: -0.5rem 0 0.5rem 0.55rem; }
+.quem-conta svg { display: block; width: 60px; height: auto; }
 .balao-caso h2 { margin: 0; font-size: clamp(1.35rem, 6vw, 1.65rem); line-height: 1.25; }
 .portas-escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
 .porta-escolha {
