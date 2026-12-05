@@ -2,13 +2,16 @@
 
 Cartilha interativa "Desmistificando o SUS", com cara de aplicativo e feita primeiro para o celular. O plano completo está em `PLANO_SITE.md`. A identidade visual segue `videos/GUIA_DE_ESTILO.md`.
 
-**Etapa atual: 1 de 6** (identidade visual e tela inicial). As outras telas ainda levam para a cartilha em texto.
+**Etapa atual: 2 de 6.** Prontas: identidade visual, tela inicial e "Pra onde eu vou?". "Conheça o SUS" ainda leva para a cartilha em texto.
 
 ## Como editar o texto
 
-O texto **não** é escrito aqui. Ele vem de `conteudo/cartilha.md`, que é a única fonte do conteúdo.
+O texto **não** é escrito aqui. Ele vem de `conteudo/`:
 
-1. Edite `conteudo/cartilha.md` (pode ser pelo próprio GitHub).
+- `conteudo/cartilha.md`: a cartilha completa.
+- `conteudo/pra-onde-eu-vou.md`: as perguntas e os resultados de "Pra onde eu vou?". O começo do arquivo explica como editar.
+
+1. Edite o arquivo em `conteudo/` (pode ser pelo próprio GitHub).
 2. Faça commit na `main`. O GitHub gera e publica o site sozinho em 1 ou 2 minutos (aba **Actions**).
 
 Para ver no seu computador antes de publicar, gere o site na raiz do repositório e abra `site/index.html` no navegador:
@@ -26,10 +29,13 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite `in
 | `conteudo/cartilha.md` | O texto da cartilha |
 | `site/template-inicio.html` | Tela inicial: ilustração do caminho com as três portas e botões |
 | `site/template-cartilha.html` | Página da cartilha em texto |
+| `conteudo/pra-onde-eu-vou.md` | Perguntas e resultados de "Pra onde eu vou?" |
+| `site/template-pra-onde.html` | Página de "Pra onde eu vou?" |
+| `site/pra-onde.js` | Mostra uma pergunta por tela e o resultado com a porta que abre |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
 | `site/app.js` | Interações: porta que abre ao tocar |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
-| `site/build.py` | Junta tudo e gera `index.html` e `cartilha.html` |
+| `site/build.py` | Junta tudo e gera `index.html`, `cartilha.html` e `pra-onde.html`. Avisa se o roteiro tiver erro |
 | `.github/workflows/pages.yml` | Gera e publica no GitHub Pages a cada mudança |
 
 Nos templates, `{{secao:2}}` vira o endereço da seção `## 2. ...` da cartilha. Assim, se o título da seção mudar, os links das portas continuam funcionando.
@@ -53,4 +59,4 @@ O gerador entende o Markdown usado na cartilha: títulos, parágrafos, listas, t
 
 ## Antes de divulgar
 
-O site está no ar só para os autores verem no celular. Ele mostra a faixa "RASCUNHO · NÃO PUBLICAR" e pede aos buscadores que não o mostrem (`noindex`). Pela regra do projeto, todo conteúdo médico precisa ser revisado pelos autores antes de divulgar. Depois da revisão, tire a faixa `rascunho` e a linha `noindex` dos dois templates.
+O site está no ar só para os autores verem no celular. Ele mostra a faixa "RASCUNHO · NÃO PUBLICAR" e pede aos buscadores que não o mostrem (`noindex`). Pela regra do projeto, todo conteúdo médico precisa ser revisado pelos autores antes de divulgar. Depois da revisão, tire a faixa `rascunho` e a linha `noindex` dos templates.

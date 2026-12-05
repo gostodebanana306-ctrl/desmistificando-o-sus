@@ -7,6 +7,8 @@ Uso (na raiz do repositório):
 Gera:
     site/index.html     tela inicial (de site/template-inicio.html)
     site/cartilha.html  cartilha completa em texto (de site/template-cartilha.html)
+    site/pra-onde.html  "Pra onde eu vou?" (de conteudo/pra-onde-eu-vou.md
+                        e site/template-pra-onde.html)
 
 Não precisa instalar nada: usa só o Python padrão.
 O texto da cartilha fica SEMPRE em conteudo/cartilha.md.
@@ -15,6 +17,7 @@ Nos templates, {{secao:N}} vira o endereço da seção "## N. ..." da cartilha.
 """
 
 import html
+import json
 import re
 import sys
 import unicodedata
@@ -25,6 +28,8 @@ ORIGEM = RAIZ / "conteudo" / "cartilha.md"
 SITE = RAIZ / "site"
 TEMPLATE_INICIO = SITE / "template-inicio.html"
 TEMPLATE_CARTILHA = SITE / "template-cartilha.html"
+ROTEIRO = RAIZ / "conteudo" / "pra-onde-eu-vou.md"
+TEMPLATE_PRA_ONDE = SITE / "template-pra-onde.html"
 
 
 # ---------- trechos dentro da linha ----------
@@ -35,13 +40,14 @@ def slug(texto):
     return t or "secao"
 
 
-def fontes(m):
+def fontes(m, ref=""):
     numeros = re.findall(r"\d+", m.group(1))
-    links = ", ".join(f'<a href="#ref-{n}">{n}</a>' for n in numeros)
+    links = ", ".join(f'<a href="{ref}#ref-{n}">{n}</a>' for n in numeros)
     return f'<span class="fonte">(Fonte: {links})</span>'
 
 
-def inline(texto):
+def inline(texto, ref=""):
+    """ref: página das referências (vazio = a mesma página)."""
     t = html.escape(texto, quote=False)
     # links
     t = re.sub(r"(https?://[^\s<]+[^\s<.,;:)])", r'<a href="\1">\1</a>', t)
@@ -49,7 +55,7 @@ def inline(texto):
     t = re.sub(r"\[(REVISAR[^\]]*)\]", r'<mark class="revisar">\1</mark>', t)
     t = re.sub(r"\[TELEFONE LOCAL\]", r'<mark class="local">telefone local</mark>', t)
     # (Fonte: 1, 2) vira link para a referência
-    t = re.sub(r"\(Fonte: ([\d,\s]+)\)", fontes, t)
+    t = re.sub(r"\(Fonte: ([\d,\s]+)\)", lambda m: fontes(m, ref), t)
     # negrito
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     # números de emergência viram botão de ligar
@@ -209,6 +215,105 @@ def blocos(linhas, sumario, em_referencias=False):
     return "\n".join(out)
 
 
+
+# ---------- roteiro de "Pra onde eu vou?" ----------
+
+PORTAS = {"samu", "upa", "ubs"}
+
+
+def erro(msg):
+    sys.exit(f"Erro em conteudo/pra-onde-eu-vou.md: {msg}")
+
+
+def ler_roteiro(md):
+    """Lê conteudo/pra-onde-eu-vou.md e devolve perguntas e resultados."""
+    ref = "cartilha.html"
+    parte = None
+    perguntas, resultados = [], {}
+    atual = None
+    bloco = None
+    for n, linha in enumerate(md.splitlines(), 1):
+        s = linha.strip()
+        if s.startswith(">") or not s:
+            continue
+        if s.startswith("## "):
+            parte = "perguntas" if "Pergunta" in s else "resultados" if "Resultado" in s else None
+            atual = bloco = None
+            continue
+        if parte is None or s.startswith("# "):
+            continue
+        if s.startswith("### "):
+            nome = s[4:].strip()
+            if not re.fullmatch(r"[a-z0-9-]+", nome):
+                erro(f"linha {n}: o nome '{nome}' deve ter só letras minúsculas, números e hífen")
+            if parte == "perguntas":
+                atual = {"id": nome, "tipo": "normal", "pergunta": "", "itens": [], "fonte": "",
+                         "sim": None, "nao": None}
+                perguntas.append(atual)
+            else:
+                atual = {"porta": None, "titulo": "", "resumo": "", "botao": None, "blocos": []}
+                resultados[nome] = atual
+            bloco = None
+            continue
+        if atual is None:
+            continue
+        if parte == "resultados" and s.startswith("#### "):
+            bloco = {"titulo": inline(s[5:].strip(), ref), "itens": [], "notas": []}
+            atual["blocos"].append(bloco)
+            continue
+        m = re.match(r"^(Tipo|Pergunta|Fonte|Se sim|Se não|Porta|Título|Resumo|Botão):\s*(.*)$", s)
+        if m and bloco is None:
+            campo, valor = m.group(1), m.group(2).strip()
+            if campo == "Tipo":
+                atual["tipo"] = valor
+            elif campo == "Pergunta":
+                atual["pergunta"] = inline(valor, ref)
+            elif campo == "Fonte":
+                atual["fonte"] = inline(f"(Fonte: {valor})", ref)
+            elif campo == "Se sim":
+                atual["sim"] = valor
+            elif campo == "Se não":
+                atual["nao"] = valor
+            elif campo == "Porta":
+                if valor not in PORTAS:
+                    erro(f"linha {n}: Porta deve ser samu, upa ou ubs (está '{valor}')")
+                atual["porta"] = valor
+            elif campo == "Título":
+                atual["titulo"] = inline(valor, ref)
+            elif campo == "Resumo":
+                atual["resumo"] = inline(valor, ref)
+            elif campo == "Botão":
+                atual["botao"] = valor
+            continue
+        item = s[2:].strip() if s.startswith("- ") else None
+        destino = bloco if bloco is not None else atual
+        if item is not None:
+            destino["itens"].append(inline(item, ref))
+        elif bloco is not None:
+            bloco["notas"].append(inline(s, ref))
+        else:
+            erro(f"linha {n}: não entendi '{s}'")
+
+    if not perguntas:
+        erro("não achei nenhuma pergunta")
+    for p in perguntas:
+        if not p["pergunta"]:
+            erro(f"a pergunta '{p['id']}' está sem 'Pergunta:'")
+        if p["sim"] is None and p["tipo"] == "alerta":
+            p["sim"] = "samu"
+        for alvo in (p["sim"], p["nao"]):
+            if alvo is not None and alvo not in resultados:
+                erro(f"a pergunta '{p['id']}' leva ao resultado '{alvo}', que não existe")
+        if p["sim"] is None:
+            erro(f"a pergunta '{p['id']}' está sem 'Se sim:'")
+    if perguntas[-1]["nao"] is None:
+        erro(f"a última pergunta ('{perguntas[-1]['id']}') precisa de 'Se não:'")
+    for nome, r in resultados.items():
+        if not r["porta"] or not r["titulo"]:
+            erro(f"o resultado '{nome}' precisa de 'Porta:' e 'Título:'")
+    return {"perguntas": perguntas, "resultados": resultados}
+
+
 def trocar_secoes(pagina, sumario):
     """Troca {{secao:N}} pelo id da seção cujo título começa com "N."."""
     ids = {}
@@ -236,14 +341,19 @@ def main():
     cartilha = cartilha.replace("{{sumario}}", itens).replace("{{conteudo}}", corpo)
     (SITE / "cartilha.html").write_text(trocar_secoes(cartilha, sumario), encoding="utf-8")
 
+    roteiro_md = ROTEIRO.read_text(encoding="utf-8")
+    dados = json.dumps(ler_roteiro(roteiro_md), ensure_ascii=False).replace("</", "<\\/")
+    pra_onde = TEMPLATE_PRA_ONDE.read_text(encoding="utf-8").replace("{{roteiro}}", dados)
+    (SITE / "pra-onde.html").write_text(trocar_secoes(pra_onde, sumario), encoding="utf-8")
+
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
 
-    revisar = len(re.findall(r"\[REVISAR", md))
-    local = md.count("[TELEFONE LOCAL]")
-    print("Gerado: site/index.html e site/cartilha.html")
+    revisar = len(re.findall(r"\[REVISAR", md + roteiro_md))
+    local = (md + roteiro_md).count("[TELEFONE LOCAL]")
+    print("Gerado: site/index.html, site/cartilha.html e site/pra-onde.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
-    if "RASCUNHO" in md:
+    if "RASCUNHO" in md or "RASCUNHO" in roteiro_md:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não publicar.")
 
 

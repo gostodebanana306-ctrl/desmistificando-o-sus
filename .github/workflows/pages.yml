@@ -32,7 +32,8 @@ jobs:
         run: |
           python3 site/build.py
           mkdir _site
-          cp -r site/index.html site/cartilha.html site/estilo.css site/app.js site/fontes _site/
+          cp -r site/*.html site/*.js site/estilo.css site/fontes _site/
+          rm _site/template-*.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true
