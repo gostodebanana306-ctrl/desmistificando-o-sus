@@ -1231,3 +1231,8 @@ a.andar.escolhido .janelas i { background: #FFF1A6; }
 }
 .botao-instalar svg { width: 22px; height: 22px; }
 .dica-iphone { margin: 0; padding: 0.8rem 1rem; border-radius: 16px; background: var(--verde-claro); font-size: 0.98rem; line-height: 1.45; }
+
+/* ---------- Sobre: o que foi contado nesta visita ---------- */
+.contado-visita { margin-top: 0.4rem; border: 2px solid var(--linha); border-radius: 16px; }
+.contado-visita summary { padding: 0.7rem 1rem; min-height: 44px; font-weight: 800; color: var(--azul-texto); cursor: pointer; }
+.contado-visita ol { margin: 0; padding: 0 1rem 0.8rem 2.4rem; font-size: 0.95rem; color: var(--suave); }

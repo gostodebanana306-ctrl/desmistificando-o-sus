@@ -988,8 +988,9 @@ def main():
     teste = (SITE / "template-teste.html").read_text(encoding="utf-8").replace("{{teste}}", dados_teste)
     (SITE / "teste.html").write_text(trocar_secoes(teste, sumario), encoding="utf-8")
 
+    versao = re.search(r'CACHE = "sus-v(\d+)"', (SITE / "sw.js").read_text(encoding="utf-8"))
     for nome, partes in (("direitos", gerar_direitos(md)),
-                         ("sobre", {"referencias": gerar_referencias(md)})):
+                         ("sobre", {"referencias": gerar_referencias(md), "versao": versao.group(1) if versao else "?"})):
         pagina = (SITE / f"template-{nome}.html").read_text(encoding="utf-8")
         for chave, valor in partes.items():
             pagina = pagina.replace("{{" + chave + "}}", valor)

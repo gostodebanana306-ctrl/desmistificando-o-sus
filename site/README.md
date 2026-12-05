@@ -179,6 +179,12 @@ No "Palavras do SUS", com 3 letras ou mais, a busca mostra também os trechos da
 - **Tela inicial:** no Android, quando o navegador permite instalar, aparece o botão "Pôr o site na tela do celular". No iPhone, aparece como fazer pelo menu Compartilhar. Quem já abriu pelo ícone não vê nada.
 - **Cartão de bolso:** o verso traz o QR code do site (o mesmo de `impresso/qr-site.svg`).
 
+## Versão, transparência do contador e vibração
+
+- **Versão:** o "Sobre" mostra "Versão N", o número de `CACHE` no `site/sw.js` (troque a cada mudança no site). Serve para saber, num teste, se o celular está com a versão mais nova.
+- **O que foi contado:** no "Sobre", "Ver o que foi contado nesta visita" lista os eventos enviados ao GoatCounter nesta aba (guardados em `sessionStorage`, chave `sus-contado`).
+- **Vibração:** no teste, o celular vibra de leve ao acertar e duas vezes ao errar (só onde há vibração; nada com "reduzir movimento").
+
 ## Teste rápido do AVC
 
 Na pergunta do AVC do "Pra onde eu vou?", o link "Faça o teste rápido do AVC" abre os passos do "Teste rápido do AVC" da seção 5 da cartilha, um por tela (`#avc-1`, `#avc-2`...). "Sim" (deu errado) leva ao resultado do 192; "Não" passa ao próximo passo. O texto sai da cartilha (`ler_teste_avc`, no `build.py`), com a marca [REVISAR] que estiver logo depois da lista. Se o teste sair da cartilha, o link some.

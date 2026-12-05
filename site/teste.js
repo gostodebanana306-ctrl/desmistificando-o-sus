@@ -106,10 +106,17 @@
     focar();
   }
 
+  // Vibração curta ao responder (só em celulares que vibram; nada com "reduzir movimento").
+  function vibrar(certo) {
+    if (semMovimento || !navigator.vibrate) return;
+    try { navigator.vibrate(certo ? 35 : [40, 70, 40]); } catch (e) {}
+  }
+
   function responderMito(r) {
     var item = estado.lista[estado.i];
     var certo = r === item.resposta;
     if (certo) estado.acertos++; else estado.erros.push({ item: item, r: r });
+    vibrar(certo);
     var verso = main.querySelector(".verso");
     verso.className = "face verso " + item.resposta + (certo ? " certo" : " errado");
     verso.innerHTML = '<p class="veredito">' + (certo ? "Acertou!" : "Não foi dessa vez") + "</p>" +
@@ -176,6 +183,7 @@
     var item = estado.lista[estado.i];
     var certo = r === item.resposta;
     if (certo) estado.acertos++; else estado.erros.push({ item: item, r: r });
+    vibrar(certo);
     main.querySelectorAll(".porta-escolha").forEach(function (b) {
       var p = b.getAttribute("data-r");
       b.disabled = true;

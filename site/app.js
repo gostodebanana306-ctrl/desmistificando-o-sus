@@ -694,8 +694,11 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   var fila = [];
   window.SUS = window.SUS || {};
   window.SUS.eventos = []; // os eventos desta visita (os testes automáticos conferem por aqui)
+  // Guarda os nomes desta visita (aba aberta) para o "Sobre" mostrar o que foi contado.
+  function lerVisita() { try { return JSON.parse(sessionStorage.getItem("sus-contado") || "[]"); } catch (e) { return []; } }
   window.SUS.contar = function (nome, titulo) {
     window.SUS.eventos.push(nome);
+    try { sessionStorage.setItem("sus-contado", JSON.stringify(lerVisita().concat([nome]).slice(-30))); } catch (e) {}
     if (!ligado) return;
     var ev = { path: "evento/" + nome, title: titulo || nome, event: true };
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(ev);
@@ -721,6 +724,16 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.SUS.contar("acessibilidade/" + b.id.replace("botao-", ""));
     }
   }, true);
+
+  // "Sobre": transparência. Mostra as páginas e os eventos contados nesta visita.
+  var caixa = document.querySelector(".contado-visita");
+  if (caixa) {
+    var lista = lerVisita();
+    caixa.hidden = false;
+    caixa.querySelector("ol").innerHTML = lista.length
+      ? lista.map(function (n) { return "<li>" + n.replace(/[<&]/g, "") + "</li>"; }).join("")
+      : "<li>Nada além das visitas às páginas.</li>";
+  }
 
   if (!ligado) return;
   var sc = document.createElement("script");
