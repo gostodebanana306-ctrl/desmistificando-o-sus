@@ -327,7 +327,30 @@
 // ---------- Funcionar sem internet (PWA) ----------
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () { /* sem modo offline */ });
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      // Quem deixa o site aberto por muito tempo: confere se há versão nova ao voltar para ele.
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) reg.update().catch(function () {});
+      });
+    }).catch(function () { /* sem modo offline */ });
+  });
+
+  // ---------- Aviso de versão nova ----------
+  // Se o site já estava guardado no celular e uma versão nova assumiu, pede para recarregar.
+  // (Na primeira visita não havia versão guardada: não avisa.)
+  var tinhaVersao = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!tinhaVersao) { tinhaVersao = true; return; }
+    if (document.querySelector(".aviso-versao")) return;
+    var aviso = document.createElement("div");
+    aviso.className = "aviso-versao";
+    aviso.setAttribute("role", "status");
+    aviso.innerHTML = '<span>Tem uma versão nova do site.</span>' +
+      '<button type="button" class="atualizar">Toque para atualizar</button>' +
+      '<button type="button" class="fechar" aria-label="Fechar o aviso">✕</button>';
+    aviso.querySelector(".atualizar").addEventListener("click", function () { location.reload(); });
+    aviso.querySelector(".fechar").addEventListener("click", function () { aviso.remove(); });
+    document.body.appendChild(aviso);
   });
 }
 

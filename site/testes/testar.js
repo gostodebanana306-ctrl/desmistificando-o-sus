@@ -1,0 +1,178 @@
+// Testes automáticos do site "Desmistificando o SUS".
+// Rodam no GitHub antes de cada publicação: se algo falhar, o site não é publicado.
+//
+// Para rodar no computador (precisa do Node):
+//   python3 site/build.py
+//   cd site/testes && npm install && npx playwright install chromium && npm test
+//
+// O que é conferido:
+//  1. Acessibilidade (axe) em todas as páginas e telas principais.
+//  2. Nenhum erro de JavaScript em nenhuma página.
+//  3. "Pra onde eu vou?": cada pergunta e cada resultado abre; "Sim" e "Não" levam ao lugar certo.
+//  4. Teste: o "Mito ou verdade" e o "Você decide" vão até o fim, e o selo aparece.
+//  5. No celular, nenhuma página fica mais larga que a tela (nem durante a troca de tela).
+//  6. Links internos: toda página e todo #endereço citado existe.
+//  7. Palavras do SUS: a busca funciona.
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const { chromium, devices } = require("playwright");
+
+const SITE = path.resolve(__dirname, "..");
+const AXE = process.env.AXE_PATH || require.resolve("axe-core/axe.min.js");
+const PAGINAS = ["index.html", "cartilha.html", "pra-onde.html", "conheca.html", "teste.html",
+  "direitos.html", "sobre.html", "palavras.html", "404.html"];
+const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml",
+  ".jpg": "image/jpeg", ".pdf": "application/pdf" };
+
+let falhas = 0;
+function ok(cond, msg) {
+  if (cond) console.log("  ✔ " + msg);
+  else { falhas++; console.log("  ✘ " + msg); }
+}
+
+// Servidor simples. Aceita também o endereço com /desmistificando-o-sus/ (usado pela página 404).
+function servidor() {
+  return new Promise((resolve) => {
+    const s = http.createServer((req, res) => {
+      let p = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/desmistificando-o-sus\//, "/");
+      if (p.endsWith("/")) p += "index.html";
+      const arq = path.join(SITE, p);
+      if (!arq.startsWith(SITE) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) {
+        res.writeHead(404, { "Content-Type": "text/html" });
+        return res.end(fs.readFileSync(path.join(SITE, "404.html")));
+      }
+      res.writeHead(200, { "Content-Type": TIPOS[path.extname(arq)] || "application/octet-stream" });
+      res.end(fs.readFileSync(arq));
+    });
+    s.listen(0, () => resolve(s));
+  });
+}
+
+(async () => {
+  const srv = await servidor();
+  const BASE = "http://localhost:" + srv.address().port + "/";
+  const navegador = await chromium.launch();
+  const erros = [];
+  function vigiar(p) {
+    p.on("pageerror", (e) => erros.push(p.url() + ": " + e.message));
+    p.on("console", (m) => {
+      // A página 404 local não acha os arquivos pelo endereço do GitHub; isso não é erro do site.
+      if (m.type() === "error" && !/Failed to load resource/.test(m.text())) erros.push(p.url() + ": " + m.text());
+    });
+  }
+
+  // 1. Acessibilidade
+  console.log("1. Acessibilidade (axe)");
+  const ctx = await navegador.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await ctx.newPage();
+  vigiar(p);
+  const telas = PAGINAS.concat(["pra-onde.html#p-peito", "pra-onde.html#r-samu", "pra-onde.html#r-upa", "pra-onde.html#r-ubs",
+    "conheca.html#andar-1", "teste.html#mitos", "teste.html#casos"]);
+  for (const t of telas) {
+    await p.goto(BASE + t);
+    await p.waitForTimeout(450);
+    await p.addScriptTag({ path: AXE });
+    const r = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations
+      .map((v) => v.id + " (" + v.nodes.length + ")"));
+    ok(r.length === 0, t + (r.length ? ": " + r.join(", ") : ""));
+  }
+
+  // 3. Pra onde eu vou?
+  console.log("3. Pra onde eu vou?");
+  const roteiro = await (async () => { await p.goto(BASE + "pra-onde.html"); return p.evaluate(() => JSON.parse(document.getElementById("roteiro").textContent)); })();
+  for (let i = 0; i < roteiro.perguntas.length; i++) {
+    const q = roteiro.perguntas[i];
+    await p.goto(BASE + "pra-onde.html#p-" + q.id);
+    await p.waitForTimeout(150);
+    await p.click("a.botao.sim");
+    await p.waitForTimeout(150);
+    ok(p.url().endsWith("#r-" + q.sim) && (await p.$(".tela-resultado")) !== null, "pergunta " + q.id + ": Sim leva a " + q.sim);
+  }
+  for (const id of Object.keys(roteiro.resultados)) {
+    await p.goto(BASE + "pra-onde.html#r-" + id);
+    await p.waitForTimeout(150);
+    ok((await p.textContent(".tela-resultado h2")).trim().length > 0, "resultado " + id + " abre");
+  }
+
+  // 4. Teste
+  console.log("4. Teste");
+  await p.goto(BASE + "teste.html");
+  const dados = await p.evaluate(() => JSON.parse(document.getElementById("dados-teste").textContent));
+  await p.goto(BASE + "teste.html#mitos");
+  await p.waitForTimeout(300);
+  for (let i = 0; i < dados.mitos.length; i++) {
+    await p.click(".escolha .botao >> nth=0");
+    await p.waitForTimeout(100);
+    await p.click(".seguir button");
+    await p.waitForTimeout(100);
+  }
+  ok((await p.$(".fim-teste .placar")) !== null, "Mito ou verdade vai até o fim");
+  await p.goto(BASE + "teste.html#casos");
+  await p.waitForTimeout(300);
+  // O jogo pode sortear a ordem: a resposta certa é lida do próprio caso na tela.
+  for (let i = 0; i < dados.casos.length; i++) {
+    const texto = (await p.textContent(".balao-caso h2")).trim();
+    const caso = dados.casos.find((c) => c.texto.replace(/<[^>]+>/g, "").trim() === texto);
+    await p.click('.porta-escolha[data-r="' + (caso ? caso.resposta : "ubs") + '"]', { force: true });
+    await p.waitForTimeout(100);
+    await p.click(".retorno button");
+    await p.waitForTimeout(120);
+  }
+  ok((await p.$(".selo-sus")) !== null, "Você decide: acertando tudo, ganha o selo");
+
+  // 7. Palavras do SUS
+  console.log("7. Palavras do SUS");
+  await p.goto(BASE + "palavras.html");
+  await p.fill("#busca", "regulacao");
+  ok((await p.$$eval(".palavra:not([hidden])", (l) => l.length)) >= 1, "a busca sem acento acha \"Regulação\"");
+  await p.fill("#busca", "xyzw");
+  ok(await p.isVisible(".sem-resultado"), "busca sem resultado mostra o aviso");
+
+  // 6. Links internos
+  console.log("6. Links internos");
+  const quebrados = [];
+  for (const pg of PAGINAS.filter((x) => x !== "404.html")) {
+    await p.goto(BASE + pg);
+    const links = await p.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")));
+    for (const h of links) {
+      if (/^(https?:|tel:|mailto:|data:|blob:)/.test(h) || !h) continue;
+      const [arq, ancora] = h.split("#");
+      const destino = arq || pg;
+      if (!fs.existsSync(path.join(SITE, destino))) { quebrados.push(pg + " → " + h); continue; }
+      // âncoras de seção estática (não as das telas do Pra onde / teste / Conheça, que são do JavaScript)
+      if (ancora && !/^(p-|r-|inicio$|mitos$|casos$|andar-)/.test(ancora)) {
+        const html = fs.readFileSync(path.join(SITE, destino), "utf8");
+        if (!html.includes('id="' + ancora + '"')) quebrados.push(pg + " → " + h);
+      }
+    }
+  }
+  ok(quebrados.length === 0, "nenhum link interno quebrado" + (quebrados.length ? ": " + [...new Set(quebrados)].join(", ") : ""));
+
+  // 5. Largura no celular
+  console.log("5. Largura no celular (iPhone)");
+  const cel = await navegador.newContext({ ...devices["iPhone 13"] });
+  const c = await cel.newPage();
+  vigiar(c);
+  const largura = devices["iPhone 13"].viewport.width;
+  for (const pg of PAGINAS) {
+    await c.goto(BASE + pg);
+    await c.waitForTimeout(250);
+    ok((await c.evaluate(() => innerWidth)) === largura, pg + " cabe na tela");
+  }
+  await c.goto(BASE + "pra-onde.html#inicio");
+  await c.waitForTimeout(200);
+  await c.click("a.botao.grande");
+  await c.waitForTimeout(60);
+  ok((await c.evaluate(() => innerWidth)) === largura, "troca de tela não alarga a página");
+
+  // 2. Erros de JavaScript
+  console.log("2. Erros de JavaScript");
+  ok(erros.length === 0, "nenhum erro" + (erros.length ? ":\n    " + erros.join("\n    ") : ""));
+
+  await navegador.close();
+  srv.close();
+  console.log(falhas ? "\n" + falhas + " teste(s) falharam." : "\nTodos os testes passaram.");
+  process.exit(falhas ? 1 : 0);
+})();

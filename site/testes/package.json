@@ -1,0 +1,10 @@
+{
+  "name": "desmistificando-sus-testes",
+  "private": true,
+  "description": "Testes automáticos do site (rodam no GitHub antes de publicar).",
+  "scripts": { "test": "node testar.js" },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}

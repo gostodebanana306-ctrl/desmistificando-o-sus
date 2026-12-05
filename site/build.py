@@ -576,6 +576,42 @@ def data_atualizacao():
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+# ---------- PDF para imprimir ----------
+
+PDF_IMPRESSO = RAIZ / "impresso" / "pdf" / "cartilha-A5.pdf"
+FONTES_DO_PDF = ["conteudo", "impresso/template-cartilha.html", "impresso/impresso.css", "impresso/build_impresso.py"]
+
+
+def _git(*args):
+    return subprocess.run(["git", *args], cwd=RAIZ, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def pdf_desatualizado():
+    """True se o texto (conteudo/ ou o layout do impresso) mudou depois do último PDF gerado."""
+    try:
+        texto_mexido = _git("status", "--porcelain", "--", *FONTES_DO_PDF)
+        pdf_mexido = _git("status", "--porcelain", "--", str(PDF_IMPRESSO.relative_to(RAIZ)))
+        if pdf_mexido:
+            return False  # o PDF acabou de ser gerado de novo
+        if texto_mexido:
+            return True
+        t_texto = int(_git("log", "-1", "--format=%ct", "--", *FONTES_DO_PDF) or 0)
+        t_pdf = int(_git("log", "-1", "--format=%ct", "--", str(PDF_IMPRESSO.relative_to(RAIZ))) or 0)
+        return t_texto > t_pdf
+    except Exception:
+        return False
+
+
+def copiar_pdf():
+    """O site oferece o livreto para baixar: copia o PDF do impresso para site/ (fora do git)."""
+    if PDF_IMPRESSO.exists():
+        (SITE / "cartilha-para-imprimir.pdf").write_bytes(PDF_IMPRESSO.read_bytes())
+    else:
+        print("Atenção: falta impresso/pdf/cartilha-A5.pdf (o link 'Baixar para imprimir' vai quebrar).")
+    if pdf_desatualizado():
+        print("Atenção: o texto mudou depois do último PDF. Gere de novo: python3 impresso/build_impresso.py && node impresso/gerar-pdf.js")
+
+
 # ---------- Aviso de palavras difíceis (conteudo/PALAVRAS_DIFICEIS.md) ----------
 
 def avisar_palavras(textos):
@@ -742,6 +778,8 @@ def main():
     base = "/" + SITE_URL.split("://", 1)[1].split("/", 1)[1]
     nao_achou = (SITE / "template-404.html").read_text(encoding="utf-8").replace("{{base}}", base)
     (SITE / "404.html").write_text(trocar_secoes(nao_achou, sumario), encoding="utf-8")
+
+    copiar_pdf()
 
     todos = md + roteiro_md + teste_md + palavras_md
     revisar = len(re.findall(r"\[REVISAR", todos))

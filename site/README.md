@@ -96,9 +96,30 @@ O botão com o bonequinho, na barra do topo de todas as telas, abre:
 
 Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. Se a internet demorar mais de 3 segundos, mostra a cópia guardada. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
 
+Quando o `site/sw.js` muda (troque o número em `CACHE`, como `sus-v7` → `sus-v8`, a cada mudança no site), quem já tinha o site guardado vê o aviso **"Tem uma versão nova do site. Toque para atualizar."**
+
 ## Cartilha em PDF
 
-No "Sobre" e no fim da cartilha há um link para baixar o livreto em PDF. O GitHub publica a cópia de `impresso/pdf/cartilha-A5.pdf`. Depois de mudar o texto, gere o PDF de novo (ver `impresso/README.md`) e faça commit dele.
+No "Sobre" e no fim da cartilha há um link para baixar o livreto em PDF. O `build.py` copia `impresso/pdf/cartilha-A5.pdf` para `site/cartilha-para-imprimir.pdf` (essa cópia não vai para o git). Se o texto de `conteudo/` (ou o layout do impresso) mudou depois do último PDF, o `build.py` avisa: **"o texto mudou depois do último PDF"**. Aí gere o PDF de novo (ver `impresso/README.md`) e faça commit dele.
+
+## Testes automáticos
+
+A pasta `site/testes/` tem um teste que abre o site num navegador e confere:
+
+- acessibilidade (axe) em todas as páginas e nas telas do "Pra onde eu vou?" e do teste;
+- que cada "Sim" do "Pra onde eu vou?" leva ao resultado certo e que todo resultado abre;
+- que o "Mito ou verdade" e o "Você decide" vão até o fim e dão o selo;
+- a busca do "Palavras do SUS";
+- links internos quebrados;
+- que nenhuma página fica mais larga que a tela do celular;
+- erros de JavaScript.
+
+O GitHub roda esse teste a cada mudança. **Se algum falhar, o site não é publicado** e a aba Actions mostra o que quebrou. Para rodar no computador:
+
+```bash
+python3 site/build.py
+cd site/testes && npm install && npx playwright install chromium && npm test
+```
 
 ## Ajudas de leitura
 

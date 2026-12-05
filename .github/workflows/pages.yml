@@ -1,5 +1,5 @@
 # Gera o site a partir de conteudo/cartilha.md e publica no GitHub Pages.
-# Roda a cada push na main que mexa no conteúdo ou no site.
+# Roda a cada push na main que mexa no conteúdo ou no site. Antes de publicar, roda os testes.
 name: Site no GitHub Pages
 
 on:
@@ -29,13 +29,23 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Gerar o site
+        run: python3 site/build.py
+      # Testes automáticos (site/testes/testar.js). Se algum falhar, o site NÃO é publicado.
+      - name: Testar o site
+        working-directory: site/testes
         run: |
-          python3 site/build.py
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Montar a pasta publicada
+        run: |
           mkdir _site
-          cp -r site/*.html site/*.js site/estilo.css site/manifest.webmanifest site/compartilhar.jpg site/fontes site/icones _site/
+          cp -r site/*.html site/*.js site/estilo.css site/manifest.webmanifest site/compartilhar.jpg site/cartilha-para-imprimir.pdf site/fontes site/icones _site/
           rm _site/template-*.html
-          cp impresso/pdf/cartilha-A5.pdf _site/cartilha-para-imprimir.pdf
       - uses: actions/configure-pages@v5
         with:
           enablement: true

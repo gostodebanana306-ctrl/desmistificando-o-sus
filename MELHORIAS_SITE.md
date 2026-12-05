@@ -1,6 +1,6 @@
 # Próximas melhorias do site (proposta, 5 dez. 2026)
 
-Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL.md`). Nada daqui foi feito ainda: é uma lista para os autores escolherem.
+Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL.md`). Os itens feitos estão marcados com ✔.
 
 ## Como o site está hoje
 
@@ -13,7 +13,6 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
   - As palavras difíceis da cartilha (regulação, encaminhamento, UTI...) não levam ao "Palavras do SUS".
   - O teste tem sempre as mesmas perguntas, na mesma ordem, e no fim não mostra o que a pessoa errou.
   - Não há modo escuro.
-  - Os testes automáticos que uso para conferir o site ficam fora do repositório e se perdem quando a sessão termina.
 
 **Legenda.** Impacto: ●●● alto, ●● médio, ● baixo. Esforço: P pequeno, M médio, G grande. **A?** = precisa de decisão ou revisão dos autores antes.
 
@@ -50,7 +49,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 | F1 | **"Minha UBS":** a pessoa escreve o nome e o telefone do postinho dela, e do agente comunitário se quiser. Fica guardado só no celular e aparece na tela inicial e no resultado "Vá ao postinho", com botão de ligar. | Resolve, para cada pessoa, a falta dos telefones locais (hoje [TELEFONE LOCAL]). O site não inventa nenhum número: quem escreve é a pessoa. | ●●● | M |
 | F2 | **Cartão de bolso para imprimir:** 192, 136, 188 e "Minha UBS" (F1), no tamanho de um cartão. | Para ter na carteira ou na geladeira. Útil para idosos. | ●● | P |
 | F3 | **Busca geral:** a busca do "Palavras do SUS" passa a achar também trechos da cartilha e dos direitos ("vacina" mostra a palavra, a seção 2 e a situação 3 da seção 6). | Achar uma informação sem saber em que página ela está. | ●● | M |
-| F4 | **Aviso de "versão nova":** quando o site for atualizado, quem tem a cópia guardada vê "Tem uma versão nova. Toque para atualizar." | Depois da revisão dos autores, garante que ninguém fique com o texto antigo. | ●● | P |
+| F4 ✔ | **Aviso de "versão nova":** quando o site for atualizado, quem tem a cópia guardada vê "Tem uma versão nova. Toque para atualizar." | Depois da revisão dos autores, garante que ninguém fique com o texto antigo. | ●● | P |
 | F5 | **Compartilhar um resultado específico:** "Mandar este resultado", com link direto para ele (ex.: o resultado da UPA). | Um familiar manda para o outro o "Vá à UPA" com as orientações. | ● | P |
 | F6 | **Contagem de uso para o TCC (C3)** e **"Esta página ajudou?" (C4)**, já propostos na `REVISAO_GERAL.md`. | Números para o trabalho. ⚠ C4 é consulta a pessoas: falar com o CEP. | ●●● | P (A?) |
 | F7 | **Versão em espanhol** (imigrantes no ES) ou em **inglês**. | Alcance maior. ⚠ A tradução precisa de revisão. Vale só se os autores quiserem ampliar o escopo. | ● | G (A?) |
@@ -59,9 +58,9 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 
 | # | Ideia | Para quê | Impacto | Esforço |
 |---|---|---|---|---|
-| O1 | **Testes automáticos dentro do repositório (`site/testes/`) e rodando no GitHub a cada mudança:** acessibilidade (axe) nas 16 telas, fluxo do teste, "Pra onde eu vou?", página alargando no celular e links internos quebrados. Se algo quebrar, a publicação para e avisa. | Hoje esses testes ficam fora do repositório e somem. Com eles no GitHub, qualquer mudança dos autores no texto é conferida sozinha. Foi um desses testes que achou o defeito da página alargando no celular. | ●●● | M |
+| O1 ✔ | **Testes automáticos dentro do repositório (`site/testes/`) e rodando no GitHub a cada mudança:** acessibilidade (axe) nas 16 telas, fluxo do teste, "Pra onde eu vou?", página alargando no celular e links internos quebrados. Se algo quebrar, a publicação para e avisa. | Hoje esses testes ficam fora do repositório e somem. Com eles no GitHub, qualquer mudança dos autores no texto é conferida sozinha. Foi um desses testes que achou o defeito da página alargando no celular. | ●●● | M |
 | O2 | **Conferir os links das referências todo mês** (gov.br, planalto.gov.br), com uma tarefa automática no GitHub que abre um aviso se algum link quebrar. | O Ministério muda páginas com frequência. A cartilha depende dessas fontes. | ●● | P |
-| O3 | **Aviso no `build.py` se o PDF do impresso ficar velho,** ou seja, se o texto de `conteudo/` mudou depois do último PDF. | Evita que o "Baixar para imprimir" mostre um texto diferente do site. | ●● | P |
+| O3 ✔ | **Aviso no `build.py` se o PDF do impresso ficar velho,** ou seja, se o texto de `conteudo/` mudou depois do último PDF. | Evita que o "Baixar para imprimir" mostre um texto diferente do site. | ●● | P |
 | O4 | **Arquivos menores:** compactar o CSS e o JS na publicação (cerca de 13 KB a menos) e pôr no próprio HTML a parte do CSS que desenha o topo da tela. | Ganho pequeno: o Lighthouse estima 0,4 a 0,7 s em internet 3G lenta. O site já é rápido. | ● | P |
 | O5 | **Fontes só com as letras do português.** | A fonte Nunito tem 39 KB e pode cair para cerca de 20 KB. Ganho pequeno. | ● | P |
 | O6 | **Testar em celulares reais** (tarefa 2.2 do `PROXIMOS_PASSOS.md`): Android simples, iPhone, internet fraca, sem internet, VLibras e Ouvir. | Algumas coisas só aparecem no aparelho de verdade: a voz, o menu de compartilhar, o VLibras. | ●●● | P (A) |
@@ -70,7 +69,7 @@ Análise feita depois das rodadas de correções e melhorias (ver `REVISAO_GERAL
 
 ## Ordem sugerida
 
-1. **Pacote 1: proteger o que já existe.** O1, O3 e F4. Pequenos, e evitam que um erro chegue ao ar depois da revisão.
+1. ✔ **Pacote 1: proteger o que já existe.** O1, O3 e F4. Pequenos, e evitam que um erro chegue ao ar depois da revisão.
 2. **Pacote 2: o maior ganho para o público.** I1 (palavras tocáveis), I2 (suas respostas), F1 (Minha UBS) e I3 (passos do encaminhamento).
 3. **Pacote 3: deixar mais bonito e gostoso de usar.** E2 (direitos em grupos), E4 (resultado mais visual), I5 (teste melhor) e E6.
 4. **Pacote 4: maior.** E1 (modo escuro), F3 (busca geral) e F2 (cartão de bolso).
