@@ -403,7 +403,10 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 .leitura-app .tela h2 { font-size: clamp(1.5rem, 6.5vw, 1.85rem); }
 .leitura-app .tela p { line-height: 1.55; }
 .topo-pagina { text-align: center; }
-.ilustra-direitos { width: 110px; height: 110px; display: block; margin: 0 auto 0.4rem; }
+.ilustra-direitos, .ilustra-topo { width: 110px; height: 110px; display: block; margin: 0 auto 0.4rem; }
+.topo-ilustrado h2 { text-align: center; }
+.capa-cartilha { padding: 0.8rem 0 0; margin-bottom: -0.6rem; }
+.capa-cartilha .ilustra-topo { width: 96px; height: 96px; }
 .titulo-lista { font-size: 1.45rem; margin: 0.6rem 0.4rem -0.2rem; color: var(--azul-texto); }
 .cabeca-lista { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin: 0.6rem 0.4rem -0.2rem; }
 .cabeca-lista .titulo-lista { margin: 0; }
@@ -1174,3 +1177,19 @@ html.escuro {
 .escuro .botao.verdade { background: #00703b; }
 /* avisos e o link "pular": fundo escuro azulado com texto branco */
 .escuro .pular, .escuro .aviso-offline, .escuro .aviso-ligar, .escuro .aviso-versao { background: #2a3c57; color: #fff; }
+
+/* ---------- E5: pequenas animações (somem com "reduzir movimento") ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .anima-ok .direito .marca-ok::after { transform: rotate(45deg) scale(0); transition: transform 0.35s cubic-bezier(.2,.9,.3,1.6) 0.1s; }
+  .anima-ok .direito.visto .marca-ok::after { transform: rotate(45deg) scale(1); }
+  .anima-ok .direito .marca-ok { transform: scale(0.6); transition: transform 0.3s cubic-bezier(.2,.9,.3,1.4); }
+  .anima-ok .direito.visto .marca-ok { transform: none; }
+  .ouvir-tela:active, .abrir-todos:active, .ligar-ubs:active, .botao-ubs:active { transform: scale(0.96); }
+  a.andar.escolhido { animation: andar-acende 0.9s ease-out; }
+  @keyframes andar-acende {
+    0% { filter: brightness(1); }
+    35% { filter: brightness(1.35) saturate(1.2); box-shadow: 0 0 0 4px #FFD43B; }
+    100% { filter: brightness(1); }
+  }
+}
+a.andar.escolhido .janelas i { background: #FFF1A6; }

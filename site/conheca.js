@@ -9,8 +9,16 @@
     return m ? document.getElementById("painel-" + m[1]) : null;
   }
 
+  // E5: o andar escolhido acende no prédio (e fica aceso ao fechar o painel: é o último que a pessoa viu).
+  function acender(painel) {
+    document.querySelectorAll("a.andar").forEach(function (a) {
+      a.classList.toggle("escolhido", !!painel && a.getAttribute("href") === "#andar-" + painel.id.slice(7));
+    });
+  }
+
   function sincronizar() {
     var alvo = painelDoHash();
+    if (alvo) acender(alvo);
     if (aberto && aberto !== alvo) { aberto.close(); aberto = null; }
     if (alvo && !alvo.open) {
       alvo.showModal();

@@ -42,6 +42,7 @@
     window.scrollTo(0, 0);
     var t = main.querySelector("h2");
     if (t) t.focus({ preventScroll: true });
+    if (window.SUS && window.SUS.lerSozinho) window.SUS.lerSozinho(tela);
   }
 
   function progresso(i, total) {

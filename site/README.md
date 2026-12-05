@@ -168,6 +168,15 @@ No "Palavras do SUS", com 3 letras ou mais, a busca mostra também os trechos da
 
 `cartao.html` é um cartão do tamanho de um cartão de banco, para imprimir, recortar e dobrar. A frente tem os números em negrito de "Outros números úteis" (seção 5 da cartilha); o verso tem o "Minha UBS" guardado no celular ou linhas para escrever à mão. Enquanto a cartilha for rascunho, o cartão impresso diz isso. O link fica no "Sobre" e no cartão "Minha UBS".
 
+## Leitura automática e compartilhar um resultado
+
+- No painel de acessibilidade, **"Ler as perguntas sozinho"** faz o "Pra onde eu vou?" e o teste lerem cada tela quando ela aparece (chave `sus-ler-sozinho`).
+- No resultado do "Pra onde eu vou?", **"Mandar este resultado para alguém"** manda o link direto daquele resultado (ex.: `pra-onde.html#r-upa`).
+
+## Conferir os links das referências
+
+Todo dia 3, o GitHub roda `site/testes/conferir_links.py` (`.github/workflows/conferir-links.yml`). Se um link da seção 8 da cartilha quebrar, ele abre um aviso na aba Issues. Links que o site recusa abrir de forma automática (comum no gov.br) aparecem à parte, para conferir no navegador. Para rodar no computador: `python3 site/testes/conferir_links.py`.
+
 ## No computador
 
 - A tela inicial fica em duas colunas: o desenho à esquerda e os botões à direita. As outras páginas continuam numa coluna de celular, que é mais fácil de ler.

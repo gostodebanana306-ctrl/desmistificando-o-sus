@@ -86,6 +86,7 @@
     '<div class="acess-topo"><h2 id="titulo-acess">Acessibilidade</h2>' +
     '<button class="fechar" type="button" aria-label="Fechar">×</button></div>' +
     (falar ? '<button class="opcao" type="button" id="botao-ouvir"><span class="ico-op" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ouvir esta página</span></button>' : "") +
+    (falar ? '<button class="opcao" type="button" id="botao-ler-sozinho" aria-pressed="false"><span class="ico-op" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 7.5l3 4.5-3 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ler as perguntas sozinho<small>No "Pra onde eu vou?" e no teste, cada tela é lida quando aparece.</small></span><span class="chave" aria-hidden="true"></span></button>' : "") +
     '<div class="opcao tamanho"><span class="ico-op" aria-hidden="true">Aa</span><span>Tamanho do texto <small id="tamanho-atual"></small></span>' +
     '<span class="mais-menos"><button type="button" id="texto-menor" aria-label="Diminuir o texto">A−</button>' +
     '<button type="button" id="texto-maior" aria-label="Aumentar o texto">A+</button></span></div>' +
@@ -119,6 +120,15 @@
     aplicarContraste(ligado);
     aplicarTema();
   });
+  var botaoLerSozinho = document.getElementById("botao-ler-sozinho");
+  if (botaoLerSozinho) {
+    botaoLerSozinho.setAttribute("aria-pressed", ler("sus-ler-sozinho", "0") === "1" ? "true" : "false");
+    botaoLerSozinho.addEventListener("click", function () {
+      var ligar = ler("sus-ler-sozinho", "0") !== "1";
+      guardar("sus-ler-sozinho", ligar ? "1" : "0");
+      botaoLerSozinho.setAttribute("aria-pressed", ligar ? "true" : "false");
+    });
+  }
   document.getElementById("botao-escuro").addEventListener("click", function () {
     var ligar = !raiz.classList.contains("escuro");
     guardar("sus-tema", ligar ? "escuro" : "claro");
@@ -174,6 +184,11 @@
   }
   window.SUS = window.SUS || {};
   window.SUS.podeOuvir = falar;
+  // I8: "Ler as perguntas sozinho". O pra-onde.js e o teste.js chamam isto a cada tela nova.
+  window.SUS.lerSozinho = function (tela) {
+    if (!falar || !tela || ler("sus-ler-sozinho", "0") !== "1") return;
+    lerElemento(tela, tela.querySelector(".ouvir-tela"));
+  };
   // HTML do botão de alto-falante de uma tela. Ao tocar, lê a ".tela" onde ele está.
   window.SUS.botaoOuvir = function () {
     if (!falar) return "";
@@ -512,6 +527,20 @@
     atualizar();
   });
   cartoes.forEach(function (d) { d.addEventListener("toggle", atualizar); });
+})();
+
+// ---------- E5: o ✓ dos direitos se desenha quando aparece na tela ----------
+(function () {
+  var marcas = document.querySelectorAll(".direito");
+  if (!marcas.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("anima-ok");
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  marcas.forEach(function (m) { obs.observe(m); });
 })();
 
 // ---------- Palavras tocáveis ----------

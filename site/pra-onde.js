@@ -169,6 +169,13 @@
     return "";
   }
 
+  // Título sem HTML, para o texto de compartilhar (aspas viram aspas curvas, para não quebrar o atributo).
+  function textoPuro(h) {
+    var d = document.createElement("div");
+    d.innerHTML = h;
+    return d.textContent.replace(/"/g, "”").replace(/</g, "");
+  }
+
   function telaResultado(id) {
     var r = resultados[id];
     var desenho = r.porta === "samu" ? telefone() : predio(r.porta, id);
@@ -193,7 +200,10 @@
       blocos +
       '<div class="fim-resultado">' +
       '<a class="botao" href="#inicio">Refazer as perguntas</a>' +
-      '<button class="botao-texto compartilhar" type="button" data-pagina="pra-onde.html" data-texto="Não sabe se vai ao postinho, à UPA ou se liga 192? Responda umas perguntas e descubra:">Mandar este guia para alguém</button>' +
+      // F5: manda o link direto deste resultado, com o título dele.
+      '<button class="botao-texto compartilhar" type="button" data-pagina="pra-onde.html#r-' + id + '" data-texto="' +
+      textoPuro(r.titulo) + '. Veja o que fazer:">Mandar este resultado para alguém</button>' +
+      '<button class="botao-texto compartilhar" type="button" data-pagina="pra-onde.html" data-texto="Não sabe se vai ao postinho, à UPA ou se liga 192? Responda umas perguntas e descubra:">Mandar o guia completo</button>' +
       '<a class="botao-texto" href="cartilha.html">Ler a cartilha completa</a>' +
       '<p class="nota-tela">Este guia orienta. Ele não substitui a avaliação de um profissional de saúde.</p>' +
       "</div></section>";
@@ -235,6 +245,7 @@
     window.scrollTo(0, 0);
     var titulo = main.querySelector("h2");
     if (titulo && h) titulo.focus({ preventScroll: true });
+    if (h && window.SUS.lerSozinho) window.SUS.lerSozinho(main.querySelector(".tela"));
     var predioEl = main.querySelector(".predio");
     if (predioEl) {
       if (semMovimento) predioEl.classList.add("aberta");

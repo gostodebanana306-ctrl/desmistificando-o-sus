@@ -1,0 +1,38 @@
+# Confere todo mês se os links das Referências da cartilha ainda abrem.
+# Se algum quebrar, abre (ou atualiza) um aviso na aba Issues do GitHub.
+# Também dá para rodar à mão: aba Actions > "Conferir links das referências" > Run workflow.
+name: Conferir links das referências
+
+on:
+  schedule:
+    - cron: "17 12 3 * *"   # dia 3 de cada mês, 9h17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir os links
+        id: conferir
+        run: python3 site/testes/conferir_links.py --md resultado.md
+        continue-on-error: true
+      - name: Abrir ou atualizar o aviso
+        if: steps.conferir.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Links quebrados nas Referências da cartilha"
+          NUM=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$TITULO\") | .number" | head -1)
+          CORPO="$(cat resultado.md)
+
+          Conferido em $(date +%d/%m/%Y) pela tarefa mensal (.github/workflows/conferir-links.yml)."
+          if [ -n "$NUM" ]; then
+            gh api -X POST "repos/${{ github.repository }}/issues/$NUM/comments" -f body="$CORPO"
+          else
+            gh api -X POST "repos/${{ github.repository }}/issues" -f title="$TITULO" -f body="$CORPO"
+          fi
