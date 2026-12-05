@@ -622,6 +622,36 @@ def trocar_secoes(pagina, sumario):
     return re.sub(r"\{\{secao:(\d+)\}\}", troca, pagina)
 
 
+# Endereço do site publicado. Usado na prévia do link (WhatsApp, redes sociais),
+# que precisa de endereço completo para achar a imagem.
+SITE_URL = "https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/"
+PAGINAS = ["index", "cartilha", "pra-onde", "conheca", "teste", "direitos", "sobre"]
+
+
+def meta_compartilhar(nome):
+    """Coloca na página as marcas da prévia do link (Open Graph), com o título e a descrição dela."""
+    arquivo = SITE / f"{nome}.html"
+    pagina = arquivo.read_text(encoding="utf-8")
+    titulo = re.search(r"<title>(.*?)</title>", pagina).group(1)
+    descricao = re.search(r'<meta name="description" content="(.*?)">', pagina).group(1)
+    url = SITE_URL + ("" if nome == "index" else f"{nome}.html")
+    marcas = "\n".join([
+        '<meta property="og:type" content="website">',
+        '<meta property="og:locale" content="pt_BR">',
+        '<meta property="og:site_name" content="Desmistificando o SUS">',
+        f'<meta property="og:title" content="{titulo}">',
+        f'<meta property="og:description" content="{descricao}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{SITE_URL}compartilhar.jpg">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="Desmistificando o SUS: por qual porta entrar? Postinho, UPA, hospital ou SAMU 192.">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ])
+    pagina = pagina.replace('<meta name="robots"', marcas + '\n<meta name="robots"', 1)
+    arquivo.write_text(pagina, encoding="utf-8")
+
+
 def main():
     contatos = ler_contatos()
     global ATUALIZADO
@@ -660,6 +690,8 @@ def main():
 
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
+    for nome in PAGINAS:
+        meta_compartilhar(nome)
 
     todos = md + roteiro_md + teste_md
     revisar = len(re.findall(r"\[REVISAR", todos))

@@ -368,7 +368,7 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 /* fim */
 .fim-teste { text-align: center; }
 .fim-teste .botao, .fim-teste .botao-texto { margin-left: 0; margin-right: 0; }
-.fim-teste .botao + .botao { margin-top: 0.6rem; background: #fff; color: var(--azul-texto); border: 3px solid var(--azul); box-shadow: 0 4px 0 #9fbfe3; }
+.fim-teste .botao ~ .botao { margin-top: 0.6rem; background: #fff; color: var(--azul-texto); border: 3px solid var(--azul); box-shadow: 0 4px 0 #9fbfe3; }
 .placar { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 130px; height: 130px; border-radius: 50%; background: var(--amarelo); margin: 0.4rem auto 0.6rem; }
 .placar strong { font-family: var(--titulo); font-size: 3.4rem; line-height: 1; color: var(--texto); }
 .placar span { font-weight: 800; color: var(--amarelo-texto); }
@@ -504,7 +504,33 @@ dialog.painel-acess[open] { animation: subir 0.3s cubic-bezier(.2,.9,.3,1); }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tabela:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
 
-.lendo .fonte, .lendo mark.revisar, .lendo .fonte-tela, .lendo svg { display: none !important; }
+.lendo .fonte, .lendo mark.revisar, .lendo .fonte-tela, .lendo svg,
+.lendo .ouvir-tela, .lendo .respostas, .lendo .botao, .lendo .botao-texto, .lendo .progresso,
+.lendo .contador, .lendo .portas-escolha, .lendo .nota-tela { display: none !important; }
+
+/* botão de alto-falante de cada tela */
+.ouvir-tela {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0.3rem 0.85rem;
+  border: 2px solid var(--azul); border-radius: 999px; background: #fff; color: var(--azul-texto);
+  font: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+}
+.ouvir-tela svg { width: 20px; height: 20px; }
+.ouvir-tela.tocando { background: var(--azul); color: #fff; }
+.ouvir-tela.tocando span::after { content: " (parar)"; }
+.topo-resultado .ouvir-tela { margin-top: 0.6rem; }
+.porta-samu .topo-resultado .ouvir-tela { border-color: #fff; }
+
+/* "Como chegar" e "Compartilhar" */
+.botao.como-chegar { gap: 0.4rem; margin: 0.8rem auto 0; font-size: 1.15rem; min-height: 52px; background: #fff; color: var(--azul-texto); border: 3px solid var(--azul); box-shadow: 0 4px 0 #9fbfe3; }
+.botao.como-chegar svg { width: 24px; height: 24px; flex: none; }
+button.botao-texto { width: 100%; border: 0; background: none; font: inherit; font-weight: 800; cursor: pointer; }
+.compartilhar-site {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: calc(100% - 1.5rem);
+  margin: 0.9rem 0.75rem 0; min-height: 52px; padding: 0.6rem 1rem; border-radius: 18px;
+  border: 2px dashed var(--azul); background: transparent; color: var(--azul-texto);
+  font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+}
+.compartilhar-site svg { width: 22px; height: 22px; }
 
 /* tela inicial: o botão 192 fica num rodapé fixo com fundo, sem cobrir os cartões */
 .nav-emergencia {

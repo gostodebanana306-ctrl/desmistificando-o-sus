@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--
+  Fonte da imagem de prévia do link (site/compartilhar.jpg, 1200x630).
+  É a imagem que aparece quando alguém manda o link do site no WhatsApp ou nas redes.
+  Para gerar de novo (precisa do Playwright): node site/ferramentas/gerar-imagem.js
+  O desenho é o mesmo da tela inicial (template-inicio.html).
+-->
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; font-size: 16px; }
+  .cartao { position: relative; width: 1200px; height: 630px; display: flex; align-items: center;
+    background: linear-gradient(135deg, #0055A5 0%, #00478a 100%); color: #fff; font-family: var(--corpo); }
+  .texto { flex: 1; padding: 0 30px 0 72px; }
+  .logo { display: flex; align-items: center; gap: 16px; font-family: var(--titulo); font-weight: 800; font-size: 34px; }
+  .logo svg { width: 62px; height: 62px; }
+  h1 { font-family: var(--titulo); font-weight: 800; font-size: 82px; line-height: 0.98; margin: 34px 0 22px; color: #fff; }
+  h1 span { color: #FFD43B; }
+  p { font-size: 33px; font-weight: 700; line-height: 1.25; margin: 0; color: #eaf4ff; }
+  .portas { display: flex; gap: 12px; margin-top: 30px; }
+  .portas b { font-family: var(--titulo); font-size: 26px; padding: 6px 18px; border-radius: 999px; }
+  .desenho { width: 470px; height: 630px; display: flex; align-items: flex-end; justify-content: center; background: #BFE3FF; }
+  .desenho svg { width: 470px; height: 630px; display: block; }
+  .faixa { position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
+    background: linear-gradient(90deg, #00A859 0 33.3%, #FFD43B 33.3% 66.6%, #E63946 66.6%); }
+</style>
+</head>
+<body>
+<div class="cartao">
+  <div class="texto">
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M12 33V18a8 8 0 0 1 16 0v15z" fill="#0055A5"/><path d="M15 33V19a5 5 0 0 1 10 0v14z" fill="#00A859"/><circle cx="22.4" cy="26" r="1.6" fill="#FFD43B"/></svg>Desmistificando o SUS</div>
+    <h1>Por qual porta <span>entrar?</span></h1>
+    <p>Saiba onde procurar atendimento no SUS, em linguagem simples.</p>
+    <div class="portas"><b style="background:#00A859">Postinho</b><b style="background:#FFD43B;color:#18212f">UPA 24h</b><b style="background:#fff;color:#0055A5">Hospital</b><b style="background:#E63946">192</b></div>
+  </div>
+  <div class="desenho"><svg viewBox="0 -106 400 536" aria-hidden="true" data-label="Um caminho que se divide em três portas: UBS, UPA 24h e Hospital. Uma pessoa está no começo do caminho, com dúvida.">
+        <defs>
+          <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#BFE3FF"/>
+            <stop offset="1" stop-color="#E9F6FF"/>
+          </linearGradient>
+          <linearGradient id="grama" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8FDCA8"/>
+            <stop offset="1" stop-color="#5FC487"/>
+          </linearGradient>
+        </defs>
+
+        <!-- céu, sol e nuvens -->
+        <rect width="400" height="430" fill="url(#ceu)"/>
+        <circle cx="214" cy="84" r="22" fill="#FFD43B"/>
+        <circle cx="214" cy="84" r="31" fill="#FFD43B" opacity=".25"/>
+        <g class="nuvem" fill="#fff">
+          <rect x="34" y="62" width="78" height="22" rx="11"/>
+          <circle cx="62" cy="62" r="15"/><circle cx="84" cy="66" r="11"/>
+        </g>
+        <g class="nuvem" fill="#fff" opacity=".85" style="animation-delay:-6s">
+          <rect x="290" y="56" width="60" height="18" rx="9"/>
+          <circle cx="312" cy="56" r="12"/>
+        </g>
+
+        <!-- morros e chão -->
+        <path d="M0 196 Q 90 160 190 190 T 400 182 V 260 H0Z" fill="#CDEFD9"/>
+        <path d="M0 246 Q 200 214 400 246 V 430 H 0Z" fill="url(#grama)"/>
+        <g fill="#3FAE6E">
+          <circle cx="22" cy="300" r="14"/><circle cx="36" cy="292" r="16"/><rect x="31" y="300" width="5" height="16" rx="2" fill="#7a5a3a"/>
+          <circle cx="372" cy="312" r="15"/><circle cx="386" cy="302" r="13"/><rect x="376" y="312" width="5" height="16" rx="2" fill="#7a5a3a"/>
+        </g>
+
+        <!-- caminho que se divide em três -->
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#E2C68D" stroke-width="36">
+            <path d="M200 440 V 250"/>
+            <path d="M200 340 C 200 296 73 304 73 252"/>
+            <path d="M200 340 C 200 296 327 304 327 252"/>
+          </g>
+          <g stroke="#F6E6C2" stroke-width="28">
+            <path d="M200 440 V 250"/>
+            <path d="M200 340 C 200 296 73 304 73 252"/>
+            <path d="M200 340 C 200 296 327 304 327 252"/>
+          </g>
+          <g stroke="#fff" stroke-width="3" stroke-dasharray="2 12" opacity=".9">
+            <path d="M200 430 V 262"/>
+            <path d="M200 330 C 200 300 80 306 76 262"/>
+            <path d="M200 330 C 200 300 320 306 324 262"/>
+          </g>
+        </g>
+
+        <!-- PORTA 1: UBS -->
+        <a class="porta" href="conheca.html#andar-1" aria-label="Porta da UBS, o postinho. Toque para saber mais.">
+          <rect class="contorno" x="14" y="104" width="118" height="146" rx="14" fill="transparent" stroke="none"/>
+          <path d="M18 160 L73 112 L128 160 Z" fill="#00843F" stroke="#00843F" stroke-width="8" stroke-linejoin="round"/>
+          <rect x="26" y="152" width="94" height="96" rx="10" fill="#00A859"/>
+          <g class="placa">
+            <rect x="40" y="162" width="66" height="26" rx="13" fill="#fff"/>
+            <text x="73" y="181" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="17" fill="#00703b">UBS</text>
+          </g>
+          <rect x="34" y="200" width="16" height="16" rx="4" fill="#E2F6EA"/>
+          <rect x="96" y="200" width="16" height="16" rx="4" fill="#E2F6EA"/>
+          <rect x="57" y="194" width="32" height="54" rx="7" fill="#0a5a35"/>
+          <rect class="luz" x="60" y="197" width="26" height="51" rx="4" fill="#FFF1A6"/>
+          <g class="folha">
+            <rect x="60" y="197" width="26" height="51" rx="4" fill="#fff"/>
+            <rect x="64" y="203" width="18" height="16" rx="3" fill="#E2F6EA"/>
+            <circle cx="81" cy="226" r="2.4" fill="#00843F"/>
+          </g>
+        </a>
+
+        <!-- PORTA 2: UPA 24h -->
+        <a class="porta" href="pra-onde.html#r-upa" aria-label="Porta da UPA 24 horas. Toque para saber mais.">
+          <rect class="contorno" x="140" y="132" width="120" height="118" rx="14" fill="transparent" stroke="none"/>
+          <rect x="146" y="140" width="108" height="108" rx="10" fill="#FFD43B"/>
+          <g class="placa">
+            <rect x="146" y="140" width="108" height="30" rx="10" fill="#E63946"/>
+            <rect x="146" y="158" width="108" height="12" fill="#E63946"/>
+            <text x="200" y="162" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="18" fill="#fff">UPA 24h</text>
+          </g>
+          <rect x="156" y="180" width="18" height="16" rx="4" fill="#fff6d1"/>
+          <rect x="226" y="180" width="18" height="16" rx="4" fill="#fff6d1"/>
+          <rect x="182" y="192" width="36" height="56" rx="7" fill="#8a6a00"/>
+          <rect class="luz" x="185" y="195" width="30" height="53" rx="4" fill="#FFF1A6"/>
+          <g class="folha">
+            <rect x="185" y="195" width="30" height="53" rx="4" fill="#fff"/>
+            <rect x="189" y="201" width="22" height="16" rx="3" fill="#fff6d1"/>
+            <circle cx="210" cy="225" r="2.4" fill="#8a6a00"/>
+          </g>
+        </a>
+
+        <!-- PORTA 3: Hospital -->
+        <a class="porta" href="conheca.html#andar-3" aria-label="Porta do Hospital. Toque para saber mais.">
+          <rect class="contorno" x="266" y="84" width="120" height="166" rx="14" fill="transparent" stroke="none"/>
+          <rect x="272" y="92" width="108" height="156" rx="10" fill="#0055A5"/>
+          <g class="placa">
+            <rect x="304" y="100" width="44" height="38" rx="11" fill="#fff"/>
+            <path d="M321 107h10v9h9v10h-9v9h-10v-9h-9v-10h9z" fill="#00A859"/>
+          </g>
+          <text x="326" y="158" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="14" letter-spacing="1" fill="#fff">HOSPITAL</text>
+          <g fill="#BFE3FF">
+            <rect x="284" y="168" width="16" height="14" rx="3"/><rect x="352" y="168" width="16" height="14" rx="3"/>
+            <rect x="284" y="194" width="16" height="14" rx="3"/><rect x="352" y="194" width="16" height="14" rx="3"/>
+          </g>
+          <rect x="309" y="192" width="34" height="56" rx="7" fill="#003a73"/>
+          <rect class="luz" x="312" y="195" width="28" height="53" rx="4" fill="#FFF1A6"/>
+          <g class="folha">
+            <rect x="312" y="195" width="28" height="53" rx="4" fill="#fff"/>
+            <rect x="316" y="201" width="20" height="16" rx="3" fill="#e3effa"/>
+            <circle cx="336" cy="225" r="2.4" fill="#0055A5"/>
+          </g>
+        </a>
+
+        <!-- bonequinho com dúvida -->
+        <ellipse class="boneco-sombra" cx="200" cy="410" rx="24" ry="6" fill="#1b4d2e" opacity=".25"/>
+        <g class="boneco">
+          <rect x="183" y="352" width="34" height="56" rx="17" fill="#E63946"/>
+          <rect x="183" y="376" width="34" height="8" fill="#c22e3a" opacity=".5"/>
+          <circle cx="200" cy="334" r="18" fill="#C68B59"/>
+          <path d="M182 332 a18 18 0 0 1 36 0 q-6 -9 -18 -9 t-18 9z" fill="#2b1d14"/>
+          <circle cx="194" cy="337" r="2.3" fill="#18212f"/>
+          <circle cx="206" cy="337" r="2.3" fill="#18212f"/>
+          <path d="M195 344 q5 3 10 0" stroke="#18212f" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="duvida">
+          <circle cx="236" cy="304" r="17" fill="#fff"/>
+          <path d="M226 316 l-6 10 l12 -6z" fill="#fff"/>
+          <text x="236" y="313" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="24" fill="#E63946">?</text>
+        </g>
+      </svg></div>
+  <div class="faixa"></div>
+</div>
+</body>
+</html>

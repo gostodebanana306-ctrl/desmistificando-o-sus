@@ -51,6 +51,21 @@
   }
 
   // ---------- telas ----------
+  // Botão de alto-falante (vem do app.js; some se o navegador não fala).
+  function ouvir() { return window.SUS && window.SUS.botaoOuvir ? window.SUS.botaoOuvir() : ""; }
+
+  // "Como chegar": abre a busca do mapa do celular com o tipo de serviço, perto de onde a pessoa está.
+  // Não guardamos endereços: o mapa mostra os mais próximos.
+  var BUSCA_MAPA = { upa: "UPA 24h", ubs: "Unidade Básica de Saúde" };
+  function comoChegar(porta) {
+    var busca = BUSCA_MAPA[porta];
+    if (!busca) return "";
+    return '<a class="botao como-chegar" href="https://www.google.com/maps/search/?api=1&amp;query=' +
+      encodeURIComponent(busca) + '" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg>' +
+      "Ver no mapa o mais perto<span class=\"so-leitor\"> (abre o mapa)</span></a>";
+  }
+
   function telaInicio() {
     return '<section class="tela tela-inicio">' +
       '<div class="ilustra-inicio" aria-hidden="true">' +
@@ -80,7 +95,7 @@
       '<div class="progresso" role="progressbar" aria-valuemin="1" aria-valuemax="' + perguntas.length + '" aria-valuenow="' + (i + 1) + '" aria-label="Pergunta ' + (i + 1) + " de " + perguntas.length + '">' +
       '<span style="width:' + pct + '%"></span></div>' +
       '<p class="etapa">' + (alerta ? '<span class="selo-alerta">Sinal de alerta</span> ' : "") + etapa +
-      ' <span class="contador">' + (i + 1) + "/" + perguntas.length + "</span></p>" +
+      ' <span class="contador">' + (i + 1) + "/" + perguntas.length + "</span>" + ouvir() + "</p>" +
       '<h2 tabindex="-1">' + p.pergunta + "</h2>" +
       lista(p.itens) +
       (p.fonte ? '<p class="fonte-tela">' + p.fonte + "</p>" : "") +
@@ -106,10 +121,11 @@
       '<div class="topo-resultado">' + desenho +
       '<p class="rotulo">' + (r.porta === "samu" ? "Emergência" : "Sua porta é") + "</p>" +
       '<h2 tabindex="-1">' + r.titulo + "</h2>" +
-      "<p>" + r.resumo + "</p>" + botao + "</div>" +
+      "<p>" + r.resumo + "</p>" + botao + comoChegar(r.porta) + ouvir() + "</div>" +
       blocos +
       '<div class="fim-resultado">' +
       '<a class="botao" href="#inicio">Refazer as perguntas</a>' +
+      '<button class="botao-texto compartilhar" type="button" data-pagina="pra-onde.html" data-texto="Não sabe se vai ao postinho, à UPA ou se liga 192? Responda umas perguntas e descubra:">Mandar este guia para alguém</button>' +
       '<a class="botao-texto" href="cartilha.html">Ler a cartilha completa</a>' +
       '<p class="nota-tela">Este guia orienta. Ele não substitui a avaliação de um profissional de saúde.</p>' +
       "</div></section>";

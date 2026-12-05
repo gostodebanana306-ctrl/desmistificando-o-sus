@@ -11,6 +11,7 @@
     samu: { nome: "Ligar 192 (SAMU)", curto: "Ligar 192" }
   };
   var estado = null;
+  function ouvir() { return window.SUS && window.SUS.botaoOuvir ? window.SUS.botaoOuvir() : ""; }
 
   // ---------- confete ----------
   function confete(qtd) {
@@ -62,7 +63,7 @@
   function mito() {
     var i = estado.i, item = dados.mitos[i];
     main.innerHTML = '<section class="tela">' + progresso(i, dados.mitos.length) +
-      '<p class="etapa">Mito ou verdade? <span class="contador">' + (i + 1) + "/" + dados.mitos.length + "</span></p>" +
+      '<p class="etapa">Mito ou verdade? <span class="contador">' + (i + 1) + "/" + dados.mitos.length + "</span>" + ouvir() + "</p>" +
       '<div class="cartao-vira"><div class="cartao-giro">' +
       '<div class="face frente"><span class="aspas" aria-hidden="true">“</span><h2 tabindex="-1">' + item.texto + "</h2></div>" +
       '<div class="face verso" aria-live="polite"></div>' +
@@ -105,6 +106,7 @@
       '<h2 tabindex="-1">' + (a === t ? "Perfeito!" : a >= t * 0.75 ? "Muito bem!" : "Bom começo!") + "</h2>" +
       "<p>Você acertou " + a + " de " + t + " cartões. Agora teste na prática: escolha a porta certa em cada caso.</p>" +
       '<a class="botao grande" href="#casos">Jogar "Você decide"</a>' +
+      '<button class="botao-texto compartilhar" type="button" data-pagina="teste.html" data-texto="Fiz o teste Mito ou verdade sobre o SUS e acertei ' + a + " de " + t + '. Será que você acerta mais?">Desafiar um amigo</button>' +
       '<a class="botao-texto" href="#mitos" data-reiniciar>Jogar de novo</a>' +
       '<a class="botao-texto" href="#inicio">Voltar ao menu</a></section>';
     if (a >= t * 0.75) confete(60);
@@ -119,7 +121,7 @@
         '<span class="mini-porta" aria-hidden="true"></span>' + PORTAS[p].curto + "</button>";
     }).join("");
     main.innerHTML = '<section class="tela">' + progresso(i, dados.casos.length) +
-      '<p class="etapa">Qual é a porta certa? <span class="contador">' + (i + 1) + "/" + dados.casos.length + "</span></p>" +
+      '<p class="etapa">Qual é a porta certa? <span class="contador">' + (i + 1) + "/" + dados.casos.length + "</span>" + ouvir() + "</p>" +
       '<div class="balao-caso"><h2 tabindex="-1">' + item.texto + "</h2></div>" +
       '<div class="portas-escolha">' + botoes + "</div>" +
       '<div class="retorno" aria-live="polite"></div></section>';
@@ -164,6 +166,51 @@
       "</svg>";
   }
 
+  // ---------- selo como imagem, para mandar no WhatsApp ou salvar ----------
+  // A imagem é feita no próprio celular (nada é enviado para servidor).
+  // Fica pronta antes do toque, porque o menu de compartilhar só abre logo após um toque.
+  var TEXTO_SELO = "Ganhei o selo \u201cSei usar o SUS\u201d! Faça o teste e descubra se você sabe qual porta procurar:";
+  function prepararSelo() {
+    var botao = main.querySelector(".compartilhar-selo");
+    var salvar = main.querySelector(".salvar-selo");
+    var arquivo = null;
+    botao.addEventListener("click", function () {
+      window.SUS.compartilhar(TEXTO_SELO, "teste.html", arquivo);
+    });
+    var svg = main.querySelector(".selo-sus").cloneNode(true);
+    svg.querySelector("text").remove(); // o texto é escrito depois, com a fonte do site
+    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    svg.setAttribute("width", "400"); svg.setAttribute("height", "440");
+    var img = new Image();
+    var fontes = document.fonts ? Promise.all([document.fonts.load('800 40px "Baloo 2"'), document.fonts.load("700 40px Nunito")]) : Promise.resolve();
+    img.onload = function () {
+      fontes.catch(function () {}).then(function () {
+        var c = document.createElement("canvas");
+        c.width = 1080; c.height = 1080;
+        var g = c.getContext("2d");
+        g.fillStyle = "#EAF4FF"; g.fillRect(0, 0, 1080, 1080);
+        g.fillStyle = "#0055A5"; g.fillRect(0, 0, 1080, 24); g.fillRect(0, 1056, 1080, 24);
+        g.drawImage(img, 340, 130, 400, 440);
+        g.textAlign = "center";
+        g.fillStyle = "#fff"; g.font = '800 25px "Baloo 2", Nunito, sans-serif';
+        g.fillText("SEI USAR O SUS", 540, 130 + 124 * 2);
+        g.fillStyle = "#18212f"; g.font = '800 84px "Baloo 2", Nunito, sans-serif';
+        g.fillText("Ganhei o selo!", 540, 690);
+        g.fillStyle = "#43506a"; g.font = '700 42px Nunito, sans-serif';
+        g.fillText("Eu sei qual porta do SUS procurar.", 540, 764);
+        g.fillStyle = "#00478a"; g.font = '800 44px "Baloo 2", Nunito, sans-serif';
+        g.fillText("Faça o teste: Desmistificando o SUS", 540, 960);
+        c.toBlob(function (blob) {
+          if (!blob) return;
+          arquivo = new File([blob], "selo-sei-usar-o-sus.png", { type: "image/png" });
+          salvar.href = URL.createObjectURL(blob);
+          salvar.hidden = false;
+        }, "image/png");
+      });
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  }
+
   function fimCasos() {
     var a = estado.acertos, t = dados.casos.length;
     var ganhou = a >= Math.ceil(t * 0.75);
@@ -172,10 +219,12 @@
       '<h2 tabindex="-1">' + (ganhou ? "Você ganhou o selo!" : "Quase lá!") + "</h2>" +
       "<p>Você acertou " + a + " de " + t + " casos." +
       (ganhou ? " Agora você sabe por qual porta entrar no SUS." : " Para ganhar o selo, acerte " + Math.ceil(t * 0.75) + " ou mais.") + "</p>" +
-      (ganhou ? "" : '<a class="botao grande" href="#casos" data-reiniciar>Tentar de novo</a>') +
+      (ganhou ? '<button class="botao grande compartilhar-selo" type="button">Compartilhar meu selo</button>' +
+        '<a class="botao-texto salvar-selo" download="selo-sei-usar-o-sus.png" hidden>Salvar a imagem do selo</a>'
+        : '<a class="botao grande" href="#casos" data-reiniciar>Tentar de novo</a>') +
       '<a class="botao' + (ganhou ? " grande" : "") + '" href="conheca.html">Conheça o SUS</a>' +
       '<a class="botao-texto" href="#inicio">Voltar ao menu</a></section>';
-    if (ganhou) confete(90);
+    if (ganhou) { confete(90); prepararSelo(); }
     focar();
   }
 

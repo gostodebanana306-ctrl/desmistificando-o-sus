@@ -97,41 +97,74 @@
     aplicarContraste(ligado);
   });
 
-  // Ouvir: lê o texto que está na tela (ou o painel aberto), com a voz do próprio celular.
-  if (falar) {
-    var ouvir = document.getElementById("botao-ouvir");
-    var rotulo = ouvir.querySelector("span:last-child");
-    function parar() {
-      speechSynthesis.cancel();
-      rotulo.textContent = "Ouvir esta página";
-      ouvir.classList.remove("tocando");
+  // Ouvir: lê um pedaço da tela com a voz do próprio celular.
+  // Usado pelo painel ("Ouvir esta página") e pelos botões de alto-falante de cada tela (.ouvir-tela).
+  var tocando = null; // botão que está tocando agora
+  function pararFala() {
+    if (falar) speechSynthesis.cancel();
+    document.querySelectorAll(".tocando").forEach(function (b) {
+      b.classList.remove("tocando");
+      b.setAttribute("aria-pressed", "false");
+    });
+    var rotuloPainel = document.querySelector("#botao-ouvir span:last-child");
+    if (rotuloPainel) rotuloPainel.textContent = "Ouvir esta página";
+    tocando = null;
+  }
+  function lerElemento(alvo, botaoQueTocou) {
+    if (!falar || !alvo) return;
+    // Não lê as fontes "(Fonte: 12)", as marcas de revisão nem os desenhos.
+    raiz.classList.add("lendo");
+    // Cada linha (título, item de lista) vira uma frase, para a voz fazer uma pausa entre elas.
+    var texto = alvo.innerText.split(/\n+/).map(function (l) {
+      l = l.replace(/\s+/g, " ").trim();
+      return l && !/[.!?:;]$/.test(l) ? l + "." : l;
+    }).filter(Boolean).join(" ");
+    raiz.classList.remove("lendo");
+    if (!texto) return;
+    pararFala();
+    // A fala corta textos longos em alguns celulares: lê em pedaços, frase por frase.
+    var pedacos = texto.match(/[^.!?]+[.!?]*/g) || [texto];
+    var vozes = speechSynthesis.getVoices().filter(function (v) { return /^pt(-|_)BR/i.test(v.lang); });
+    pedacos.forEach(function (p, i) {
+      var u = new SpeechSynthesisUtterance(p.trim());
+      u.lang = "pt-BR";
+      u.rate = 0.95;
+      if (vozes[0]) u.voice = vozes[0];
+      if (i === pedacos.length - 1) u.onend = pararFala;
+      speechSynthesis.speak(u);
+    });
+    if (botaoQueTocou) {
+      tocando = botaoQueTocou;
+      botaoQueTocou.classList.add("tocando");
+      botaoQueTocou.setAttribute("aria-pressed", "true");
     }
+  }
+  window.SUS = window.SUS || {};
+  window.SUS.podeOuvir = falar;
+  // HTML do botão de alto-falante de uma tela. Ao tocar, lê a ".tela" onde ele está.
+  window.SUS.botaoOuvir = function () {
+    if (!falar) return "";
+    return '<button class="ouvir-tela" type="button" aria-pressed="false" aria-label="Ouvir esta tela">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      "<span>Ouvir</span></button>";
+  };
+  if (falar) {
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".ouvir-tela");
+      if (!b) return;
+      if (tocando === b) { pararFala(); return; }
+      lerElemento(b.closest(".tela") || document.getElementById("conteudo"), b);
+    });
+    var ouvir = document.getElementById("botao-ouvir");
     ouvir.addEventListener("click", function () {
-      if (speechSynthesis.speaking) { parar(); return; }
+      if (tocando === ouvir) { pararFala(); return; }
       var aberto = document.querySelector("dialog[open]:not(.painel-acess)");
-      var alvo = aberto || document.getElementById("conteudo");
-      // Não lê as fontes "(Fonte: 12)" nem as marcas de revisão: esconde por um instante só para tirar o texto.
-      raiz.classList.add("lendo");
-      var texto = (alvo ? alvo.innerText : "").replace(/\s+/g, " ").trim();
-      raiz.classList.remove("lendo");
-      if (!texto) return;
-      // A fala corta textos longos em alguns celulares: lê em pedaços, frase por frase.
-      var pedacos = texto.match(/[^.!?]+[.!?]*/g) || [texto];
-      var vozes = speechSynthesis.getVoices().filter(function (v) { return /^pt(-|_)BR/i.test(v.lang); });
-      pedacos.forEach(function (p, i) {
-        var u = new SpeechSynthesisUtterance(p.trim());
-        u.lang = "pt-BR";
-        u.rate = 0.95;
-        if (vozes[0]) u.voice = vozes[0];
-        if (i === pedacos.length - 1) u.onend = parar;
-        speechSynthesis.speak(u);
-      });
-      rotulo.textContent = "Parar de ouvir";
-      ouvir.classList.add("tocando");
+      lerElemento(aberto || document.getElementById("conteudo"), ouvir);
+      ouvir.querySelector("span:last-child").textContent = "Parar de ouvir";
       painel.close();
     });
-    window.addEventListener("pagehide", function () { speechSynthesis.cancel(); });
-    window.addEventListener("hashchange", function () { if (speechSynthesis.speaking) parar(); });
+    window.addEventListener("pagehide", pararFala);
+    window.addEventListener("hashchange", pararFala);
   }
 
   // VLibras (tradução para Libras, do Governo Federal): só carrega se a pessoa ligar no painel.
@@ -158,6 +191,27 @@
     };
     document.body.appendChild(sc);
   }
+})();
+
+// ---------- Compartilhar ----------
+// Abre o menu de compartilhar do celular. Sem ele (computador), abre o WhatsApp.
+// Botões: <button class="compartilhar" data-texto="..." data-pagina="teste.html">.
+(function () {
+  window.SUS = window.SUS || {};
+  function enderecoDe(pagina) { return new URL(pagina || "./", location.href).href.replace(/index\.html$/, ""); }
+  window.SUS.compartilhar = function (texto, pagina, arquivo) {
+    var url = enderecoDe(pagina);
+    var dados = { title: "Desmistificando o SUS", text: texto, url: url };
+    if (arquivo && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+      return navigator.share({ files: [arquivo], title: dados.title, text: texto + " " + url }).catch(function () {});
+    }
+    if (navigator.share) return navigator.share(dados).catch(function () {});
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + url), "_blank", "noopener");
+  };
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button.compartilhar[data-texto]");
+    if (b) window.SUS.compartilhar(b.getAttribute("data-texto"), b.getAttribute("data-pagina"));
+  });
 })();
 
 // ---------- Funcionar sem internet (PWA) ----------
