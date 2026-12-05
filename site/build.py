@@ -13,6 +13,8 @@ Gera:
                         e site/template-conheca.html)
     site/teste.html     "Mito ou verdade" e "Você decide" (de conteudo/teste.md
                         e site/template-teste.html)
+    site/direitos.html  "Seus direitos" (seção 7 da cartilha e site/template-direitos.html)
+    site/sobre.html     "Sobre o projeto" (referências da seção 8 e site/template-sobre.html)
 
 Não precisa instalar nada: usa só o Python padrão.
 O texto da cartilha fica SEMPRE em conteudo/cartilha.md.
@@ -399,6 +401,59 @@ def gerar_conheca(md, sumario):
 
 
 
+# ---------- "Seus direitos" (seção 7 da cartilha) e "Sobre" (seção 8) ----------
+
+def gerar_direitos(md):
+    global REF_ATUAL
+    REF_ATUAL = "cartilha.html"
+    try:
+        secoes = secoes_md(md)
+        if "7" not in secoes:
+            sys.exit("Erro: 'Seus direitos' precisa da seção '## 7. ...' na cartilha")
+        linhas = secoes["7"][1]
+
+        def achar(trecho):
+            for i, l in enumerate(linhas):
+                if trecho in l:
+                    return i
+            sys.exit(f"Erro: a seção 7 da cartilha precisa da linha com '{trecho}'")
+
+        i_dir, i_dev, i_rec = achar("tem direito a"), achar("tem deveres"), achar("### Como reclamar")
+        intro = blocos(linhas[:i_dir], [])
+
+        def itens(trecho):
+            return [l.strip()[2:] for l in trecho if l.strip().startswith("- ")]
+
+        cartoes = []
+        for t in itens(linhas[i_dir:i_dev]):
+            m = re.match(r"^\*\*(.+?)\*\*[,.:]?\s*(.*)$", t)
+            if m:
+                titulo, resto = m.group(1).rstrip(".:"), m.group(2)
+            else:
+                titulo, resto = t, ""
+            if resto:
+                resto = resto[0].upper() + resto[1:]
+            cartoes.append(
+                '<li class="direito"><span class="marca-ok" aria-hidden="true"></span>'
+                f'<div><strong>{inline(titulo)}</strong>'
+                + (f"<p>{inline(resto)}</p>" if resto else "") + "</div></li>")
+        deveres = "".join(f"<li>{inline(t)}</li>" for t in itens(linhas[i_dev:i_rec]))
+        reclamar = blocos(linhas[i_rec + 1:], [])
+        return {"intro": intro, "direitos": "\n".join(cartoes),
+                "deveres": deveres, "reclamar": reclamar,
+                "fonte": inline("(Fonte: 8)")}
+    finally:
+        REF_ATUAL = ""
+
+
+def gerar_referencias(md):
+    secoes = secoes_md(md)
+    if "8" not in secoes:
+        sys.exit("Erro: 'Sobre' precisa da seção '## 8. Referências' na cartilha")
+    # em_referencias=True: a lista numerada ganha os ids ref-N
+    return blocos(secoes["8"][1], [], em_referencias=True)
+
+
 # ---------- "Teste seus conhecimentos" ----------
 
 def ler_teste(md):
@@ -487,13 +542,20 @@ def main():
     teste = (SITE / "template-teste.html").read_text(encoding="utf-8").replace("{{teste}}", dados_teste)
     (SITE / "teste.html").write_text(trocar_secoes(teste, sumario), encoding="utf-8")
 
+    for nome, partes in (("direitos", gerar_direitos(md)),
+                         ("sobre", {"referencias": gerar_referencias(md)})):
+        pagina = (SITE / f"template-{nome}.html").read_text(encoding="utf-8")
+        for chave, valor in partes.items():
+            pagina = pagina.replace("{{" + chave + "}}", valor)
+        (SITE / f"{nome}.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
+
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
 
     todos = md + roteiro_md + teste_md
     revisar = len(re.findall(r"\[REVISAR", todos))
     local = todos.count("[TELEFONE LOCAL]")
-    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html e teste.html")
+    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html e sobre.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
     if "RASCUNHO" in todos:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não publicar.")

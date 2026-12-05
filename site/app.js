@@ -26,3 +26,141 @@
     document.querySelectorAll(".porta.aberta").forEach(function (p) { p.classList.remove("aberta"); });
   });
 })();
+
+
+// ---------- Acessibilidade: ouvir, tamanho do texto, alto contraste e Libras ----------
+(function () {
+  var raiz = document.documentElement;
+  var TAMANHOS = [100, 112, 125, 140];
+  function ler(chave, padrao) { try { return localStorage.getItem(chave) || padrao; } catch (e) { return padrao; } }
+  function guardar(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) { /* modo privado */ } }
+
+  var nivel = Math.min(TAMANHOS.length - 1, Math.max(0, parseInt(ler("sus-tamanho", "0"), 10) || 0));
+  function aplicarTamanho() {
+    raiz.style.fontSize = TAMANHOS[nivel] === 100 ? "" : TAMANHOS[nivel] + "%";
+    var rot = document.getElementById("tamanho-atual");
+    if (rot) rot.textContent = TAMANHOS[nivel] + "%";
+  }
+  function aplicarContraste(ligado) {
+    raiz.classList.toggle("alto-contraste", ligado);
+    var b = document.getElementById("botao-contraste");
+    if (b) b.setAttribute("aria-pressed", ligado ? "true" : "false");
+  }
+  aplicarTamanho();
+  aplicarContraste(ler("sus-contraste", "0") === "1");
+
+  var falar = "speechSynthesis" in window;
+  var app = document.querySelector(".app");
+  if (!app) return;
+
+  var botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "botao-acess";
+  botao.setAttribute("aria-label", "Acessibilidade: ouvir, tamanho do texto e contraste");
+  botao.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path d="M4 8.2l8 1.6 8-1.6M12 9.8v5.2l-3.2 6.2M12 15l3.2 6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  var painel = document.createElement("dialog");
+  painel.className = "painel-acess";
+  painel.setAttribute("aria-labelledby", "titulo-acess");
+  painel.innerHTML =
+    '<div class="acess-topo"><h2 id="titulo-acess">Acessibilidade</h2>' +
+    '<button class="fechar" type="button" aria-label="Fechar">×</button></div>' +
+    (falar ? '<button class="opcao" type="button" id="botao-ouvir"><span class="ico-op" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ouvir esta página</span></button>' : "") +
+    '<div class="opcao tamanho"><span class="ico-op" aria-hidden="true">Aa</span><span>Tamanho do texto <small id="tamanho-atual"></small></span>' +
+    '<span class="mais-menos"><button type="button" id="texto-menor" aria-label="Diminuir o texto">A−</button>' +
+    '<button type="button" id="texto-maior" aria-label="Aumentar o texto">A+</button></span></div>' +
+    '<button class="opcao" type="button" id="botao-contraste" aria-pressed="false"><span class="ico-op contraste" aria-hidden="true"></span><span>Alto contraste</span><span class="chave" aria-hidden="true"></span></button>' +
+    '<p class="nota-acess">Para Libras, toque no botão azul com as mãos, no canto da tela (VLibras, do Governo Federal). Ele precisa de internet.</p>';
+  app.appendChild(botao);
+  document.body.appendChild(painel);
+  aplicarTamanho();
+  aplicarContraste(raiz.classList.contains("alto-contraste"));
+
+  botao.addEventListener("click", function () { painel.showModal(); });
+  painel.querySelector(".fechar").addEventListener("click", function () { painel.close(); });
+  painel.addEventListener("click", function (ev) { if (ev.target === painel) painel.close(); });
+
+  document.getElementById("texto-menor").addEventListener("click", function () {
+    if (nivel > 0) { nivel--; guardar("sus-tamanho", String(nivel)); aplicarTamanho(); }
+  });
+  document.getElementById("texto-maior").addEventListener("click", function () {
+    if (nivel < TAMANHOS.length - 1) { nivel++; guardar("sus-tamanho", String(nivel)); aplicarTamanho(); }
+  });
+  document.getElementById("botao-contraste").addEventListener("click", function () {
+    var ligado = !raiz.classList.contains("alto-contraste");
+    guardar("sus-contraste", ligado ? "1" : "0");
+    aplicarContraste(ligado);
+  });
+
+  // Ouvir: lê o texto que está na tela (ou o painel aberto), com a voz do próprio celular.
+  if (falar) {
+    var ouvir = document.getElementById("botao-ouvir");
+    var rotulo = ouvir.querySelector("span:last-child");
+    function parar() {
+      speechSynthesis.cancel();
+      rotulo.textContent = "Ouvir esta página";
+      ouvir.classList.remove("tocando");
+    }
+    ouvir.addEventListener("click", function () {
+      if (speechSynthesis.speaking) { parar(); return; }
+      var aberto = document.querySelector("dialog[open]:not(.painel-acess)");
+      var alvo = aberto || document.getElementById("conteudo");
+      var texto = (alvo ? alvo.innerText : "").replace(/\s+/g, " ").trim();
+      if (!texto) return;
+      // A fala corta textos longos em alguns celulares: lê em pedaços, frase por frase.
+      var pedacos = texto.match(/[^.!?]+[.!?]*/g) || [texto];
+      var vozes = speechSynthesis.getVoices().filter(function (v) { return /^pt(-|_)BR/i.test(v.lang); });
+      pedacos.forEach(function (p, i) {
+        var u = new SpeechSynthesisUtterance(p.trim());
+        u.lang = "pt-BR";
+        u.rate = 0.95;
+        if (vozes[0]) u.voice = vozes[0];
+        if (i === pedacos.length - 1) u.onend = parar;
+        speechSynthesis.speak(u);
+      });
+      rotulo.textContent = "Parar de ouvir";
+      ouvir.classList.add("tocando");
+      painel.close();
+    });
+    window.addEventListener("pagehide", function () { speechSynthesis.cancel(); });
+    window.addEventListener("hashchange", function () { if (speechSynthesis.speaking) parar(); });
+  }
+
+  // VLibras (tradução para Libras, do Governo Federal). Só carrega com internet.
+  if (navigator.onLine !== false) {
+    var vw = document.createElement("div");
+    vw.setAttribute("vw", "");
+    vw.className = "enabled";
+    vw.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+    document.body.appendChild(vw);
+    var sc = document.createElement("script");
+    sc.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+    sc.async = true;
+    sc.onload = function () {
+      try { new window.VLibras.Widget("https://vlibras.gov.br/app"); } catch (e) { /* sem Libras */ }
+    };
+    document.body.appendChild(sc);
+  }
+})();
+
+// ---------- Funcionar sem internet (PWA) ----------
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* sem modo offline */ });
+  });
+}
+
+// ---------- Contador de visitas (desligado) ----------
+// Para ligar, crie uma conta no GoatCounter (gratuito, não usa cookies nem guarda
+// dados pessoais) e troque "" pelo endereço, por exemplo:
+//   var CONTADOR = "https://NOME-ESCOLHIDO.goatcounter.com/count";
+// Decisão dos autores: veja site/README.md.
+(function () {
+  var CONTADOR = "";
+  if (!CONTADOR || location.protocol !== "https:") return;
+  var sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://gc.zgo.at/count.js";
+  sc.setAttribute("data-goatcounter", CONTADOR);
+  document.body.appendChild(sc);
+})();

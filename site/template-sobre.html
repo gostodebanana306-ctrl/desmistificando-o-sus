@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobre o projeto · Desmistificando o SUS</title>
+<meta name="description" content="Quem fez a cartilha Desmistificando o SUS, fontes e avisos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0055A5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preload" href="fontes/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="app">
+  <span class="rascunho">RASCUNHO · NÃO PUBLICAR · conteúdo em revisão</span>
+
+  <header class="barra">
+    <a class="voltar" href="index.html" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1>Sobre</h1>
+    <a class="emergencia-barra" href="tel:192" aria-label="Emergência: ligar para o SAMU 192">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="#fff"/></svg>192
+    </a>
+  </header>
+
+  <main id="conteudo" class="leitura-app sobre">
+    <section class="tela">
+      <h2>Sobre o projeto</h2>
+      <p>Esta cartilha ensina, de um jeito simples, <strong>onde e quando procurar cada serviço do SUS</strong>: o postinho, o especialista, o hospital e a urgência.</p>
+      <p>Ela é o Trabalho de Conclusão de Curso (TCC) de Medicina da <strong>EMESCAM</strong>, a Escola Superior de Ciências da Santa Casa de Misericórdia de Vitória, no Espírito Santo.</p>
+      <p class="titulo-projeto">“Desmistificando o SUS: Desenvolvimento de Cartilha para Orientar o Uso Correto dos Níveis de Atenção à Saúde”</p>
+    </section>
+
+    <section class="tela">
+      <h2>Quem fez</h2>
+      <ul class="pessoas">
+        <li><strong>Gabriel Barreto de Sousa</strong><span>Autor · estudante de Medicina</span></li>
+        <li><strong>Júlia Ferri Leal Borges</strong><span>Autora · estudante de Medicina</span></li>
+        <li><strong>Luciano Rabelo Bragatto</strong><span>Autor · estudante de Medicina</span></li>
+        <li><strong>Prof. Dr. Dalton Valentim Vassallo</strong><span>Orientador</span></li>
+      </ul>
+    </section>
+
+    <section class="tela aviso-importante">
+      <h2>Importante</h2>
+      <p><strong>Este material não substitui avaliação profissional. Em emergência, <a class="tel" href="tel:192">ligue 192</a>.</strong></p>
+      <p>O conteúdo se baseia em fontes oficiais do Ministério da Saúde. Ele está em revisão pelos autores.</p>
+    </section>
+
+    <section class="tela">
+      <h2 id="referencias">Referências</h2>
+      <div class="leitura">
+{{referencias}}
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

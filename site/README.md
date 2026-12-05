@@ -2,7 +2,7 @@
 
 Cartilha interativa "Desmistificando o SUS", com cara de aplicativo e feita primeiro para o celular. O plano completo está em `PLANO_SITE.md`. A identidade visual segue `videos/GUIA_DE_ESTILO.md`.
 
-**Etapa atual: 4 de 6.** Prontas: identidade visual, tela inicial, "Pra onde eu vou?", "Conheça o SUS" e "Teste seus conhecimentos".
+**Etapa atual: 5 de 6.** Prontas: identidade visual, tela inicial, "Pra onde eu vou?", "Conheça o SUS", "Teste seus conhecimentos", "Seus direitos", "Sobre o projeto", acessibilidade e modo sem internet. Falta a etapa 6: a revisão dos autores.
 
 ## Como editar o texto
 
@@ -38,8 +38,12 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os 
 | `conteudo/teste.md` | Cartões de "Mito ou verdade" e casos de "Você decide" |
 | `site/template-teste.html` | Página do teste |
 | `site/teste.js` | Vira os cartões, confere as respostas, conta os pontos e dá o selo "Sei usar o SUS" |
+| `site/template-direitos.html` | "Seus direitos": usa a seção 7 da cartilha (direitos, deveres e como reclamar) |
+| `site/template-sobre.html` | "Sobre o projeto": autores, orientador, aviso e as referências da seção 8 |
+| `site/sw.js` e `site/manifest.webmanifest` | Deixam instalar o site como aplicativo e abrir sem internet |
+| `site/icones/` | Ícone do aplicativo |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
-| `site/app.js` | Interações: porta que abre ao tocar |
+| `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, modo sem internet e contador de visitas (desligado) |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
 | `site/build.py` | Junta tudo e gera `index.html`, `cartilha.html`, `pra-onde.html`, `conheca.html` e `teste.html`. Avisa se o roteiro tiver erro |
 | `.github/workflows/pages.yml` | Gera e publica no GitHub Pages a cada mudança |
@@ -64,6 +68,23 @@ O gerador entende o Markdown usado na cartilha: títulos, parágrafos, listas, t
 - `ligue 192`, `ligue 188` etc. viram botões que fazem a ligação no celular.
 - Em "Pra onde eu vou?", o parágrafo com uma linha que começa com `→` vira um cartão colorido: vermelho se a resposta tiver 192 ou 188, amarelo se tiver UPA, verde nos outros casos (postinho).
 - `[REVISAR: ...]` e `[TELEFONE LOCAL]` aparecem destacados, para os autores acharem fácil.
+
+## Acessibilidade
+
+O botão azul com o bonequinho, no canto de baixo de todas as telas, abre:
+
+- **Ouvir esta página**: lê o texto da tela com a voz do próprio celular.
+- **Tamanho do texto**: 4 tamanhos. O site lembra a escolha.
+- **Alto contraste**: preto no branco, com bordas fortes. O site lembra a escolha.
+- **Libras**: o widget oficial **VLibras** (Governo Federal) aparece no canto da tela. Ele só funciona com internet.
+
+## Funcionar sem internet
+
+Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
+
+## Contador de visitas (decisão dos autores)
+
+O contador está **desligado**. Para ligar, é preciso criar uma conta em um serviço de contagem. Sugestão: **GoatCounter** (gratuito, não usa cookies e não guarda dados pessoais). Depois de criar a conta, troque `var CONTADOR = "";` em `site/app.js` pelo endereço da conta (as instruções estão no próprio arquivo).
 
 ## Antes de divulgar
 
