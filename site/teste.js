@@ -1,0 +1,199 @@
+// "Teste seus conhecimentos": Mito ou verdade (cartões que viram) e Você decide (casos).
+// O texto vem de conteudo/teste.md (gerado por site/build.py).
+// Endereços: #inicio (menu), #mitos, #casos. O botão Voltar do celular volta ao menu.
+(function () {
+  var dados = JSON.parse(document.getElementById("dados-teste").textContent);
+  var main = document.getElementById("conteudo");
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PORTAS = {
+    ubs: { nome: "Postinho (UBS)", curto: "Postinho" },
+    upa: { nome: "UPA 24h", curto: "UPA 24h" },
+    samu: { nome: "Ligar 192 (SAMU)", curto: "Ligar 192" }
+  };
+  var estado = null;
+
+  // ---------- confete ----------
+  function confete(qtd) {
+    if (semMovimento) return;
+    var cores = ["#0055A5", "#00A859", "#FFD43B", "#E63946", "#BFE3FF"];
+    for (var i = 0; i < qtd; i++) {
+      var c = document.createElement("i");
+      c.className = "confete";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = cores[i % cores.length];
+      c.style.animationDelay = Math.random() * 0.25 + "s";
+      c.style.setProperty("--giro", (Math.random() * 720 - 360) + "deg");
+      c.style.setProperty("--desvio", (Math.random() * 120 - 60) + "px");
+      document.body.appendChild(c);
+      setTimeout(function (el) { el.remove(); }.bind(null, c), 1800);
+    }
+  }
+
+  function focar() {
+    window.scrollTo(0, 0);
+    var t = main.querySelector("h2");
+    if (t) t.focus({ preventScroll: true });
+  }
+
+  function progresso(i, total) {
+    return '<div class="progresso" role="progressbar" aria-valuemin="1" aria-valuemax="' + total +
+      '" aria-valuenow="' + (i + 1) + '" aria-label="' + (i + 1) + " de " + total + '"><span style="width:' +
+      Math.round(((i + 1) / total) * 100) + '%"></span></div>';
+  }
+
+  // ---------- menu ----------
+  function menu() {
+    estado = null;
+    main.innerHTML = '<section class="tela">' +
+      '<span class="selo-conceito">Teste</span>' +
+      '<h2 tabindex="-1">Você sabe usar o SUS?</h2>' +
+      "<p>Escolha um jogo. Cada resposta vem com a explicação.</p></section>" +
+      '<ul class="acoes">' +
+      '<li><a class="acao principal" href="#mitos"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="17" height="22" rx="4" fill="#FFD43B" transform="rotate(-8 12 17)"/><rect x="11" y="4" width="17" height="22" rx="4" fill="#fff"/><text x="19.5" y="20" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="13" fill="#0055A5">?</text></svg></span>' +
+      '<span class="txt"><strong>Mito ou verdade</strong><span class="sub">' + dados.mitos.length + " cartões para virar.</span></span>" +
+      '<span class="seta" aria-hidden="true">›</span></a></li>' +
+      '<li><a class="acao sus" href="#casos"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="2" y="12" width="8" height="16" rx="2" fill="#00A859"/><rect x="12" y="9" width="8" height="19" rx="2" fill="#FFD43B"/><rect x="22" y="5" width="8" height="23" rx="2" fill="#0055A5"/><rect x="4.5" y="20" width="3" height="8" fill="#fff"/><rect x="14.5" y="20" width="3" height="8" fill="#fff"/><rect x="24.5" y="20" width="3" height="8" fill="#fff"/></svg></span>' +
+      '<span class="txt"><strong>Você decide</strong><span class="sub">' + dados.casos.length + ' casos. Escolha a porta certa e ganhe o selo "Sei usar o SUS".</span></span>' +
+      '<span class="seta" aria-hidden="true">›</span></a></li></ul>';
+    focar();
+  }
+
+  // ---------- mito ou verdade ----------
+  function mito() {
+    var i = estado.i, item = dados.mitos[i];
+    main.innerHTML = '<section class="tela">' + progresso(i, dados.mitos.length) +
+      '<p class="etapa">Mito ou verdade? <span class="contador">' + (i + 1) + "/" + dados.mitos.length + "</span></p>" +
+      '<div class="cartao-vira"><div class="cartao-giro">' +
+      '<div class="face frente"><span class="aspas" aria-hidden="true">“</span><h2 tabindex="-1">' + item.texto + "</h2></div>" +
+      '<div class="face verso" aria-live="polite"></div>' +
+      "</div></div>" +
+      '<div class="respostas escolha"><button class="botao mito" type="button" data-r="mito">Mito</button>' +
+      '<button class="botao verdade" type="button" data-r="verdade">Verdade</button></div>' +
+      '<div class="seguir"></div></section>';
+    main.querySelectorAll(".escolha .botao").forEach(function (b) {
+      b.addEventListener("click", function () { responderMito(b.getAttribute("data-r")); });
+    });
+    focar();
+  }
+
+  function responderMito(r) {
+    var item = dados.mitos[estado.i];
+    var certo = r === item.resposta;
+    if (certo) estado.acertos++;
+    var verso = main.querySelector(".verso");
+    verso.className = "face verso " + item.resposta + (certo ? " certo" : " errado");
+    verso.innerHTML = '<p class="veredito">' + (certo ? "Acertou!" : "Não foi dessa vez") + "</p>" +
+      '<p class="e-mito">É ' + (item.resposta === "mito" ? "MITO" : "VERDADE") + "</p>" +
+      "<p>" + item.explicacao + "</p>";
+    main.querySelector(".cartao-vira").classList.add("virado");
+    main.querySelector(".escolha").remove();
+    var ultimo = estado.i === dados.mitos.length - 1;
+    var seguir = main.querySelector(".seguir");
+    seguir.innerHTML = '<button class="botao grande" type="button">' + (ultimo ? "Ver resultado" : "Próximo cartão") + "</button>";
+    seguir.querySelector("button").addEventListener("click", function () {
+      estado.i++;
+      if (ultimo) fimMitos(); else mito();
+    });
+    if (certo) confete(24);
+    setTimeout(function () { seguir.querySelector("button").focus({ preventScroll: true }); }, 50);
+  }
+
+  function fimMitos() {
+    var a = estado.acertos, t = dados.mitos.length;
+    main.innerHTML = '<section class="tela fim-teste">' +
+      '<div class="placar"><strong>' + a + "</strong><span>de " + t + "</span></div>" +
+      '<h2 tabindex="-1">' + (a === t ? "Perfeito!" : a >= t * 0.75 ? "Muito bem!" : "Bom começo!") + "</h2>" +
+      "<p>Você acertou " + a + " de " + t + " cartões. Agora teste na prática: escolha a porta certa em cada caso.</p>" +
+      '<a class="botao grande" href="#casos">Jogar "Você decide"</a>' +
+      '<a class="botao-texto" href="#mitos" data-reiniciar>Jogar de novo</a>' +
+      '<a class="botao-texto" href="#inicio">Voltar ao menu</a></section>';
+    if (a >= t * 0.75) confete(60);
+    focar();
+  }
+
+  // ---------- você decide ----------
+  function caso() {
+    var i = estado.i, item = dados.casos[i];
+    var botoes = ["ubs", "upa", "samu"].map(function (p) {
+      return '<button class="porta-escolha p-' + p + '" type="button" data-r="' + p + '">' +
+        '<span class="mini-porta" aria-hidden="true"></span>' + PORTAS[p].curto + "</button>";
+    }).join("");
+    main.innerHTML = '<section class="tela">' + progresso(i, dados.casos.length) +
+      '<p class="etapa">Qual é a porta certa? <span class="contador">' + (i + 1) + "/" + dados.casos.length + "</span></p>" +
+      '<div class="balao-caso"><h2 tabindex="-1">' + item.texto + "</h2></div>" +
+      '<div class="portas-escolha">' + botoes + "</div>" +
+      '<div class="retorno" aria-live="polite"></div></section>';
+    main.querySelectorAll(".porta-escolha").forEach(function (b) {
+      b.addEventListener("click", function () { responderCaso(b.getAttribute("data-r")); });
+    });
+    focar();
+  }
+
+  function responderCaso(r) {
+    var item = dados.casos[estado.i];
+    var certo = r === item.resposta;
+    if (certo) estado.acertos++;
+    main.querySelectorAll(".porta-escolha").forEach(function (b) {
+      var p = b.getAttribute("data-r");
+      b.disabled = true;
+      if (p === item.resposta) b.classList.add("correta");
+      else if (p === r) b.classList.add("marcada-errada");
+    });
+    var ultimo = estado.i === dados.casos.length - 1;
+    var ret = main.querySelector(".retorno");
+    ret.className = "retorno " + (certo ? "certo" : "errado");
+    ret.innerHTML = '<p class="veredito">' + (certo ? "Acertou!" : "Quase!") + "</p>" +
+      '<p class="resposta-certa">A porta certa é: <strong>' + PORTAS[item.resposta].nome + "</strong></p>" +
+      "<p>" + item.explicacao + "</p>" +
+      '<button class="botao grande" type="button">' + (ultimo ? "Ver resultado" : "Próximo caso") + "</button>";
+    ret.querySelector("button").addEventListener("click", function () {
+      estado.i++;
+      if (ultimo) fimCasos(); else caso();
+    });
+    if (certo) confete(24);
+    ret.scrollIntoView({ behavior: semMovimento ? "auto" : "smooth", block: "nearest" });
+  }
+
+  function selo() {
+    return '<svg class="selo-sus" viewBox="0 0 200 220" role="img" aria-label="Selo Sei usar o SUS">' +
+      '<path d="M62 150 L44 214 L72 200 L88 220 L100 160Z" fill="#E63946"/><path d="M138 150 L156 214 L128 200 L112 220 L100 160Z" fill="#c22e3a"/>' +
+      '<circle cx="100" cy="92" r="84" fill="#FFD43B"/><circle cx="100" cy="92" r="70" fill="#0055A5"/>' +
+      '<circle cx="100" cy="92" r="77" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 7"/>' +
+      '<path d="M76 78 l16 16 l34 -36" fill="none" stroke="#FFD43B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="100" y="124" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.3" fill="#fff">SEI USAR O SUS</text>' +
+      "</svg>";
+  }
+
+  function fimCasos() {
+    var a = estado.acertos, t = dados.casos.length;
+    var ganhou = a >= Math.ceil(t * 0.75);
+    main.innerHTML = '<section class="tela fim-teste">' +
+      (ganhou ? selo() : '<div class="placar"><strong>' + a + "</strong><span>de " + t + "</span></div>") +
+      '<h2 tabindex="-1">' + (ganhou ? "Você ganhou o selo!" : "Quase lá!") + "</h2>" +
+      "<p>Você acertou " + a + " de " + t + " casos." +
+      (ganhou ? " Agora você sabe por qual porta entrar no SUS." : " Para ganhar o selo, acerte " + Math.ceil(t * 0.75) + " ou mais.") + "</p>" +
+      (ganhou ? "" : '<a class="botao grande" href="#casos" data-reiniciar>Tentar de novo</a>') +
+      '<a class="botao' + (ganhou ? " grande" : "") + '" href="conheca.html">Conheça o SUS</a>' +
+      '<a class="botao-texto" href="#inicio">Voltar ao menu</a></section>';
+    if (ganhou) confete(90);
+    focar();
+  }
+
+  // ---------- navegação ----------
+  function mostrar() {
+    var h = location.hash.slice(1);
+    if (h === "mitos" || h === "casos") {
+      estado = { modo: h, i: 0, acertos: 0 };
+      if (h === "mitos") mito(); else caso();
+    } else {
+      menu();
+    }
+  }
+  // "Jogar de novo" aponta para o mesmo endereço: força reiniciar.
+  main.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[data-reiniciar]");
+    if (a && a.getAttribute("href") === location.hash) { ev.preventDefault(); mostrar(); }
+  });
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+})();

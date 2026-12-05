@@ -11,6 +11,8 @@ Gera:
                         e site/template-pra-onde.html)
     site/conheca.html   "Conheça o SUS" (seções 1 a 4 da cartilha
                         e site/template-conheca.html)
+    site/teste.html     "Mito ou verdade" e "Você decide" (de conteudo/teste.md
+                        e site/template-teste.html)
 
 Não precisa instalar nada: usa só o Python padrão.
 O texto da cartilha fica SEMPRE em conteudo/cartilha.md.
@@ -396,6 +398,52 @@ def gerar_conheca(md, sumario):
         REF_ATUAL = ""
 
 
+
+# ---------- "Teste seus conhecimentos" ----------
+
+def ler_teste(md):
+    """Lê conteudo/teste.md: 'Mito ou verdade' e 'Você decide'."""
+    ref = "cartilha.html"
+    def falha(msg):
+        sys.exit(f"Erro em conteudo/teste.md: {msg}")
+    parte, atual = None, None
+    mitos, casos = [], []
+    for n, linha in enumerate(md.splitlines(), 1):
+        s = linha.strip()
+        if not s or s.startswith(">") or s.startswith("# "):
+            continue
+        if s.startswith("## "):
+            parte = "mitos" if "Mito" in s else "casos" if "decide" in s else None
+            atual = None
+            continue
+        if parte is None:
+            continue
+        if s.startswith("### "):
+            atual = {"id": s[4:].strip()}
+            (mitos if parte == "mitos" else casos).append(atual)
+            continue
+        m = re.match(r"^(Frase|Situação|Resposta|Explicação):\s*(.*)$", s)
+        if not m or atual is None:
+            falha(f"linha {n}: não entendi '{s}'")
+        campo, valor = m.group(1), m.group(2).strip()
+        if campo == "Resposta":
+            atual["resposta"] = valor.lower()
+        else:
+            atual[{"Frase": "texto", "Situação": "texto", "Explicação": "explicacao"}[campo]] = inline(valor, ref)
+    for item in mitos:
+        if item.get("resposta") not in ("mito", "verdade"):
+            falha(f"'{item['id']}': Resposta deve ser Mito ou Verdade")
+    for item in casos:
+        if item.get("resposta") not in ("ubs", "upa", "samu"):
+            falha(f"'{item['id']}': Resposta deve ser ubs, upa ou samu")
+    for item in mitos + casos:
+        if "texto" not in item or "explicacao" not in item:
+            falha(f"'{item['id']}' está sem frase/situação ou sem explicação")
+    if not mitos or not casos:
+        falha("precisa ter itens em 'Mito ou verdade' e em 'Você decide'")
+    return {"mitos": mitos, "casos": casos}
+
+
 def trocar_secoes(pagina, sumario):
     """Troca {{secao:N}} pelo id da seção cujo título começa com "N."."""
     ids = {}
@@ -434,14 +482,20 @@ def main():
         conheca = conheca.replace("{{" + chave + "}}", valor)
     (SITE / "conheca.html").write_text(trocar_secoes(conheca, sumario), encoding="utf-8")
 
+    teste_md = (RAIZ / "conteudo" / "teste.md").read_text(encoding="utf-8")
+    dados_teste = json.dumps(ler_teste(teste_md), ensure_ascii=False).replace("</", "<\\/")
+    teste = (SITE / "template-teste.html").read_text(encoding="utf-8").replace("{{teste}}", dados_teste)
+    (SITE / "teste.html").write_text(trocar_secoes(teste, sumario), encoding="utf-8")
+
     inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
 
-    revisar = len(re.findall(r"\[REVISAR", md + roteiro_md))
-    local = (md + roteiro_md).count("[TELEFONE LOCAL]")
-    print("Gerado: site/index.html, cartilha.html, pra-onde.html e conheca.html")
+    todos = md + roteiro_md + teste_md
+    revisar = len(re.findall(r"\[REVISAR", todos))
+    local = todos.count("[TELEFONE LOCAL]")
+    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html e teste.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
-    if "RASCUNHO" in md or "RASCUNHO" in roteiro_md:
+    if "RASCUNHO" in todos:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não publicar.")
 
 

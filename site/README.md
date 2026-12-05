@@ -2,7 +2,7 @@
 
 Cartilha interativa "Desmistificando o SUS", com cara de aplicativo e feita primeiro para o celular. O plano completo está em `PLANO_SITE.md`. A identidade visual segue `videos/GUIA_DE_ESTILO.md`.
 
-**Etapa atual: 3 de 6.** Prontas: identidade visual, tela inicial, "Pra onde eu vou?" e "Conheça o SUS".
+**Etapa atual: 4 de 6.** Prontas: identidade visual, tela inicial, "Pra onde eu vou?", "Conheça o SUS" e "Teste seus conhecimentos".
 
 ## Como editar o texto
 
@@ -10,6 +10,7 @@ O texto **não** é escrito aqui. Ele vem de `conteudo/`:
 
 - `conteudo/cartilha.md`: a cartilha completa.
 - `conteudo/pra-onde-eu-vou.md`: as perguntas e os resultados de "Pra onde eu vou?". O começo do arquivo explica como editar.
+- `conteudo/teste.md`: os cartões de "Mito ou verdade" e os casos de "Você decide". O começo do arquivo explica como editar.
 
 1. Edite o arquivo em `conteudo/` (pode ser pelo próprio GitHub).
 2. Faça commit na `main`. O GitHub gera e publica o site sozinho em 1 ou 2 minutos (aba **Actions**).
@@ -20,7 +21,7 @@ Para ver no seu computador antes de publicar, gere o site na raiz do repositóri
 python3 site/build.py
 ```
 
-Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite `index.html` nem `cartilha.html` à mão.** Eles são refeitos a cada geração, e a mudança se perde.
+Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os arquivos `.html` que não começam com `template-` à mão.** Eles são refeitos a cada geração, e a mudança se perde.
 
 ## O que mexe em quê
 
@@ -34,10 +35,13 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite `in
 | `site/pra-onde.js` | Mostra uma pergunta por tela e o resultado com a porta que abre |
 | `site/template-conheca.html` | "Conheça o SUS": prédio de três andares, caminho e urgência |
 | `site/conheca.js` | Abre o painel de cada andar |
+| `conteudo/teste.md` | Cartões de "Mito ou verdade" e casos de "Você decide" |
+| `site/template-teste.html` | Página do teste |
+| `site/teste.js` | Vira os cartões, confere as respostas, conta os pontos e dá o selo "Sei usar o SUS" |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
 | `site/app.js` | Interações: porta que abre ao tocar |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
-| `site/build.py` | Junta tudo e gera `index.html`, `cartilha.html` e `pra-onde.html`. Avisa se o roteiro tiver erro |
+| `site/build.py` | Junta tudo e gera `index.html`, `cartilha.html`, `pra-onde.html`, `conheca.html` e `teste.html`. Avisa se o roteiro tiver erro |
 | `.github/workflows/pages.yml` | Gera e publica no GitHub Pages a cada mudança |
 
 "Conheça o SUS" não tem arquivo próprio: ele usa as seções 1 a 4 da `cartilha.md`. Os nomes dos andares vêm da tabela da seção 1, e o texto de cada andar vem das seções 2, 3 e 4.
