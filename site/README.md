@@ -44,6 +44,7 @@ Não precisa instalar nada: o gerador usa só o Python padrão. **Não edite os 
 | `site/sw.js` e `site/manifest.webmanifest` | Deixam instalar o site como aplicativo e abrir sem internet |
 | `site/icones/` | Ícone do aplicativo |
 | `site/compartilhar.jpg` | Imagem que aparece quando alguém manda o link no WhatsApp. Para refazer: `node site/ferramentas/gerar-imagem.js` (desenho em `site/ferramentas/imagem-compartilhar.html`) |
+| `site/template-404.html` | Página de endereço errado ("Esta porta não existe"). O `build.py` gera o `404.html` |
 | `site/estilo.css` | Cores, fontes, tamanhos e animações |
 | `site/app.js` | Interações: porta que abre ao tocar, botão de acessibilidade, botões de ouvir e de compartilhar, modo sem internet e contador de visitas (GoatCounter) |
 | `site/fontes/` | Fontes Nunito e Baloo 2 (licença livre OFL), guardadas no próprio site |
@@ -91,6 +92,11 @@ O botão com o bonequinho, na barra do topo de todas as telas, abre:
 ## Funcionar sem internet
 
 Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. Se a internet demorar mais de 3 segundos, mostra a cópia guardada. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
+
+## No computador
+
+- A tela inicial fica em duas colunas: o desenho à esquerda e os botões à direita. As outras páginas continuam numa coluna de celular, que é mais fácil de ler.
+- Computador não faz ligação. Ao clicar em um botão de ligar (192 ou outro número), aparece o aviso "Ligue de um telefone para 192".
 
 ## Compartilhar
 

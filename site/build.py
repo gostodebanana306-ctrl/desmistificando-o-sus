@@ -693,10 +693,15 @@ def main():
     for nome in PAGINAS:
         meta_compartilhar(nome)
 
+    # Página de endereço errado (404). O GitHub Pages a mostra em qualquer pasta, então os links usam a base do site.
+    base = "/" + SITE_URL.split("://", 1)[1].split("/", 1)[1]
+    nao_achou = (SITE / "template-404.html").read_text(encoding="utf-8").replace("{{base}}", base)
+    (SITE / "404.html").write_text(trocar_secoes(nao_achou, sumario), encoding="utf-8")
+
     todos = md + roteiro_md + teste_md
     revisar = len(re.findall(r"\[REVISAR", todos))
     local = todos.count("[TELEFONE LOCAL]")
-    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html e sobre.html")
+    print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html, sobre.html e 404.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
     avisar_palavras([("cartilha.md", md), ("pra-onde-eu-vou.md", roteiro_md), ("teste.md", teste_md)])
     if "RASCUNHO" in todos:

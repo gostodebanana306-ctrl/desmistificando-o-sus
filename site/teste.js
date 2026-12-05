@@ -30,7 +30,12 @@
     }
   }
 
+  var primeiraTela = true;
   function focar() {
+    // A nova tela entra deslizando (menos na primeira, quando a página abre).
+    var tela = main.querySelector(".tela");
+    if (tela && !primeiraTela) tela.classList.add("entra-dir");
+    primeiraTela = false;
     window.scrollTo(0, 0);
     var t = main.querySelector("h2");
     if (t) t.focus({ preventScroll: true });

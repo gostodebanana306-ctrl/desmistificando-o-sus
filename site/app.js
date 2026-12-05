@@ -193,6 +193,29 @@
   }
 })();
 
+// ---------- No computador, "ligar" mostra o número ----------
+// Computador não faz ligação. Em vez de abrir outro programa, mostra o número para discar no telefone.
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var aviso = null, tempo = null;
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    ev.preventDefault();
+    if (!aviso) {
+      aviso = document.createElement("div");
+      aviso.className = "aviso-ligar";
+      aviso.setAttribute("role", "status");
+      document.body.appendChild(aviso);
+    }
+    var numero = a.getAttribute("href").slice(4);
+    aviso.innerHTML = "Ligue de um telefone para<strong>" + numero + "</strong>";
+    aviso.hidden = false;
+    clearTimeout(tempo);
+    tempo = setTimeout(function () { aviso.hidden = true; }, 6000);
+  });
+})();
+
 // ---------- Compartilhar ----------
 // Abre o menu de compartilhar do celular. Sem ele (computador), abre o WhatsApp.
 // Botões: <button class="compartilhar" data-texto="..." data-pagina="teste.html">.

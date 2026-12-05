@@ -173,6 +173,14 @@
   }
 
   // ---------- navegação ----------
+  // Ordem das telas, para a nova tela entrar pelo lado certo (avançar: pela direita; voltar: pela esquerda).
+  var ordemAnterior = null;
+  function ordem(h) {
+    if (h.indexOf("p-") === 0) return indice(h.slice(2)) + 1;
+    if (h.indexOf("r-") === 0) return 100;
+    return 0;
+  }
+
   function mostrar() {
     var h = decodeURIComponent(location.hash.slice(1));
     var html, porta = null;
@@ -185,6 +193,11 @@
       html = telaInicio();
     }
     main.innerHTML = html;
+    var agora = ordem(h);
+    if (ordemAnterior !== null && agora !== ordemAnterior) {
+      main.querySelector(".tela").classList.add(agora > ordemAnterior ? "entra-dir" : "entra-esq");
+    }
+    ordemAnterior = agora;
     document.body.classList.toggle("modo-samu", porta === "samu");
     window.scrollTo(0, 0);
     var titulo = main.querySelector("h2");

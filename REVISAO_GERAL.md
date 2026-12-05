@@ -76,7 +76,7 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 
 ## C. Funcionalidades novas
 
-> **Feito em 5 dez. 2026: C1, C2, C5, C6 e C12** (e C8, junto com o grupo A). Faltam C3, C4 e C11, que dependem da decisão dos autores, e C7, C9 e C10.
+> **Feito em 5 dez. 2026: C1, C2, C5, C6, C9, C10 e C12** (e C8, junto com o grupo A). Faltam C3, C4 e C11, que dependem da decisão dos autores, e C7.
 
 | # | Ideia | Para quê | Quem | Esforço |
 |---|---|---|---|---|
@@ -88,14 +88,14 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 | C6 | ✔ **"Como chegar"** no resultado UPA ou postinho: abre o mapa do celular buscando "UPA 24h perto de mim" ou "Unidade Básica de Saúde perto de mim" | a pessoa sai do resultado já com o caminho. Não inventa endereço: é uma busca no mapa | C | ● |
 | C7 | **Página "Palavras do SUS"** (glossário, item B3), com busca | consulta rápida; serve também para o impresso | C escreve a partir da cartilha, A revisa | ●● |
 | C8 | ✔ **"Atualizado em" (data)** no rodapé de todas as páginas, gerado automaticamente | material de saúde precisa mostrar se está atualizado | C | ● |
-| C9 | **Versão para computador**: hoje é uma coluna de celular no meio da tela. Em telas largas, ilustração à esquerda e botões à direita; no computador, o 192 mostra "Ligue 192 do seu telefone" em vez de tentar ligar | apresentações na banca, em eventos e em computadores das UBS | C | ●● |
-| C10 | **Página de "não encontrado" (404)** com o visual do site e o botão de voltar ao início | hoje um link errado mostra a página padrão do GitHub | C | ● |
+| C9 | ✔ **Versão para computador**: hoje é uma coluna de celular no meio da tela. Em telas largas, ilustração à esquerda e botões à direita; no computador, o 192 mostra "Ligue 192 do seu telefone" em vez de tentar ligar | apresentações na banca, em eventos e em computadores das UBS | C | ●● |
+| C10 | ✔ **Página de "não encontrado" (404)** com o visual do site e o botão de voltar ao início | hoje um link errado mostra a página padrão do GitHub | C | ● |
 | C11 | **Licença** (sugestão: Creative Commons BY-NC-SA) no "Sobre" e no impresso | secretarias e escolas podem reproduzir a cartilha sem pedir permissão | A decide, C faz | ● |
 | C12 | ✔ **Telefones locais em um só arquivo** (`conteudo/contatos.md`), usados pela cartilha, pelo site e pelo impresso | quando os autores confirmarem um número, ele muda em todos os lugares de uma vez | C | ● |
 
 ## D. Estética (para deixar ainda mais bonito)
 
-> **Feito em 5 dez. 2026: D1, D2 (nos resultados), D4, D6 e D8.** Em D1, a ambulância ficou de fora: o resultado do SAMU mostra o telefone tocando, e o foco ali é ligar. Em D2, os personagens estão nos resultados de "Pra onde eu vou?": a pessoa da tela inicial (UPA), uma pessoa idosa com bengala (postinho), uma mãe com bebê (encaminhamento) e uma pessoa em cadeira de rodas (dúvida). No teste, ainda não.
+> **Feito em 5 dez. 2026: D1, D2 (nos resultados), D4, D5, D6, D7 e D8.** D7 vale para Android; o iPhone mostra a tela branca padrão. Em D1, a ambulância ficou de fora: o resultado do SAMU mostra o telefone tocando, e o foco ali é ligar. Em D2, os personagens estão nos resultados de "Pra onde eu vou?": a pessoa da tela inicial (UPA), uma pessoa idosa com bengala (postinho), uma mãe com bebê (encaminhamento) e uma pessoa em cadeira de rodas (dúvida). No teste, ainda não.
 
 | # | Ideia | Esforço |
 |---|---|---|
@@ -103,9 +103,9 @@ São sugestões. O Claude não escreve nenhuma sem uma fonte oficial que a suste
 | D2 | ✔ **Mais personagens:** variações do bonequinho (pessoa idosa, mãe com bebê, pessoa com bengala ou cadeira de rodas) nas telas de resultado e no teste. Mostra que o SUS é para todos e conversa com o princípio da equidade da seção 1. | ●● |
 | D3 | **Tela inicial mais "app":** ilustração um pouco mais baixa e o card "Pra onde eu vou?" logo abaixo, na primeira tela. Resolve também parte do A1. | ● |
 | D4 | ✔ **Selo do teste como imagem para compartilhar** (C2): um cartão quadrado com o selo "Sei usar o SUS" e o link, no tamanho certo para os status do WhatsApp e do Instagram. | ●● |
-| D5 | **Transição entre perguntas:** a pergunta atual desliza para o lado e a próxima entra. Hoje ela só aparece. Respeita "reduzir movimento". | ● |
+| D5 | ✔ **Transição entre perguntas:** a pergunta atual desliza para o lado e a próxima entra. Hoje ela só aparece. Respeita "reduzir movimento". | ● |
 | D6 | ✔ **Ícones dos andares em "Conheça o SUS":** um ícone em cada andar (estetoscópio, lupa com exame, cama de hospital) e a setinha "›" centralizada. Hoje ela fica no canto de baixo e é pequena. | ● |
-| D7 | **Tela de abertura do aplicativo instalado:** quando a pessoa usa "Adicionar à tela inicial", abrir com o fundo azul e o logo, em vez do fundo cinza-claro de hoje. | ● |
+| D7 | ✔ **Tela de abertura do aplicativo instalado:** quando a pessoa usa "Adicionar à tela inicial", abrir com o fundo azul e o logo, em vez do fundo cinza-claro de hoje. | ● |
 | D8 | ✔ **Aspas e travessões tipográficos** em todo o texto (ver B1.6). | ● |
 
 ---

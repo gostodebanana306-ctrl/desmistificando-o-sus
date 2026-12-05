@@ -370,7 +370,10 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 /* fim */
 .fim-teste { text-align: center; }
 .fim-teste .botao, .fim-teste .botao-texto { margin-left: 0; margin-right: 0; }
-.fim-teste .botao ~ .botao { margin-top: 0.6rem; background: #fff; color: var(--azul-texto); border: 3px solid var(--azul); box-shadow: 0 4px 0 #9fbfe3; }
+.nao-achou { text-align: center; }
+.porta-fechada { display: block; width: 55%; max-width: 210px; margin: 0.4rem auto 0.8rem; }
+.nao-achou .nota-tela { margin-top: 1.2rem; }
+.nao-achou .botao ~ .botao, .fim-teste .botao ~ .botao { margin-top: 0.6rem; background: #fff; color: var(--azul-texto); border: 3px solid var(--azul); box-shadow: 0 4px 0 #9fbfe3; }
 .placar { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 130px; height: 130px; border-radius: 50%; background: var(--amarelo); margin: 0.4rem auto 0.6rem; }
 .placar strong { font-family: var(--titulo); font-size: 3.4rem; line-height: 1; color: var(--texto); }
 .placar span { font-weight: 800; color: var(--amarelo-texto); }
@@ -543,6 +546,35 @@ button.botao-texto { width: 100%; border: 0; background: none; font: inherit; fo
   pointer-events: none;
 }
 .nav-emergencia .emergencia { position: static; transform: none; pointer-events: auto; }
+
+/* ---------- troca de tela: a nova tela entra deslizando ---------- */
+.tela.entra-dir { animation: entra-dir 0.32s ease-out both; }
+.tela.entra-esq { animation: entra-esq 0.32s ease-out both; }
+@keyframes entra-dir { from { opacity: 0; transform: translateX(36px); } }
+@keyframes entra-esq { from { opacity: 0; transform: translateX(-36px); } }
+
+/* ---------- computador: no computador, o 192 mostra o número em vez de ligar ---------- */
+.aviso-ligar {
+  position: fixed; z-index: 60; left: 50%; bottom: 6.5rem; transform: translateX(-50%);
+  width: min(92vw, 26rem); padding: 1rem 1.2rem; border-radius: 20px;
+  background: var(--texto); color: #fff; text-align: center; box-shadow: var(--sombra-forte);
+  font-weight: 700; line-height: 1.35;
+}
+.aviso-ligar strong { display: block; font-family: var(--titulo); font-size: 2.6rem; line-height: 1.1; color: #FFD43B; }
+
+/* ---------- computador (tela larga): tela inicial em duas colunas ---------- */
+@media (min-width: 60rem) {
+  .app.app-inicio { max-width: 68rem; }
+  .app-inicio main {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 2rem; align-items: start; padding: 1.2rem 1.5rem 0;
+  }
+  .app-inicio .inicio-cena { grid-column: 1; grid-row: 1 / span 5; position: sticky; top: 6rem; margin: 0; }
+  .app-inicio main > :not(.inicio-cena):not(.so-leitor) { grid-column: 2; }
+  .app-inicio .inicio-texto { padding-top: 0.4rem; }
+  .app-inicio .inicio-texto h2 { font-size: 2.8rem; }
+  .app-inicio .nav-emergencia { width: 68rem; max-width: 100%; margin: 0 auto; background: none; }
+}
 
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
