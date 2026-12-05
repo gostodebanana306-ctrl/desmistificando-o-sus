@@ -65,7 +65,7 @@ Fonte: 13
 Se sim: upa
 
 ### especialista
-Pergunta: Você quer passar com um médico especialista ou fazer um exame mais complexo?
+Pergunta: Você quer passar com um médico especialista ou fazer um exame especial?
 - Por exemplo: cardiologista (coração), ortopedista (ossos), oftalmologista (olhos)
 - Ou exames como ultrassom, tomografia ou endoscopia
 Se sim: encaminhamento
@@ -144,12 +144,12 @@ Resumo: No SUS, você não marca o especialista direto. O médico do postinho av
 #### Como funciona
 - Você vai ao postinho. O médico ou enfermeiro avalia seu caso.
 - Se precisar, você recebe um encaminhamento, que explica por que você precisa do especialista. (Fonte: 8)
-- Seu pedido entra na regulação, o setor que organiza a fila. Quem está mais grave é chamado primeiro. (Fonte: 8, 10)
+- Seu pedido entra na fila da regulação. A regulação é o setor que organiza essa fila. Quem está mais grave é chamado primeiro. (Fonte: 8, 10)
 - Você é avisado da data. [REVISAR: como Vitória avisa o paciente]
 - Depois da consulta, volte ao postinho. A equipe continua cuidando de você. (Fonte: 4)
 
 #### Dica
-- Mantenha seu telefone e endereço atualizados na UBS. Assim você não perde o aviso da consulta.
+- Mudou de telefone ou de endereço? Avise o postinho. Assim você não perde o aviso da consulta.
 
 #### O que levar
 - Documento com foto, CPF e Cartão SUS, se tiver. [REVISAR]

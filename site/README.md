@@ -59,6 +59,10 @@ Nos templates, `{{secao:2}}` vira o endereço da seção `## 2. ...` da cartilha
 - Ilustração: caminho que se divide em três portas (UBS, UPA 24h, Hospital), com um bonequinho de corpo em cápsula e cabeça redonda, como nos reels. A ilustração é desenhada em SVG dentro de `template-inicio.html`.
 - Animações: o bonequinho anda, as nuvens se movem e a porta abre ao tocar. Tudo para se o celular estiver com "reduzir movimento" ligado.
 
+## Palavras difíceis
+
+Ao gerar o site, o `build.py` avisa onde aparecem as palavras listadas em `conteudo/PALAVRAS_DIFICEIS.md` (ex.: "complexo", "legível"). É só um lembrete: o site é gerado do mesmo jeito. Para incluir uma palavra, acrescente uma linha `- palavra: sugestão` nesse arquivo.
+
 ## Como o texto vira a página da cartilha
 
 O gerador entende o Markdown usado na cartilha: títulos, parágrafos, listas, tabelas, citações (`>`), **negrito** e links. Além disso:
@@ -68,19 +72,20 @@ O gerador entende o Markdown usado na cartilha: títulos, parágrafos, listas, t
 - `ligue 192`, `ligue 188` etc. viram botões que fazem a ligação no celular.
 - Em "Pra onde eu vou?", o parágrafo com uma linha que começa com `→` vira um cartão colorido: vermelho se a resposta tiver 192 ou 188, amarelo se tiver UPA, verde nos outros casos (postinho).
 - `[REVISAR: ...]` e `[TELEFONE LOCAL]` aparecem destacados, para os autores acharem fácil.
+- A nota do começo da cartilha (o bloco que começa com `STATUS: RASCUNHO`) é só para os autores: ela não aparece no site.
 
 ## Acessibilidade
 
-O botão azul com o bonequinho, no canto de baixo de todas as telas, abre:
+O botão com o bonequinho, na barra do topo de todas as telas, abre:
 
-- **Ouvir esta página**: lê o texto da tela com a voz do próprio celular.
+- **Ouvir esta página**: lê o texto da tela com a voz do próprio celular. Ela pula as fontes "(Fonte: N)" e as marcas de revisão.
 - **Tamanho do texto**: 4 tamanhos. O site lembra a escolha.
 - **Alto contraste**: preto no branco, com bordas fortes. O site lembra a escolha.
-- **Libras**: o widget oficial **VLibras** (Governo Federal) aparece no canto da tela. Ele só funciona com internet.
+- **Libras**: liga o widget oficial **VLibras** (Governo Federal). Ele fica desligado por padrão, para não gastar dados de quem não usa. Ao ligar, a página recarrega e o botão das mãos aparece no canto da tela. Precisa de internet.
 
 ## Funcionar sem internet
 
-Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
+Depois da primeira visita, o site fica guardado no celular e abre mesmo sem internet. Com internet, ele sempre busca a versão mais nova. Se a internet demorar mais de 3 segundos, mostra a cópia guardada. No celular, dá para "Adicionar à tela inicial" e usar como aplicativo. Se criar uma página nova, inclua o nome dela na lista `ARQUIVOS` do `site/sw.js`.
 
 ## Contador de visitas
 

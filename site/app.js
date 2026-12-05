@@ -56,7 +56,7 @@
   var botao = document.createElement("button");
   botao.type = "button";
   botao.className = "botao-acess";
-  botao.setAttribute("aria-label", "Acessibilidade: ouvir, tamanho do texto e contraste");
+  botao.setAttribute("aria-label", "Acessibilidade: ouvir, tamanho do texto, contraste e Libras");
   botao.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path d="M4 8.2l8 1.6 8-1.6M12 9.8v5.2l-3.2 6.2M12 15l3.2 6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var painel = document.createElement("dialog");
@@ -70,8 +70,13 @@
     '<span class="mais-menos"><button type="button" id="texto-menor" aria-label="Diminuir o texto">A−</button>' +
     '<button type="button" id="texto-maior" aria-label="Aumentar o texto">A+</button></span></div>' +
     '<button class="opcao" type="button" id="botao-contraste" aria-pressed="false"><span class="ico-op contraste" aria-hidden="true"></span><span>Alto contraste</span><span class="chave" aria-hidden="true"></span></button>' +
-    '<p class="nota-acess">Para Libras, toque no botão azul com as mãos, no canto da tela (VLibras, do Governo Federal). Ele precisa de internet.</p>';
-  app.appendChild(botao);
+    '<button class="opcao" type="button" id="botao-libras" aria-pressed="false"><span class="ico-op" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21v-5.5L5.2 11a1.6 1.6 0 0 1 2.6-1.8L10 12V4.5a1.5 1.5 0 0 1 3 0V11l.1-6a1.5 1.5 0 0 1 3 0v6.5l.2-4.2a1.5 1.5 0 0 1 3 .1L19 15c0 3-2 6-5 6z" fill="currentColor"/></svg></span><span>Libras (VLibras)<small>Tradução para Libras. Precisa de internet.</small></span><span class="chave" aria-hidden="true"></span></button>' +
+    '<p class="nota-acess" id="nota-libras" hidden>Libras ligada: toque no botão azul com as mãos, no canto da tela, e depois em um texto.</p>';
+  // O botão fica na barra do topo (não cobre o conteúdo). Nas páginas com o 192 na barra, fica antes dele.
+  var barraTopo = document.querySelector(".barra");
+  var depois = barraTopo && barraTopo.querySelector(".emergencia-barra");
+  if (barraTopo) barraTopo.insertBefore(botao, depois || null);
+  else app.appendChild(botao);
   document.body.appendChild(painel);
   aplicarTamanho();
   aplicarContraste(raiz.classList.contains("alto-contraste"));
@@ -105,7 +110,10 @@
       if (speechSynthesis.speaking) { parar(); return; }
       var aberto = document.querySelector("dialog[open]:not(.painel-acess)");
       var alvo = aberto || document.getElementById("conteudo");
+      // Não lê as fontes "(Fonte: 12)" nem as marcas de revisão: esconde por um instante só para tirar o texto.
+      raiz.classList.add("lendo");
       var texto = (alvo ? alvo.innerText : "").replace(/\s+/g, " ").trim();
+      raiz.classList.remove("lendo");
       if (!texto) return;
       // A fala corta textos longos em alguns celulares: lê em pedaços, frase por frase.
       var pedacos = texto.match(/[^.!?]+[.!?]*/g) || [texto];
@@ -126,8 +134,18 @@
     window.addEventListener("hashchange", function () { if (speechSynthesis.speaking) parar(); });
   }
 
-  // VLibras (tradução para Libras, do Governo Federal). Só carrega com internet.
-  if (navigator.onLine !== false) {
+  // VLibras (tradução para Libras, do Governo Federal): só carrega se a pessoa ligar no painel.
+  // Ao ligar ou desligar, a página recarrega: assim o VLibras carrega junto com a página,
+  // do jeito da instalação oficial. A escolha fica guardada para as próximas páginas.
+  var libras = ler("sus-libras", "0") === "1";
+  var botaoLibras = document.getElementById("botao-libras");
+  botaoLibras.setAttribute("aria-pressed", libras ? "true" : "false");
+  document.getElementById("nota-libras").hidden = !libras;
+  botaoLibras.addEventListener("click", function () {
+    guardar("sus-libras", libras ? "0" : "1");
+    location.reload();
+  });
+  if (libras && navigator.onLine !== false) {
     var vw = document.createElement("div");
     vw.setAttribute("vw", "");
     vw.className = "enabled";
@@ -135,7 +153,6 @@
     document.body.appendChild(vw);
     var sc = document.createElement("script");
     sc.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
-    sc.async = true;
     sc.onload = function () {
       try { new window.VLibras.Widget("https://vlibras.gov.br/app"); } catch (e) { /* sem Libras */ }
     };

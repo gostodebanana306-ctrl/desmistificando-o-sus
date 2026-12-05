@@ -183,6 +183,8 @@ def blocos(linhas, sumario, em_referencias=False):
             while i < n and linhas[i].strip().startswith(">"):
                 bloco.append(re.sub(r"^\s*>\s?", "", linhas[i]))
                 i += 1
+            if "STATUS: RASCUNHO" in "".join(bloco[:1]):
+                continue  # nota interna para os autores: fica só no .md (o site já mostra a faixa RASCUNHO)
             interno = blocos(bloco, [], em_referencias)
             out.append(f'<aside class="aviso" role="note">{interno}</aside>')
             continue
@@ -509,6 +511,35 @@ def ler_teste(md):
     return {"mitos": mitos, "casos": casos}
 
 
+
+# ---------- Aviso de palavras difíceis (conteudo/PALAVRAS_DIFICEIS.md) ----------
+
+def avisar_palavras(textos):
+    """Mostra onde aparecem as palavras da lista. Não impede gerar o site."""
+    lista = RAIZ / "conteudo" / "PALAVRAS_DIFICEIS.md"
+    if not lista.exists():
+        return
+    palavras = []
+    for linha in lista.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^-\s+([^:]+):\s*(.*)$", linha.strip())
+        if m:
+            palavras.append((m.group(1).strip(), m.group(2).strip()))
+    achados = []
+    for nome, texto in textos:
+        for n, linha in enumerate(texto.splitlines(), 1):
+            if re.match(r"^##\s+\d+\.\s+Refer", linha.strip()):
+                break  # as referências não contam
+            if linha.lstrip().startswith(">"):
+                continue  # notas para os autores
+            limpa = re.sub(r"\[[^\]]*\]", "", linha)
+            for palavra, sugestao in palavras:
+                if re.search(r"(?<![\wÀ-ÿ])" + re.escape(palavra), limpa, re.IGNORECASE):
+                    achados.append(f"  {nome}, linha {n}: \"{palavra}\" (sugestão: {sugestao})")
+    if achados:
+        print(f"Palavras difíceis ({len(achados)}), ver conteudo/PALAVRAS_DIFICEIS.md:")
+        print("\n".join(achados))
+
+
 def trocar_secoes(pagina, sumario):
     """Troca {{secao:N}} pelo id da seção cujo título começa com "N."."""
     ids = {}
@@ -567,6 +598,7 @@ def main():
     local = todos.count("[TELEFONE LOCAL]")
     print("Gerado: site/index.html, cartilha.html, pra-onde.html, conheca.html, teste.html, direitos.html e sobre.html")
     print(f"Seções: {len(sumario)} | [REVISAR]: {revisar} | [TELEFONE LOCAL]: {local}")
+    avisar_palavras([("cartilha.md", md), ("pra-onde-eu-vou.md", roteiro_md), ("teste.md", teste_md)])
     if "RASCUNHO" in todos:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não publicar.")
 

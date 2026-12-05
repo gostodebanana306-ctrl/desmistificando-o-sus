@@ -23,6 +23,8 @@ O site está bonito, coerente e funciona. Não achei erro grave. Os pontos mais 
 
 ## A. Correções (antes de imprimir)
 
+> **Feito em 5 dez. 2026 (A1 a A10).** O botão de acessibilidade foi para a barra do topo, o 192 da tela inicial ganhou um rodapé próprio e a ilustração ficou mais baixa. O VLibras agora liga e desliga no painel de acessibilidade. O `build.py` avisa sobre as palavras de `conteudo/PALAVRAS_DIFICEIS.md`.
+
 | # | O quê | Onde | Por que importa | Quem | Esforço |
 |---|---|---|---|---|---|
 | A1 | O botão flutuante de acessibilidade cobre conteúdo: o botão **Sim** na pergunta de AVC, o título do 1º andar em "Conheça o SUS" e parte do card principal na tela inicial. Na tela inicial, o botão "Emergência? 192" também cobre a descrição de "Pra onde eu vou?". **Proposta:** levar o botão de acessibilidade para a barra do topo, como um ícone ao lado do 192, e deixar a ilustração da tela inicial um pouco mais baixa, para o card principal aparecer inteiro na primeira tela. | todas as telas | quem usa letra grande ou tem pouca prática com celular pode tocar no botão errado | C | ●● |
