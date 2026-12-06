@@ -64,7 +64,7 @@ Uma folha **A4 deitada, frente e verso, dobrada em três** (dobra para dentro, c
 
 | Folha | Esquerda (100 mm) | Meio (100 mm) | Direita (97 mm) |
 |---|---|---|---|
-| 2 (dentro) | O que é o SUS, a escada dos três degraus e as ideias principais | O postinho: o que resolve, o que levar e o caminho até o especialista | UPA 24h (com os PA de Vitória), quem é atendido primeiro, direitos e o 136 |
+| 2 (dentro) | O que é o SUS, a escada dos três degraus, direitos e o 136 | O postinho: o que resolve, o que levar e o caminho até o especialista | UPA 24h (com os PA de Vitória), quem é atendido primeiro e os sinais de perigo na gestante e na criança |
 
 **Como imprimir:** frente e verso, **virando pela borda curta**. Dobre primeiro a parte da direita da folha 2 (a de 97 mm, a "aba") para dentro; depois dobre a capa por cima. Há marquinhas de dobra no alto e no pé da folha. Ao abrir a capa, a primeira coisa que aparece são os sinais de alerta.
 

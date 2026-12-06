@@ -10,6 +10,7 @@
 > **Como funciona:** cada `## Painel:` é uma parte do folder. A ordem dos painéis no papel está em `impresso/README.md`.
 > `{{escada}}` puxa a tabela dos três degraus da seção 1 da cartilha. `{{contato:nome}}` vem de `contatos.md`.
 > O QR code, os telefones e os créditos ficam no verso, em `impresso/template-folder.html`.
+> Os títulos (`###`) podem ser o começo de uma frase ou título da cartilha, cortado entre palavras (ex.: "Sinais de perigo").
 
 ## Painel: capa
 
@@ -51,11 +52,15 @@ O SUS organiza os serviços em níveis, do mais simples ao mais especializado. F
 
 Além disso, existe a **rede de urgência e emergência** (UPA, pronto-socorro e SAMU 192). Ela é para quando a situação não pode esperar. (Fonte: 3, 12, 13)
 
-### As ideias principais do SUS
 
-- **É para todo mundo.** Qualquer pessoa pode usar o SUS, sem pagar. Isso se chama **universalidade**. (Fonte: 3)
-- **Cuida da pessoa inteira.** O SUS cuida da saúde, previne doenças, trata e ajuda na recuperação. Isso se chama **integralidade**. (Fonte: 3)
-- **Dá mais a quem precisa mais.** As pessoas não são iguais e têm necessidades diferentes. Por isso, o SUS investe mais onde falta mais. Isso se chama **equidade**. (Fonte: 3)
+### Seus direitos no SUS
+
+- **Ser acolhido** quando chegar ao serviço, de acordo com sua necessidade, mesmo sem senha ou papelada. (Fonte: 8)
+- **Ser tratado com respeito**, sem preconceito por idade, cor, raça, religião, orientação sexual, identidade de gênero, condição social, doença ou deficiência. (Fonte: 8)
+- **Entender o que você tem.** (Fonte: 8)
+- **Ter um acompanhante** de sua escolha nas consultas e exames. (Fonte: 8, 20)
+
+Seu direito não foi respeitado? **Ligue 136, a Ouvidoria do SUS.** (Fonte: 18)
 
 ## Painel: dentro-2
 
@@ -100,11 +105,9 @@ Na UPA e no pronto-socorro, **não é por ordem de chegada**. Quem está mais gr
 
 Por isso, quem tem um caso leve pode esperar mais. **Se o seu caso não é urgente, o melhor lugar é o seu postinho.** (Fonte: 33)
 
-### Seus direitos no SUS
+### Sinais de perigo
 
-- **Ser acolhido** quando chegar ao serviço, de acordo com sua necessidade, mesmo sem senha ou papelada. (Fonte: 8)
-- **Ser tratado com respeito**, sem preconceito por idade, cor, raça, religião, orientação sexual, identidade de gênero, condição social, doença ou deficiência. (Fonte: 8)
-- **Entender o que você tem.** (Fonte: 8)
-- **Ter um acompanhante** de sua escolha nas consultas e exames. (Fonte: 8, 20)
+Não espere: procure atendimento na hora, no lugar indicado em cada item.
 
-Seu direito não foi respeitado? **Ligue 136, a Ouvidoria do SUS.** (Fonte: 18)
+- **Na gestante:** sangramento pela vagina; dor forte na barriga, ou que não passa; pressão acima de 14 por 9; febre de 37,8 °C ou mais; dor de cabeça forte; mudança na visão; inchaço que aparece de repente; o bebê mexe menos ou parou de mexer; mal-estar forte. Procure o postinho, a maternidade de referência ou um serviço de urgência, na hora. (Fonte: 25)
+- **Na criança:** dificuldade para respirar ou respiração rápida; não consegue mamar ou beber; vomita tudo; muito sonolenta ou muito molinha; convulsão; manchas vermelhas ou roxas na pele. No bebê com menos de 2 meses, também febre de 37,5 °C ou mais, ou o corpo frio. Leve a criança a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 26)

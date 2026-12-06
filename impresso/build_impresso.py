@@ -103,6 +103,14 @@ def conferir_resumo(resumo, cartilha):
         if not s or s.startswith(">") or s.startswith("# ") or s.startswith("## Painel:") or s == "{{escada}}":
             continue
         plano = _plano(s)
+        if s.startswith("### "):
+            # Título: pode ser o começo de uma frase ou título da cartilha, cortado entre palavras
+            # (ex.: "Sinais de perigo", de "Sinais de perigo na gestante, na criança e na dengue.").
+            # Nenhuma palavra nova entra.
+            if not any(f == plano or (f.startswith(plano) and f[len(plano)] in " ,:")
+                       for frases, _ in origem for f in frases):
+                erros.append(f"linha {n}: este título não é o começo de uma frase ou título da cartilha: “{plano}”")
+            continue
         permitidas = set()
         for frase in _frases(plano):
             achou = [nums for frases, nums in origem if frase in frases]

@@ -388,8 +388,11 @@ As mesmas frases mudaram no teste (`teste.md`, item "upa-rapida") e nos roteiros
 - **O que é o SUS e a escada dos três degraus** (a mesma tabela da seção 1).
 - **O postinho como porta de entrada**: o que ele resolve, o que levar e o caminho até o especialista.
 - **UPA 24h**, com os endereços dos PA de Vitória, e **quem é atendido primeiro**.
+- **Sinais de perigo na gestante e na criança** (fontes 25 e 26), inteiros, como na cartilha. Entraram a pedido dos autores, no lugar das "ideias principais do SUS".
 - **Quatro direitos** e o **136**.
-- **Ficaram só na cartilha completa:** a seção 4 (hospitais), as 12 situações da seção 6, os sinais de perigo da gestante, da criança e da dengue, e a maior parte dos direitos. O QR code leva até eles.
+- **Ficaram só na cartilha completa:** as ideias principais do SUS, a seção 4 (hospitais), as 12 situações da seção 6, os sinais de alarme da dengue e a maior parte dos direitos. O QR code leva até eles.
+
+**Títulos do folder:** podem ser o começo de uma frase ou título da cartilha, cortado entre palavras. Por exemplo, "Sinais de perigo" vem de "Sinais de perigo na gestante, na criança e na dengue". Nenhuma palavra nova entra.
 
 ## 5. O que ainda depende dos autores (deste dossiê)
 
@@ -402,4 +405,4 @@ As mesmas frases mudaram no teste (`teste.md`, item "upa-rapida") e nos roteiros
 7. Os pontos locais de Vitória que as páginas da Semus não cobrem: como a regulação avisa a data ao paciente e qual serviço atende fraturas (a página dos PA não fala de ortopedia).
 8. Revisar os 48 itens do teste (`conteudo/teste.md`), em especial o caso "pressão 15 por 9 sem sintomas → postinho".
 9. Decidir se as portarias são citadas pela versão original ou pelas Portarias de Consolidação de 2017. Sugestão: citar a original e indicar entre parênteses a consolidação onde ela está hoje, conferindo o anexo no texto oficial.
-10. Revisar a versão resumida (`conteudo/cartilha-resumida.md`): conferir se os trechos escolhidos são os mais importantes e se os sinais de perigo da gestante, da criança e da dengue devem entrar também (hoje não cabem; seria preciso tirar outra parte).
+10. Revisar a versão resumida (`conteudo/cartilha-resumida.md`): conferir se os trechos escolhidos são os mais importantes. Os sinais de alarme da dengue ficaram de fora por falta de espaço.

@@ -99,15 +99,19 @@ h3:not(:first-child) { margin-top: 3.2mm; }
 .p1 h3 { color: var(--azul-texto); }
 .p2 h3 { color: var(--verde-texto); }
 .p3 h3 { color: var(--amarelo-texto); }
-.p3 h3:last-of-type { color: var(--azul-texto); }
+.p3 h3:last-of-type { color: var(--vermelho-texto); }
+.p1 h3:last-of-type { color: var(--azul-texto); }
 .p2 > h3:first-child { font-size: 13.5pt; }
 .p2 ol, .p3 ol { padding-left: 4.5mm; }
 .p2 ul, .p3 ul { padding-left: 4mm; }
 .p2 ul li::marker { color: var(--verde); }
-.p3 ul li::marker { color: var(--azul); }
+.p1 ul li::marker { color: var(--azul); }
 .p2 ol li::marker { color: var(--verde-texto); font-weight: 800; }
-.p3 > p:last-child { background: var(--azul-claro); border-radius: 2.5mm; padding: 2mm 2.6mm; }
-.p3 strong.tel { color: var(--azul-texto); }
+.p1 > p:last-child { background: var(--azul-claro); border-radius: 2.5mm; padding: 2mm 2.6mm; }
+.p1 strong.tel { color: var(--azul-texto); }
+.p3 ul { list-style: none; padding: 0; }
+.p3 ul li { background: var(--vermelho-claro); border-left: 1.2mm solid var(--vermelho); border-radius: 2mm; padding: 1mm 2mm; margin-bottom: 1.2mm; line-height: 1.25; }
+.p3 ul li strong:first-child { color: var(--vermelho-texto); }
 
 /* a escada dos três degraus (tabela da seção 1 da cartilha) */
 .escada { list-style: none; padding: 0; margin: 2.5mm 0 3mm; display: flex; flex-direction: column-reverse; gap: 1.6mm; }
@@ -121,5 +125,3 @@ h3:not(:first-child) { margin-top: 3.2mm; }
 .escada .como { display: block; font-weight: 800; margin-top: 0.6mm; }
 .escada .como::before { content: "→ "; }
 
-.p1 ul { list-style: none; padding: 0; }
-.p1 ul li { background: var(--azul-claro); border-radius: 2.5mm; padding: 1.6mm 2.6mm; margin-bottom: 1.4mm; }
