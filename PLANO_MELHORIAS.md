@@ -322,7 +322,7 @@ O Gabriel aprovou o plano em 6 dez. 2026 e deixou a ordem e os detalhes por cont
 
 | Ponto | Situação |
 |---|---|
-| 1 | ⏳ na fila |
+| 1 | ✔ feito (v18): perguntas alinhadas a SAMU 192, Infarto, AVC (MS e diretriz Sesa-ES 2025), Caderno de Atenção Básica 28, Caderneta da Gestante 2026, Caderneta da Criança e manual da dengue 2024. Novas perguntas: gestante, criança, dengue. Teste do AVC = Escala de Cincinnati, com aviso para os outros sinais (BE-FAST). Fundamentação pergunta por pergunta em `FUNDAMENTACAO.md`. Decisões para os autores na seção 5 desse arquivo. |
 | 2 | ⏳ na fila |
 | 3 | ⏳ na fila |
 | 4 | ◐ fase 1 feita (v17): aviso "sem cadastro, fica só neste celular" na tela e no formulário. Novas funções na fase 5. |
@@ -331,7 +331,7 @@ O Gabriel aprovou o plano em 6 dez. 2026 e deixou a ordem e os detalhes por cont
 | 7 | ⏳ na fila |
 | 8 | ✔ feito (v16); aguardando teste no Android |
 | 9 | ◐ fase 1 feita (v17): a porta da UPA abre o cartão da UPA no Conheça o SUS (SAMU, UPA e pronto-socorro, texto da seção 5 da cartilha). Arte dinâmica na fase 5. |
-| 10 | ⏳ na fila |
-| 11 | ⏳ na fila |
-| 12 | ⏳ na fila |
+| 10 | ✔ feito (v18): resultado do 192 com "Ao ligar" (texto do SAMU), aplicativo 192 Fácil (ES), cuidados em acidente e horário do AVC. Novos resultados para gestante, criança e dengue, com rótulo próprio. |
+| 11 | ✔ feito (v18): exemplos da página oficial da UPA; classificação de risco (Fonte 14, 22); novo bloco "Depois da UPA, procure o seu postinho". Cores da classificação ficam pendentes (fonte 14 não pôde ser aberta). |
+| 12 | ✔ feito (v18): novo texto abaixo de "Comece pelo postinho" e bloco "Por que ir ao postinho" com 6 motivos, cada um com fonte (porta de entrada, vínculo, prevenção, atendimento no dia, encaminhamento, redução de mortes de bebês e internações evitáveis). Retirada a frase sem fonte "resolve a maior parte dos problemas". |
 | 13 | ✔ feito (v17): link na tela inicial, no Minha UBS (vazio ou preenchido), no resultado do SAMU e na cartilha; o cartão explica para que serve. |

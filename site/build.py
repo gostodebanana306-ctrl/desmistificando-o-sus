@@ -293,7 +293,7 @@ def ler_roteiro(md):
             bloco = {"titulo": inline(s[5:].strip(), ref), "itens": [], "notas": []}
             atual["blocos"].append(bloco)
             continue
-        m = re.match(r"^(Tipo|Pergunta|Curta|Fonte|Se sim|Se não|Porta|Título|Resumo|Botão):\s*(.*)$", s)
+        m = re.match(r"^(Tipo|Pergunta|Curta|Fonte|Se sim|Se não|Porta|Título|Resumo|Botão|Rótulo|Placa|Mapa):\s*(.*)$", s)
         if m and bloco is None:
             campo, valor = m.group(1), m.group(2).strip()
             if campo == "Tipo":
@@ -318,6 +318,12 @@ def ler_roteiro(md):
                 atual["resumo"] = inline(valor, ref)
             elif campo == "Botão":
                 atual["botao"] = valor
+            elif campo == "Rótulo":
+                atual["rotulo"] = valor
+            elif campo == "Placa":
+                atual["placa"] = valor
+            elif campo == "Mapa":
+                atual["mapa"] = valor.lower() not in ("não", "nao")
             continue
         item = s[2:].strip() if s.startswith("- ") else None
         destino = bloco if bloco is not None else atual

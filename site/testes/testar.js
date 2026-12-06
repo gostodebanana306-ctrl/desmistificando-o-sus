@@ -69,6 +69,7 @@ function servidor() {
   const p = await ctx.newPage();
   vigiar(p);
   const telas = PAGINAS.concat(["pra-onde.html#p-peito", "pra-onde.html#r-samu", "pra-onde.html#r-upa", "pra-onde.html#r-ubs",
+    "pra-onde.html#r-gestante", "pra-onde.html#r-crianca", "pra-onde.html#r-dengue", "pra-onde.html#avc-fim",
     "conheca.html#andar-1", "teste.html#mitos", "teste.html#casos"]);
   for (const t of telas) {
     await p.goto(BASE + t);
@@ -139,6 +140,17 @@ function servidor() {
     await p.waitForTimeout(150);
     ok((await p.textContent(".tela-resultado h2")).trim().length > 0, "resultado " + id + " abre");
   }
+  // Gestante: rótulo e placa próprios, sem o mapa da "UPA mais perto" (a Caderneta manda ao postinho, à maternidade ou à urgência).
+  await p.goto(BASE + "pra-onde.html#r-gestante");
+  await p.waitForTimeout(300);
+  const rotuloGest = (await p.textContent(".tela-resultado")).toLowerCase();
+  ok(rotuloGest.includes("atenção, gestante"), "gestante: mostra o rótulo \"Atenção, gestante\"");
+  ok((await p.$(".tela-resultado .como-chegar, .tela-resultado [data-mapa]")) === null, "gestante: não mostra o mapa da UPA");
+  // Ordem das perguntas: alerta (SAMU) antes dos grupos de risco, e estes antes da UPA.
+  const ordem = roteiro.perguntas.map((q) => q.id);
+  ok(["peito", "ar", "avc", "grave"].every((x) => ordem.indexOf(x) < ordem.indexOf("gestante"))
+    && ["gestante", "crianca", "dengue"].every((x) => ordem.indexOf(x) < ordem.indexOf("rapido")),
+    "ordem: sinais do 192 → gestante, criança, dengue → UPA");
 
   // 4. Teste
   console.log("4. Teste");

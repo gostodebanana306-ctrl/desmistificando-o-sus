@@ -31,11 +31,12 @@
       '<ellipse cx="0" cy="0" rx="15" ry="3.5" fill="#000" opacity=".12"/>' + desenho + "</g></g>";
   }
 
-  function predio(porta, id) {
+  function predio(porta, id, placaTexto) {
     var c = {
       ubs: { corpo: "#00A859", escuro: "#0a5a35", claro: "#E2F6EA", placa: "UBS", texto: "#00703b" },
       upa: { corpo: "#FFD43B", escuro: "#8a6a00", claro: "#fff6d1", placa: "UPA 24h", texto: "#fff" }
     }[porta];
+    if (placaTexto) c.placa = placaTexto;
     var telhado = porta === "ubs"
       ? '<path d="M20 70 L100 18 L180 70 Z" fill="#00843F" stroke="#00843F" stroke-width="10" stroke-linejoin="round"/>'
       : "";
@@ -154,7 +155,8 @@
     return '<section class="tela tela-pergunta alerta tela-avc">' +
       '<p class="etapa"><span class="selo-alerta">Teste rápido do AVC</span>' + ouvir() + "</p>" +
       '<h2 tabindex="-1">Nenhum dos ' + t.passos.length + " passos deu errado.</h2>" +
-      "<p>" + t.fim + "</p>" +
+      // Na tela final, só a parte que vale quando nenhum passo deu errado (a frase começa com "Se nenhum").
+      "<p>" + (t.fim.indexOf("Se nenhum") > 0 ? t.fim.slice(t.fim.indexOf("Se nenhum")) : t.fim) + "</p>" +
       (t.revisar ? '<p class="fonte-tela">' + t.revisar + "</p>" : "") +
       '<a class="botao grande" href="#p-avc">Voltar às perguntas</a>' +
       '<a class="botao ligar-avc" href="tel:192">Ligar 192</a>' +
@@ -196,7 +198,7 @@
   var ICONES_BLOCO = [
     [/levar/i, '<rect x="5" y="9" width="22" height="16" rx="3" fill="#0055A5"/><path d="M12 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#0055A5" stroke-width="2.4" fill="none"/><rect x="5" y="14" width="22" height="3" fill="#003a73"/>'],
     [/hor[aá]rio/i, '<circle cx="16" cy="16" r="11" fill="#fff" stroke="#0055A5" stroke-width="2.6"/><path d="M16 9.5V16l4.5 3" stroke="#0055A5" stroke-width="2.6" fill="none" stroke-linecap="round"/>'],
-    [/onde fica/i, '<path d="M16 4a8 8 0 0 0-8 8c0 6 8 15 8 15s8-9 8-15a8 8 0 0 0-8-8z" fill="#E63946"/><circle cx="16" cy="12" r="3" fill="#fff"/>'],
+    [/onde fica|onde ir|maternidade/i, '<path d="M16 4a8 8 0 0 0-8 8c0 6 8 15 8 15s8-9 8-15a8 8 0 0 0-8-8z" fill="#E63946"/><circle cx="16" cy="12" r="3" fill="#fff"/>'],
     [/piorar|aten[cç][aã]o/i, '<path d="M16 4 L29 27 H3 Z" fill="#FFD43B" stroke="#8a6a00" stroke-width="2" stroke-linejoin="round"/><rect x="14.6" y="12" width="2.8" height="8" rx="1.4" fill="#1a1a1a"/><circle cx="16" cy="23.3" r="1.6" fill="#1a1a1a"/>'],
     [/atendido primeiro|fila/i, '<circle cx="8" cy="11" r="3.2" fill="#E63946"/><rect x="4.8" y="15" width="6.4" height="11" rx="3.2" fill="#E63946"/><circle cx="17" cy="11" r="3.2" fill="#0055A5"/><rect x="13.8" y="15" width="6.4" height="11" rx="3.2" fill="#0055A5"/><circle cx="26" cy="11" r="3.2" fill="#8FB8E3"/><rect x="22.8" y="15" width="6.4" height="11" rx="3.2" fill="#8FB8E3"/>'],
     [/dica/i, '<path d="M16 4a8 8 0 0 0-5 14.3V22h10v-3.7A8 8 0 0 0 16 4z" fill="#FFD43B" stroke="#8a6a00" stroke-width="1.8"/><rect x="12" y="24" width="8" height="3" rx="1.5" fill="#8a6a00"/>'],
@@ -221,7 +223,7 @@
 
   function telaResultado(id) {
     var r = resultados[id];
-    var desenho = r.porta === "samu" ? telefone() : predio(r.porta, id);
+    var desenho = r.porta === "samu" ? telefone() : predio(r.porta, id, r.placa);
     var botao = r.botao
       ? '<a class="botao ligar-grande" href="tel:' + r.botao + '">Ligar ' + r.botao + " agora</a>"
       : "";
@@ -235,9 +237,9 @@
     }).join("");
     return '<section class="tela tela-resultado porta-' + r.porta + '">' +
       '<div class="topo-resultado">' + desenho +
-      '<p class="rotulo">' + (r.porta === "samu" ? "Emergência" : "Sua porta é") + "</p>" +
+      '<p class="rotulo">' + (r.rotulo || (r.porta === "samu" ? "Emergência" : "Sua porta é")) + "</p>" +
       '<h2 tabindex="-1">' + r.titulo + "</h2>" +
-      "<p>" + r.resumo + "</p>" + botao + comoChegar(r.porta) + ouvir() + "</div>" +
+      "<p>" + r.resumo + "</p>" + botao + (r.mapa === false ? "" : comoChegar(r.porta)) + ouvir() + "</div>" +
       (r.porta === "samu" ? '<p class="cartao-samu"><a href="cartao.html">Tenha o 192 e outros números sempre com você: <strong>cartão de bolso para imprimir</strong></a></p>' : "") +
       (r.porta === "ubs" ? '<div class="minha-ubs" data-minha-ubs></div>' : "") +
       suasRespostas(id) +

@@ -15,7 +15,7 @@
 ### upa-rapida
 Frase: Na UPA eu sou atendido mais rápido do que no postinho.
 Resposta: Mito
-Explicação: Na UPA, não é por ordem de chegada. Quem está mais grave é atendido primeiro. Por isso, um caso leve pode esperar muitas horas. (Fonte: 14) [REVISAR]
+Explicação: Na UPA, não é por ordem de chegada. Um profissional avalia cada pessoa, e quem está mais grave é atendido primeiro. Por isso, um caso leve pode esperar muito. (Fonte: 14, 22)
 
 ### especialista
 Frase: Para ir ao especialista, preciso passar pelo postinho.
@@ -30,7 +30,7 @@ Explicação: Antes do SUS era assim. Hoje, o SUS é para todos e é gratuito. (
 ### so-vacina
 Frase: O postinho só serve para dar vacina.
 Resposta: Mito
-Explicação: O postinho faz consultas, exames e vacinas. Ele resolve a maior parte dos problemas de saúde. (Fonte: 4)
+Explicação: O postinho faz consultas, exames e vacinas, acompanha pressão alta e diabetes, faz o pré-natal e também recebe quem chega doente, sem hora marcada. (Fonte: 4, 22, 25)
 
 ### samu-consulta
 Frase: Posso chamar o SAMU para me levar a uma consulta.
@@ -85,9 +85,9 @@ Resposta: ubs
 Explicação: O médico do postinho avalia seu caso. Se precisar, ele faz o encaminhamento para o especialista. (Fonte: 8)
 
 ### febre
-Situação: Meu filho está com febre acima de 39 °C à noite, mas está acordado e respirando bem.
+Situação: Meu filho de 3 anos está com febre acima de 39 °C à noite, mas está acordado e respirando bem.
 Resposta: upa
-Explicação: Febre alta é caso de UPA, e o postinho está fechado. Se a criança ficar muito mole, não acordar ou tiver dificuldade para respirar, ligue 192. (Fonte: 13) [REVISAR: sinais de gravidade na criança]
+Explicação: Febre acima de 39 °C é caso de UPA, e o postinho está fechado. Fique atento aos sinais de perigo: respiração rápida, não conseguir beber, vomitar tudo, ficar muito sonolenta ou molinha. Com eles, vá na hora a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 13, 26)
 
 ### braco
 Situação: Caí, meu braço está inchado e parece torto.

@@ -1,7 +1,7 @@
 # Testes no celular (roteiro rápido)
 
 > Para conferir no aparelho de verdade o que os testes automáticos não conseguem: voz, vibração, menu de compartilhar, ligar, instalar, sem internet, Libras, QR code e o contador.
-> **Tempo:** cerca de 20 minutos num Android e 8 minutos num iPhone (se tiver).
+> **Tempo:** cerca de 25 minutos num Android e 8 minutos num iPhone (se tiver).
 > Abra este arquivo no celular (pelo GitHub) e toque nos links. Cada teste diz **o que fazer** e **o que deve acontecer**.
 
 **Endereço do site:** https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/
@@ -23,16 +23,16 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 16"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
+| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 18"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
 
-## Parte 1 — Android (≈ 20 min)
+## Parte 1 — Android (≈ 25 min)
 
 ### Usar (8 min)
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 1 | Abra o [Pra onde eu vou?](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html), toque em **Começar**, responda **Não** 4 vezes e **Sim** na 5ª ("atendimento rápido"). | Resultado **"Vá a uma UPA 24h"**. A barra do topo fica **amarela**. |
-| 2 | No mesmo resultado, toque em **"Suas respostas · Mudar uma resposta"** e depois em **Mudar** na primeira pergunta. | Volta para a pergunta "dor forte no peito". |
+| 1 | Abra o [Pra onde eu vou?](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html), toque em **Começar**, responda **Não** 7 vezes e **Sim** na 8ª ("atendimento rápido"). | Resultado **"Vá a uma UPA 24h"**. A barra do topo fica **amarela**. |
+| 2 | No mesmo resultado, toque em **"Suas respostas · Mudar uma resposta"** e depois em **Mudar** na primeira pergunta. | Volta para a pergunta "dor, aperto ou peso no peito". |
 | 3 | Abra um [resultado](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#r-ubs) e toque em **Ouvir**. | Uma voz em **português** lê a tela. Tocar de novo para a voz. |
 | 4 | Toque no **bonequinho** (acessibilidade, no topo) → ligue **"Ler as perguntas sozinho"** → feche → abra o [Pra onde eu vou?](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html) e toque em **Começar**. | Cada pergunta é lida **sozinha** quando aparece. Depois, **desligue** a opção. |
 | 5 | Abra a [pergunta do AVC](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#p-avc) → **"Faça o teste rápido do AVC"** → responda **Não** 3 vezes. | Três telas (sorrir, braços, frase) e o fim "Nenhum dos 3 passos deu errado". |
@@ -41,6 +41,17 @@ Todos os outros: ok
 | 8 | Abra o [Palavras do SUS](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/palavras.html) e digite **vacina**. | Aparece **"Na cartilha"** com trechos e a palavra destacada. Tocar num trecho leva à cartilha. |
 | 9 | Abra o [teste](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/teste.html#casos) ("Você decide") e jogue até o fim, tentando acertar 6 ou mais. | O celular **vibra** a cada resposta. No fim, aparecem o **selo** e "Reveja o que você errou" (se errou algo). |
 | 10 | No fim do teste, toque em **"Compartilhar meu selo"**. | Abre o **menu de compartilhar** do celular com a imagem do selo. (Não precisa enviar.) |
+
+### Novidades da versão 18 (5 min)
+
+| # | O que fazer | O que deve acontecer |
+|---|---|---|
+| N1 | Na [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/), toque na porta da **UPA** (o prédio amarelo). | Abre o **Conheça o SUS** já no cartão **"UPA 24h"**, aberto e destacado (não mais o resultado do Pra onde eu vou?). |
+| N2 | Abra a [pergunta da gestante](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#p-gestante) e toque em **Sim**. | Resultado com o rótulo **"Atenção, gestante"**, a placa **"Saúde"** no prédio e os blocos "Onde ir", "Maternidade de referência" e "O que levar". **Não** aparece o botão "Ver no mapa o mais perto". |
+| N3 | Abra a [pergunta da criança](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#p-crianca) e toque em **Sim**. | Rótulo **"Sinal de perigo"** e o bloco "Se não conseguir ir" (ligue 192). |
+| N4 | Abra a [pergunta da dengue](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#p-dengue) e toque em **Sim**. | Rótulo **"Sinal de alarme da dengue"**. |
+| N5 | Abra o [resultado do 192](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#r-samu) e role até o fim. | Blocos "Ao ligar", "No Espírito Santo" (aplicativo 192 Fácil), "Em acidente" e "No AVC", e o link para o **cartão de bolso**. |
+| N6 | Faça o teste 5 de novo (teste do AVC, **Não** 3 vezes). | No fim aparece: "Se nenhum deu errado, mas a pessoa tem outro sinal de AVC [...] ligue 192 também". |
 
 ### Funções do celular (7 min)
 
@@ -59,7 +70,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 19 | Abra o [cartão de bolso](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/cartao.html) e toque em **"Imprimir o cartão"**. Escolha **"Salvar como PDF"** (ou imprima de verdade, se puder). | Uma folha com o cartão: telefones na frente e "Meu postinho" no verso, com o nome guardado no teste 11. |
+| 19 | Na [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/), role até o fim e toque em **"Cartão de bolso"**. No cartão, toque em **"Imprimir o cartão"**. Escolha **"Salvar como PDF"** (ou imprima de verdade, se puder). | Uma folha com o cartão: telefones na frente e "Meu postinho" no verso, com o nome guardado no teste 11. |
 | 20 | Com **outro celular**, aponte a câmera para o **QR code** do cartão (na tela do PDF ou no papel). | Abre o site. |
 | 21 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html#privacidade) → **"Ver o que foi contado nesta visita"**. | Lista nomes como `resultado/upa`, `teste/selo`, `minha-ubs/guardada`, **sem** o nome ou o telefone que você escreveu. |
 | 22 | No computador, entre no [painel do GoatCounter](https://desmistificando-sus.goatcounter.com) (pode levar alguns minutos). | Aparecem linhas começando com **`evento/`** (ex.: `evento/resultado/upa`). |

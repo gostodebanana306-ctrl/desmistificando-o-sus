@@ -1,0 +1,286 @@
+# Fundamentação para a defesa (dossiê)
+
+> **STATUS: RASCUNHO — pendente de revisão dos autores.**
+> Para cada pergunta e cada resultado do "Pra onde eu vou?", e para os sinais de alerta da cartilha (seção 5), este dossiê mostra:
+> - em quais protocolos e diretrizes oficiais o item se baseia;
+> - o trecho exato da fonte;
+> - por que foi escrito daquele jeito.
+>
+> Os números entre colchetes, como [12], são as Referências da cartilha (`conteudo/cartilha.md`, seção 8). Todos os trechos foram lidos nas fontes em 6 dez. 2026.
+> Texto para os autores e a banca, não para o público. Por isso, aqui a linguagem é técnica.
+
+## 1. Princípio do desenho: errar para o lado da segurança
+
+O "Pra onde eu vou?" não é um protocolo de classificação de risco. Ele **não substitui a avaliação** de um profissional, e o site diz isso em todo resultado. Ele é uma **ferramenta de orientação para leigos**: ajuda a escolher a porta de entrada certa (SAMU 192, serviço de urgência ou UBS).
+
+Para ser defensável, ele segue três regras tiradas dos próprios protocolos:
+
+1. **Sensibilidade primeiro nos sinais de emergência.**
+   - As quatro primeiras perguntas (vermelhas) reúnem os sinais que o Ministério da Saúde manda tratar como emergência ([12], [15], [21]).
+   - Um "sim" leva direto ao 192.
+   - Isso segue a lógica da classificação de risco: o mais grave é visto primeiro ([22], p. 18-19), e na dúvida entre dois níveis vale o mais grave.
+   - Aceita-se o **excesso de triagem** (mandar ao SAMU alguém que não precisava). Não se aceita a **falta de triagem**: mandar ao postinho quem tem sinal de emergência.
+2. **Grupos de maior risco têm perguntas próprias** (gestante, criança e dengue).
+   - Cada um tem sinais de alerta próprios, definidos em documentos oficiais específicos ([23], [24], [25], [26]).
+   - Esses sinais não aparecem nas listas gerais do SAMU.
+3. **Especificidade nas perguntas finais.**
+   - As perguntas de UPA e de UBS usam os mesmos exemplos das páginas oficiais da UPA ([13]) e da classificação da demanda espontânea na Atenção Básica ([22]).
+   - Assim, casos que podem ser vistos no postinho no mesmo dia (ex.: ardência ao urinar, tosse sem falta de ar, renovação de receita) não são mandados à urgência.
+
+**Ordem das perguntas:** emergência (SAMU) → grupos de risco (urgência agora) → urgência (UPA) → especialista → rotina (UBS). É a mesma ordem da classificação de risco: primeiro descartar o que ameaça a vida ([22], p. 19).
+
+## 2. Comparação com os protocolos de classificação de risco
+
+| Protocolo ou diretriz | O que diz | Como entrou no "Pra onde eu vou?" |
+|---|---|---|
+| Cadernos de Atenção Básica nº 28, v. 2 [22] | Classifica a demanda espontânea da UBS em **atendimento imediato** ("alto risco de vida", ex.: "dificuldade respiratória grave, convulsão, rebaixamento do nível de consciência, dor severa"), **prioritário** e **no dia** (ex.: "disúria, tosse sem sinais de risco, dor lombar leve, renovação de medicamento de uso contínuo"). | Os exemplos de "atendimento imediato" estão nas perguntas de alerta (falta de ar, convulsão, desmaio). Os de "atendimento no dia" estão na pergunta de rotina (porta: UBS). |
+| SAMU 192, Ministério da Saúde [12] | Lista "Quando chamar" e "Quando não chamar" o SAMU. | As perguntas de alerta seguem o "Quando chamar". A pergunta de UPA e a de rotina usam o "Quando não chamar" (ex.: "Corte com pouco sangramento", "Cólicas renais", "Febre prolongada"). |
+| UPA 24h, Ministério da Saúde [13] | Exemplos de quando procurar a UPA: "Febre alta, acima de 39ºC", "Fraturas e cortes com pouco sangramento", "Queda com torsão e dor intensa ou suspeita de fratura", "Cólicas renais", "Vômito constante". | Pergunta "rapido", com os mesmos exemplos. |
+| Acolhimento e classificação de risco nos serviços de urgência, MS [14] | Base da classificação de risco nas UPAs e prontos-socorros. | Usada para explicar "quem é atendido primeiro". **Não foi possível abrir o documento** (o site da BVS-MS recusa o acesso automático). Os autores devem conferir. |
+| Sistema Manchester | Protocolo de classificação de risco usado em muitas UPAs do Brasil. | **Não usado.** Os fluxogramas têm direitos autorais e são para profissionais, não para leigos. Fica como referência para a discussão do TCC. |
+
+## 3. Pergunta por pergunta
+
+### 3.1 Dor no peito (`peito`) → SAMU 192
+
+**Texto no site:** "Há dor, aperto ou peso no peito, que começou de repente?", com três itens: a dor pode ir para as costas, o rosto ou o braço; pode vir com suor frio, palidez, falta de ar ou sensação de desmaio; em idosos e em quem tem diabetes, o infarto pode aparecer só como falta de ar ou um mal-estar de repente.
+
+| Fonte | Trecho exato |
+|---|---|
+| [12] SAMU 192 | "Crises hipertensivas e dores no peito de aparecimento súbito;" "Suspeita de Infarto ou AVC" |
+| [21] Infarto, MS | "Dor ou desconforto na região peitoral, podendo irradiar para as costas, rosto, braço esquerdo e, raramente, braço direito. Essa dor costuma ser intensa e prolongada, acompanhada de sensação de peso ou aperto sobre o tórax, provocando suor frio, palidez, falta de ar e sensação de desmaio." |
+| [21] Infarto, MS | "Em idosos, o principal sintoma do infarto agudo do miocárdio pode ser a falta de ar." "Nos diabéticos e idosos, o infarto também pode ocorrer sem sinais específicos. Por isso, deve-se estar atento a qualquer mal-estar súbito." |
+| [21] Infarto, MS | "Se sentir dor no peito, suor frio, palidez e sensação de desmaio, Ligue 192 SAMU" |
+| [28] Diretriz SCA, Sesa-ES 2025 | "Atenção a apresentações atípicas (especialmente em mulheres, pessoas idosas e pessoas com diabetes): dispneia, dor epigástrica ou abdominal, dor dorsal, dor em ombros ou braços, náuseas, sudorese, tontura, fadiga, síncope, fraqueza e letargia" |
+
+**O que mudou e por quê:**
+- **Antes:** "dor **forte** no peito".
+- **Agora:** "dor, **aperto ou peso**". A palavra "forte" deixava passar o infarto que se apresenta como desconforto, peso ou aperto. Esse é o texto do Ministério [21].
+- **Novo item sobre idosos e pessoas com diabetes**, que têm apresentação atípica ([21], [28]). Isso aumenta a sensibilidade.
+
+**Ficou de fora:** a lista completa de sintomas atípicos de [28] (ex.: náuseas, fadiga). Esses sintomas, sozinhos, são muito pouco específicos para um leigo e mandariam muita gente ao SAMU sem necessidade. A frase "mal-estar de repente" vem de [21] e cobre esses casos sem listar cada sintoma.
+
+### 3.2 Falta de ar forte ou engasgo (`ar`) → SAMU 192
+
+| Fonte | Trecho exato |
+|---|---|
+| [12] SAMU 192 | "Na ocorrência de problemas cardio-respiratórios;" |
+| [29] Sesa-ES, citando o Ministério da Saúde | "Falta de ar (pessoa não consegue falar uma frase completa; ou lábios e dedos roxos);" "Engasgos (obstrui de forma que a pessoa não consiga falar; fica cianótica – cor azulada);" |
+| [22] Caderno 28 | Atendimento imediato: "dificuldade respiratória grave" |
+
+**Por quê:** "falta de ar forte" é vago para um leigo. Os dois critérios práticos de [29] (não consegue falar uma frase; lábios ou dedos roxos) deixam a pergunta mais clara e mais específica, sem perder os casos graves.
+
+### 3.3 Sinais de AVC (`avc`) → SAMU 192, com teste rápido
+
+| Fonte | Trecho exato |
+|---|---|
+| [15] AVC, MS | "Os principais sinais de alerta para qualquer tipo de AVC são: Confusão mental; Alteração da fala ou compreensão; Alteração na visão (em um ou ambos os olhos); Dor de cabeça súbita, intensa, sem causa aparente; Alteração do equilíbrio, coordenação, tontura ou alteração no andar; Fraqueza ou formigamento em um lado do corpo (rosto, braço ou perna)." |
+| [15] AVC, MS | "Caso qualquer um desses sintomas apareçam, é fundamental ligar para o Serviço de Atendimento Médico de Urgência (SAMU - 192), Bombeiros (193) ou levar a pessoa imediatamente a um hospital" |
+| [12] SAMU 192 | "Suspeita de Infarto ou AVC (alteração súbita na fala, perda de força em um lado do corpo e desvio da comissura labial são os sintomas mais comuns);" |
+| [27] Diretriz AVC, Sesa-ES 2025, p. 96 | Na Atenção Primária, o paciente com "sinais e sintomas agudos de um AVC" deve ter o SAMU acionado "imediatamente". Fala na janela de "no máximo 4 horas e 30 minutos do início dos sintoma; se os sintomas forem notados ao acordar, considerar como início o último horário em que estava acordado e assintomático." |
+
+**As 7 linhas da lista:** as 6 do Ministério [15], na mesma ordem de ideias, mais "boca torta" (desvio da comissura labial, [12]). "Confusão mental" virou "Confusão: a pessoa fica perdida ou fala coisas sem sentido", para o leigo entender.
+
+**"De repente":**
+- A pergunta diz "apareceu de repente". Isso resolve o [REVISAR] antigo.
+- O SAMU fala em "alteração súbita" [12], e a diretriz estadual, em "sinais e sintomas agudos" [27].
+- O caráter súbito é o que separa o AVC de queixas antigas (ex.: tontura de anos), o que melhora a especificidade sem perder casos.
+
+**O teste rápido do AVC (3 passos):**
+- É a **Escala de Cincinnati**, que a diretriz estadual manda aplicar "em qualquer setor onde o paciente com suspeita de AVC for avaliado" ([27], p. 51).
+- Os passos são os da diretriz:
+  - "Dê um sorriso / Veja se há desvio da boca";
+  - "Eleve os dois braços / Veja se um braço cai";
+  - "Diga uma frase: 'o céu é azul' / Veja se a fala está alterada".
+- O site usa a mesma frase, "o céu é azul". Isso resolve o [REVISAR] que pedia a fonte do teste.
+
+**Por que o teste não é o único critério (BE-FAST):**
+- Escalas de 3 itens (face, braço, fala) deixam passar parte dos AVCs, principalmente os da circulação posterior. Esses AVCs se mostram por **equilíbrio** e **visão**.
+- O estudo que criou o BE-FAST mostrou que acrescentar equilíbrio (*Balance*) e olhos (*Eyes*) ao FAST diminui os AVCs não reconhecidos: de 14% para 4,4% na amostra estudada.
+  > AROOR, S.; SINGH, R.; GOLDSTEIN, L. B. BE-FAST (Balance, Eyes, Face, Arm, Speech, Time): reducing the proportion of strokes missed using the FAST mnemonic. *Stroke*, v. 48, n. 2, p. 479-481, 2017. Disponível em: https://pubmed.ncbi.nlm.nih.gov/28082668/.
+  > [REVISAR: os autores devem ler o artigo e conferir os números antes de citar na defesa.]
+- Por isso:
+  - a **pergunta** do AVC inclui visão, equilíbrio, confusão e dor de cabeça súbita (que estão no Ministério [15]);
+  - a **tela final do teste** diz: "Se nenhum deu errado, mas a pessoa tem outro sinal de AVC, como mudança na visão, tontura, dor de cabeça muito forte ou confusão, ligue 192 também".
+- O teste ajuda quem está em dúvida, mas um teste "normal" não descarta o AVC. Isso mantém a sensibilidade.
+
+**Horário:** o resultado do SAMU pede para anotar o horário em que os sinais começaram ([15]) e, se a pessoa acordou assim, a última hora em que estava bem ([27]). Essa hora decide se dá para fazer o tratamento que desfaz o coágulo, dentro da janela de 4 h 30 min ([27]). A cartilha não cita o número de horas para o público, para ninguém achar que "ainda dá tempo" e esperar.
+
+### 3.4 Outras situações graves (`grave`) → SAMU 192
+
+| Item no site | Fonte e trecho |
+|---|---|
+| Convulsão | [12] "Crises convulsivas;" |
+| Desmaio, ou pessoa que não acorda | [22] atendimento imediato: "rebaixamento do nível de consciência"; [29] "mal súbito" |
+| Queimadura grave | [12] "Queimaduras graves;" |
+| Acidente com vítimas, afogamento, choque elétrico, desabamento, ferimento por arma | [12] "Quando houver acidentes/traumas com vítimas;" "Afogamentos;" "Choque elétrico;" "Soterramento, desabamento;" "Agressão por arma de fogo ou arma branca;" |
+| Envenenamento ou intoxicação | [12] "Intoxicação exógena e envenenamento;" |
+| Violência ou maus-tratos | [12] "Na ocorrência de maus tratos;" |
+| Parto com risco | [12] "Trabalhos de parto em que haja risco de morte da mãe ou do feto;" |
+| Tentativa de suicídio | [12] "Em tentativas de suicídio;" |
+| Sangramento forte que não para | **Sem fonte oficial encontrada.** [12] cobre de forma geral: "Outras situações consideradas de urgência ou emergência, com risco de morte". Fica marcado [REVISAR] para os autores decidirem. |
+
+### 3.5 Gestante com sinal de alerta (`gestante`) → atendimento agora
+
+**Fonte:** Caderneta Brasileira da Gestante, 2026 [25], seção 2.6, p. 28.
+- **O que fazer:** "Ao percebê-los, procure o serviço de saúde mais próximo, incluindo a UBS. Se necessário, dirija-se à sua maternidade de referência ou a um serviço de urgência mais próximo, ou acione o Samu 192. Busque atendimento imediatamente se houver:"
+- **A lista da fonte**, na íntegra:
+  - "Pressão mais alta que o habitual ou mais alta que 140 x 90 mmHg."
+  - "Sangramento vaginal."
+  - "Dor abdominal forte ou persistente."
+  - "Febre (temperatura maior ou igual a 37,8 °C)."
+  - "Dor de cabeça intensa ou que não melhora."
+  - "Alterações na visão, como visão turva, sensibilidade à luz, flashes, pontos cegos ou perda de visão."
+  - "Dor forte na região do estômago, logo abaixo da linha entre as mamas."
+  - "Dor ou ardência ao urinar."
+  - "Inchaço repentino no rosto, nas mãos ou nas pernas."
+  - "Diminuição ou ausência dos movimentos do bebê, especialmente se ficar mais de 4 horas sem se mexer após as 20 semanas de gestação."
+  - "Manchas vermelhas na pele ou vermelhidão nos olhos."
+  - "Mal-estar intenso ou sensação de que algo não está bem."
+  - "Dor forte no peito."
+  - "Falta de ar."
+  - "Convulsões."
+  - "Desmaio."
+
+**Como entrou:**
+- Os 12 primeiros itens estão na pergunta, em linguagem simples (ex.: "140 x 90 mmHg" virou "acima de 14 por 9").
+- Os 4 últimos (dor no peito, falta de ar, convulsão e desmaio) já são perguntados antes, nas perguntas de alerta, e levam ao 192. Isso é mais rigoroso que a Caderneta, o que é coerente com o princípio de sensibilidade.
+- **O resultado** não manda a uma "UPA". Ele repete a orientação da Caderneta: o postinho, a maternidade de referência ou um serviço de urgência, e o 192 se for grave. Por isso, o resultado não tem o botão "ver no mapa a UPA mais perto".
+- **"Leve a caderneta":** a Caderneta manda levá-la "Em qualquer atendimento de urgência" ([25], p. 10).
+- **Perda de líquido:** a edição de 2026 não lista perda de líquido entre os sinais de alerta da seção 2.6, por isso ela não foi incluída. [REVISAR: os autores obstetras devem avaliar se incluem.]
+
+### 3.6 Criança com sinal de perigo (`crianca`) → serviço de urgência
+
+**Fonte:** Caderneta da Criança, 6. ed., 2023 [26], "Sinais de Perigo", p. 23.
+- **"Crianças maiores de 2 meses":**
+  - "Criança com dificuldade para respirar ou com respiração rápida."
+  - "Criança com pele com pouca elasticidade."
+  - "Criança que não consegue mamar ou tomar líquidos."
+  - "Criança que vomita tudo o que come e bebe."
+  - "Criança muito sonolenta, com dificuldade para acordar."
+  - "Convulsão (tremores ou ataque) ou perda da consciência."
+  - "Criança com manchas avermelhadas ou arroxeadas na pele."
+- **"Crianças menores de 2 meses":** a mesma lista, mais:
+  - "Criança muito molinha e caidinha";
+  - "Temperatura do corpo baixa (menor ou igual a 35,5ºC)";
+  - "Febre (temperatura igual ou maior do que 37,5ºC)";
+  - "Pus saindo do ouvido";
+  - "Urina escura";
+  - "Fezes com sangue".
+- **O que fazer:** "Caso alguma criança apresente algum desses sinais de perigo e haja dificuldade para levá-la ao serviço de urgência, ligue para 192 – Serviço de Atendimento Móvel de Urgência (Samu). A ligação é gratuita."
+
+**Relação com o AIDPI:** esses sinais correspondem aos "sinais gerais de perigo" da estratégia AIDPI (Atenção Integrada às Doenças Prevalentes na Infância) do Ministério da Saúde, com OPAS e UNICEF. [REVISAR: o manual AIDPI 2017 não pôde ser aberto nesta pesquisa; os autores devem conferir a correspondência.]
+
+**Por quê:** a pergunta antiga dizia só "bebê ou criança com dificuldade para respirar, muito mole ou que não acorda", e estava marcada [REVISAR]. Agora a lista é a oficial da Caderneta. Ela também separa o bebê com menos de 2 meses, em quem **qualquer febre** é sinal de perigo. Por isso, a pergunta da criança vem **antes** da pergunta de UPA, que fala em "febre acima de 39 °C".
+
+### 3.7 Dengue com sinal de alarme (`dengue`) → serviço de urgência
+
+| Fonte | Trecho exato |
+|---|---|
+| [24] Dengue, MS (para o público) | "Sinais e sintomas de alerta para dengue grave: Dor na barriga intensa; Vômitos frequentes; Tontura ou sensação de desmaio; Dificuldade de respirar; Sangramento no nariz, gengivas e fezes; Cansaço e/ou irritabilidade." |
+| [24] | "Com o declínio da febre (entre 3° e o 7° dia do início da doença)", os "sinais de alarme podem estar presentes e marcar o início da piora". |
+| [24] | "Não se automedicar e procurar imediatamente o serviço de urgência em caso de sangramentos ou surgimento de pelo menos um sinal de alarme" |
+| [23] Manual de manejo clínico, 6. ed., 2024, Quadro 1 | "Dor abdominal intensa (referida ou à palpação) e contínua. Vômitos persistentes. Acúmulo de líquidos (ascite, derrame pleural, derrame pericárdico). Hipotensão postural ou lipotimia. Hepatomegalia >2 cm abaixo do rebordo costal. Sangramento de mucosa. Letargia e/ou irritabilidade." |
+
+**Por quê:**
+- A dengue é endêmica no Espírito Santo, e a piora costuma vir **quando a febre baixa**, quando a pessoa acha que melhorou. Essa pergunta não existia.
+- A lista do site é a versão para leigos do próprio Ministério [24]. Ela corresponde ao Quadro 1 do manual técnico [23], menos os sinais que só o profissional detecta (ascite, hepatomegalia).
+
+### 3.8 Atendimento rápido (`rapido`) → UPA 24h
+
+**Fonte:** [13] UPA 24h. Exemplos da página: "Febre alta, acima de 39ºC; Fraturas e cortes com pouco sangramento; [...] Queda com torsão e dor intensa ou suspeita de fratura; Cólicas renais; [...] Vômito constante."
+
+**A divergência UPA × SAMU:**
+- A mesma página da UPA também lista "Infarto e derrame", "Falta de ar intensa", "Crises Convulsivas" e "Dores fortes no peito".
+- Esses casos **não** levam à UPA no site. Eles são perguntados antes e levam ao 192, porque:
+  - a página do SAMU os lista em "quando chamar" [12];
+  - a página do infarto manda "Ligue 192" [21];
+  - a página do AVC manda ligar 192 ou 193, ou ir ao hospital [15];
+  - a diretriz estadual de AVC manda acionar o SAMU "imediatamente", mesmo quando o paciente já está na UBS [27].
+- Com o SAMU, o atendimento começa no caminho e a pessoa vai ao hospital certo (ex.: centro de AVC), sem passar por uma porta intermediária.
+- [REVISAR: decisão a confirmar pelos autores.]
+
+**Coerência com o SAMU:** os exemplos de UPA são, quase todos, os que a página do SAMU lista em "Quando não chamar": "Corte com pouco sangramento", "Entorses", "Cólicas renais", "Vômito e diarreia". O próprio SAMU diz que nesses casos "o paciente poderá ser encaminhado ao posto de saúde ou então as Unidades de Pronto Atendimento (UPAs) mais próximas" [12].
+
+### 3.9 Especialista ou exame especial (`especialista`) → postinho (encaminhamento)
+
+**Fonte:** [8] Carta dos Direitos e Deveres da Pessoa Usuária da Saúde (Resolução CNS nº 553/2017), Primeira diretriz:
+- "§1º O acesso se dará preferencialmente nos serviços de Atenção Básica."
+- "§4º O encaminhamento às especialidades e aos hospitais, pela Atenção Básica, será [...]"
+
+[REVISAR: os autores devem copiar o §4º completo da Resolução.]
+
+### 3.10 Rotina e casos que podem ser vistos no postinho (`rotina`) → UBS
+
+| Item | Fonte |
+|---|---|
+| Vacina | [4] "Consultas, exames, vacinas [...] são disponibilizados aos usuários nas USF"; [7] |
+| Pré-natal | [25] "O pré-natal é realizado, preferencialmente, na Atenção Primária à Saúde (APS)." (p. 33) |
+| Pressão alta ou diabetes | [3], [6] |
+| Renovar receita | [22] atendimento no dia: "renovação de medicamento de uso contínuo" |
+| Sintoma leve | [12] "Quando não chamar": "Febre prolongada", "Vômito e diarreia"; [22] atendimento prioritário: "febre sem complicação" |
+| Problema que não é urgente (ardência ao urinar, tosse sem falta de ar, dor leve nas costas) | [22] atendimento no dia: "disúria, tosse sem sinais de risco, dor lombar leve" |
+
+**Por quê:** esse item é **novo**. Ele mostra que o postinho também cuida de **queixas agudas leves no mesmo dia**, e não só de rotina. É o que o Caderno 28 [22] chama de acolhimento à demanda espontânea. Isso melhora a especificidade: essas pessoas não precisam ir à UPA.
+
+**Se a resposta for "não" a todas:** resultado "Comece pelo postinho", porque a Atenção Básica é a porta de entrada preferencial ([4], [8]).
+
+## 4. Resultados (as portas)
+
+### 4.1 Ligue 192 agora (SAMU)
+
+| Frase no site | Fonte |
+|---|---|
+| Grátis, 24 horas, médico ao telefone | [12] "A ligação é gratuita, para telefones fixo e móvel"; "Ligue para o 192 e siga as orientações do Médico Regulador." |
+| "Conte o que aconteceu e diga onde você está. A equipe vai fazer perguntas sobre a pessoa e o lugar." | [12] os técnicos "coletam as primeiras informações sobre as vítimas e sua localização"; [29] o atendente registra "o motivo do chamado" e "confirma endereço" |
+| Aplicativo 192 Fácil (Espírito Santo) | [29] "captura automática das coordenadas de geolocalização (GPS)"; "compatível com os principais sistemas operacionais do mercado, Android e iOS. Está disponível para download gratuito" |
+| Em acidente: vítimas, água, capacete, sinalizar a rua | [12] "verifique a quantidade de vítimas, o estado de consciência delas e se alguma delas está presa ás ferragens"; "Não dê água aos acidentados"; "Em caso de acidente com motos: não toque nas vítimas, não retire o capacete"; "Sinalize as vias com galhos de arvore e triângulo de sinalização" |
+| AVC: anotar o horário; ao acordar, a última hora em que estava bem | [15], [27] (ver 3.3) |
+
+**Mudança:** o antigo "Ao ligar, diga: [...] um telefone de contato" estava marcado [REVISAR] e não tinha fonte. Agora o texto segue o que a página do SAMU descreve.
+
+### 4.2 Vá a uma UPA 24h
+
+| Frase no site | Fonte |
+|---|---|
+| Atendimento rápido, 24 horas, todos os dias | [13] "A UPA 24h opera ininterruptamente, 24 horas por dia, todos os dias da semana" |
+| Primeiro atendimento e encaminhamento ao hospital | [13] "encaminhando os pacientes para internação em hospitais de retaguarda" |
+| Quem é atendido primeiro: classificação de risco | [14] (não conferido); [22] "A exemplo do que é feito nos protocolos de classificação de risco utilizados nos serviços de urgência" (p. 19); a classificação "Influencia na ordem de atendimento" |
+| **Novo:** "Depois da UPA, procure o seu postinho" | [4] a APS é o "centro de comunicação com toda a Rede de Atenção dos SUS" e se orienta pela "continuidade do cuidado"; [5] ESF: "continuidade do cuidado" |
+
+**Pendência:** as cores da classificação de risco (vermelho, amarelo, verde, azul) não foram explicadas no site. O documento de referência [14] não pôde ser aberto, e os protocolos estaduais e municipais divergem (4 ou 5 cores, tempos diferentes). [REVISAR]
+
+### 4.3 Vá ao postinho (UBS): valorização da Atenção Primária sem exagero
+
+Cada frase do bloco "Por que ir ao postinho" tem fonte:
+
+| Frase | Fonte e trecho |
+|---|---|
+| "O postinho é a principal porta de entrada do SUS." | [4] "Trata-se da principal porta de entrada do Sistema Único de Saúde (SUS)" |
+| "Fica perto de casa e é grátis." | [4] "ocorrendo no local mais próximo da vida das pessoas"; [3] SUS gratuito |
+| "A equipe conhece você e sua família e acompanha a sua saúde ao longo do tempo." | [5] "O modelo da ESF busca fortalecer a proximidade e o vínculo entre a unidade de saúde, os usuários e suas famílias, facilitando o acesso, a corresponsabilização e a continuidade do cuidado." |
+| "Cuida antes de você ficar doente: vacinas, pré-natal e exames de rotina." | [4] "promoção e a proteção da saúde, a prevenção de agravos"; [7]; [25] |
+| "Também recebe quem chega sem hora marcada, quando fica doente, e vê o que é mais urgente." | [22] acolhimento à demanda espontânea e classificação em atendimento imediato, prioritário ou no dia |
+| "Se você precisar, é o postinho que encaminha para o especialista." | [8] |
+| "O trabalho das equipes de Saúde da Família ajudou a diminuir as mortes de bebês e as internações que dava para evitar." | [5] "reduções marcantes nas taxas de mortalidade infantil e na mortalidade adulta por condições sensíveis à Atenção Primária"; "promove a redução de hospitalizações evitáveis" |
+
+**Frase retirada:** "O postinho resolve a maior parte dos problemas de saúde (Fonte: 4)".
+- A página [4] **não diz isso**. Ela diz que a APS é a principal porta de entrada e "funciona como um filtro".
+- Números como "80%" ou "85%" circulam em textos secundários (Conass, OPAS, Starfield), mas não foram achados em documento oficial do Ministério nesta pesquisa.
+- A frase foi trocada por "Muitos problemas de saúde podem ser cuidados no postinho", que é verdadeira.
+- [REVISAR: se os autores quiserem um número, citar a fonte primária. A PNAB (Portaria 2.436/2017, Anexo, diretriz "Resolutividade") não pôde ser aberta nesta pesquisa.]
+
+### 4.4 Comece pelo postinho (encaminhamento e dúvida)
+
+- **Fonte:** [8] Primeira diretriz, §1º: "O acesso se dará preferencialmente nos serviços de Atenção Básica."
+- **Novo bloco "Por que começar pelo postinho":** muitas vezes o postinho já cuida do problema ali mesmo ([4] "filtro"; [22]); assim, quem está mais grave é atendido antes ([8]).
+
+## 5. O que ainda depende dos autores (deste dossiê)
+
+1. Confirmar a decisão UPA × SAMU para infarto, AVC, falta de ar e convulsão (3.8).
+2. Fonte para "sangramento forte que não para" (3.4).
+3. Avaliar a inclusão de "perda de líquido" na gestante (3.5).
+4. Conferir o manual AIDPI 2017 (3.6) e o documento de classificação de risco de 2009 [14] (4.2).
+5. Ler o artigo do BE-FAST antes de citar os números (3.3).
+6. Copiar o §4º da Primeira diretriz da Resolução CNS 553/2017 (3.9).
+7. Os pontos locais de Vitória: horário das UBS, território, como a regulação avisa o paciente e quais documentos levar.

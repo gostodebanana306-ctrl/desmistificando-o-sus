@@ -61,7 +61,7 @@ A equipe costuma ter médico, enfermeiro, técnico de enfermagem e agentes comun
 
 ### O que o postinho resolve
 
-A maior parte dos problemas de saúde pode ser resolvida no postinho. Veja exemplos:
+Muitos problemas de saúde podem ser cuidados no postinho. Veja exemplos:
 
 - **Consultas, exames e vacinas.** (Fonte: 4)
 - **Vacinas** para gestantes, crianças, adolescentes, adultos e idosos. (Fonte: 7)
@@ -155,8 +155,9 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 - É a ambulância do SUS. **Ligue 192.** A ligação é grátis, de telefone fixo ou celular. (Fonte: 12)
 - Funciona **24 horas por dia, 7 dias por semana**. (Fonte: 12)
 - Um médico atende pelo telefone. Ele orienta você e, se for preciso, manda a ambulância. (Fonte: 12)
-- Ao ligar, diga: o que aconteceu, o endereço com um ponto de referência e um telefone de contato. [REVISAR]
-- Em acidente, conte quantas vítimas há, se estão acordadas e se alguém está preso nas ferragens. **Não dê água** ao acidentado. Em acidente de moto, **não tire o capacete**. (Fonte: 12)
+- Ao ligar, conte o que aconteceu e diga onde você está. A equipe vai fazer perguntas sobre a pessoa e o lugar. Siga as orientações do médico do SAMU. (Fonte: 12)
+- No Espírito Santo, também dá para chamar o SAMU pelo aplicativo **192 Fácil**, que manda a sua localização pelo GPS. É grátis, para Android e iPhone. (Fonte: 29)
+- Em acidente, conte quantas vítimas há, se estão acordadas e se alguém está preso nas ferragens. **Não dê água** ao acidentado. Em acidente de moto, **não toque na vítima e não tire o capacete**. Sinalize a rua com galhos ou com o triângulo do carro. (Fonte: 12)
 - **Não ligue para o SAMU** nestes casos: febre que dura dias, dor antiga, vômito e diarreia, dor de dente, corte com pouco sangue ou torção. Também não ligue para levar alguém a consulta ou exame. Nesses casos, procure o postinho ou a UPA. (Fonte: 12)
 
 **UPA 24h**
@@ -183,39 +184,45 @@ Por isso, um caso leve pode esperar muitas horas. **Se o seu caso é leve, o pos
 
 Não espere se você ou alguém perto tiver:
 
-- **Dor no peito forte, que começa de repente.** (Fonte: 12)
-- **Falta de ar forte.** (Fonte: 12, 13)
-- **Sinais de AVC (derrame)**, que começam de repente: (Fonte: 12, 15) [REVISAR: conferir na fonte 15 se "de repente" vale para todos os sinais; antes valia só para a dor de cabeça]
+- **Dor, aperto ou peso no peito, que começou de repente.** A dor pode ir para as costas, o rosto ou o braço, e pode vir com suor frio, palidez, falta de ar ou sensação de desmaio. Em idosos e em quem tem diabetes, o infarto pode aparecer só como falta de ar ou um mal-estar de repente. (Fonte: 12, 21, 28)
+- **Falta de ar forte**: a pessoa não consegue falar uma frase inteira, ou os lábios e as pontas dos dedos ficam roxos. **Engasgo** em que a pessoa não consegue falar. (Fonte: 12, 29)
+- **Sinais de AVC (derrame)**, que aparecem de repente: (Fonte: 12, 15, 27)
   - boca torta;
-  - fraqueza ou formigamento de um lado do corpo;
+  - fraqueza ou formigamento de um lado do corpo (rosto, braço ou perna);
   - fala enrolada ou dificuldade de entender;
-  - mudança na visão;
-  - tontura ou falta de equilíbrio;
-  - confusão;
-  - dor de cabeça forte.
+  - mudança na visão, em um olho ou nos dois;
+  - tontura, falta de equilíbrio ou dificuldade para andar;
+  - confusão: a pessoa fica perdida ou fala coisas sem sentido;
+  - dor de cabeça muito forte, sem motivo.
 - **Convulsão**, que é quando a pessoa se debate sem controle. (Fonte: 12)
-- **Desmaio**, ou pessoa que não acorda. [REVISAR]
+- **Desmaio**, ou pessoa que não acorda. (Fonte: 22)
 - **Queimadura grave.** (Fonte: 12)
 - **Acidente com vítimas**, afogamento, choque elétrico, desabamento ou ferimento por arma. (Fonte: 12)
 - **Envenenamento** ou intoxicação. (Fonte: 12)
+- **Violência ou maus-tratos.** (Fonte: 12)
 - **Parto com risco** para a mãe ou o bebê. (Fonte: 12)
 - **Tentativa de suicídio.** (Fonte: 12)
-- **Sangramento que não para.** [REVISAR]
-- **Bebê ou criança** com dificuldade para respirar, muito mole ou que não acorda. [REVISAR]
+- **Sangramento forte que não para.** [REVISAR: não achamos este item nas páginas do Ministério da Saúde. Os autores devem indicar a fonte ou retirá-lo.]
 
-[REVISAR: a página da UPA 24h (Fonte: 13) também cita infarto, derrame e dor forte no peito como casos de UPA. Já as páginas do SAMU e do AVC (Fonte: 12, 15) dizem para ligar 192. Este rascunho segue o SAMU. Os autores devem decidir.]
+**Por que a UPA não aparece aqui?** A página da UPA 24h (Fonte: 13) também cita infarto, derrame e dor forte no peito. Mas as páginas do SAMU, do infarto e do AVC (Fonte: 12, 15, 21) mandam ligar 192, e a diretriz de AVC do Espírito Santo também (Fonte: 27). Por isso, nesses casos, a cartilha orienta a ligar 192: o SAMU começa o atendimento no caminho e leva a pessoa ao hospital certo. [REVISAR: decisão a confirmar pelos autores]
 
-**No AVC, cada minuto conta.** Quanto mais rápido o atendimento, maior a chance de recuperação. Ligue 192 (SAMU) ou 193 (Bombeiros), ou leve a pessoa a um hospital na hora. Anote o horário em que os sinais começaram. (Fonte: 15)
+**Sinais de perigo que pedem atendimento de urgência agora** (o SAMU 192 é para quando não der para ir ou for grave):
 
-**Teste rápido do AVC.** Peça para a pessoa:
+- **Na gestante:** sangramento pela vagina; dor forte na barriga, ou que não passa; pressão acima de 14 por 9; febre de 37,8 °C ou mais; dor de cabeça forte; mudança na visão; inchaço que aparece de repente; o bebê mexe menos ou parou de mexer; mal-estar forte. Procure o postinho, a maternidade de referência ou um serviço de urgência, na hora. (Fonte: 25)
+- **Na criança:** dificuldade para respirar ou respiração rápida; não consegue mamar ou beber; vomita tudo; muito sonolenta ou muito molinha; convulsão; manchas vermelhas ou roxas na pele. No bebê com menos de 2 meses, também febre de 37,5 °C ou mais, ou o corpo frio. Leve a criança a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 26)
+- **Na dengue:** dor forte na barriga; vômitos frequentes; tontura ou desmaio; dificuldade para respirar; sangramento no nariz, na gengiva ou nas fezes; muito cansaço ou irritação. Esses sinais costumam aparecer quando a febre baixa, entre o 3º e o 7º dia. Procure um serviço de urgência na hora e não tome remédio por conta própria. (Fonte: 23, 24)
+
+**No AVC, cada minuto conta.** Quanto mais rápido o atendimento, maior a chance de recuperação. Ligue 192 (SAMU) ou 193 (Bombeiros), ou leve a pessoa a um hospital na hora. Anote o horário em que os sinais começaram. Se a pessoa acordou com os sinais, anote a última hora em que ela estava bem. (Fonte: 15, 27)
+
+**Teste rápido do AVC.** Peça para a pessoa: (Fonte: 27)
 
 1. **Sorrir.** A boca ficou torta?
 2. **Levantar os dois braços.** Um braço caiu ou ficou fraco?
-3. **Repetir uma frase simples.** A fala saiu enrolada ou estranha?
+3. **Falar uma frase simples, como "o céu é azul".** A fala saiu enrolada ou estranha?
 
-Se algum desses der errado, **ligue 192 na hora**.
+Se algum desses der errado, **ligue 192 na hora**. Se nenhum deu errado, mas a pessoa tem outro sinal de AVC, como mudança na visão, tontura, dor de cabeça muito forte ou confusão, **ligue 192 também**. (Fonte: 15, 27)
 
-[REVISAR: o teste em 3 passos não aparece nas páginas do Ministério da Saúde. Ele usa os três sinais que a página do SAMU cita (Fonte: 12). Os autores devem indicar a fonte do teste ou retirá-lo.]
+Este teste é a Escala de Cincinnati, usada pela Secretaria da Saúde do Espírito Santo para reconhecer o AVC. (Fonte: 27)
 
 ### Outros números úteis
 
@@ -369,3 +376,21 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 19. BRASIL. Ministério da Saúde. **Portaria nº 1.820, de 13 de agosto de 2009.** Dispõe sobre os direitos e deveres dos usuários da saúde. Brasília: Ministério da Saúde, 2009. **Não conferido.** Esta carta foi atualizada pela Resolução CNS nº 553/2017 (referência 8), que é a versão usada neste texto.
 
 20. BRASIL. **Lei nº 11.108, de 7 de abril de 2005.** Garante às parturientes o direito à presença de acompanhante durante o trabalho de parto, parto e pós-parto imediato, no âmbito do SUS. Brasília: Presidência da República, 2005. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11108.htm. ✔ conferido em 5 dez. 2026. [REVISAR: o Art. 19-J da Lei 8.080, que esta lei criou, foi alterado pela Lei nº 14.737/2023, que trata do direito da mulher a acompanhante em consultas, exames e procedimentos. Os autores devem ler o texto atual do Art. 19-J e ver se a frase sobre acompanhante na seção 7 precisa mudar.]
+
+21. BRASIL. Ministério da Saúde. **Infarto.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto. Acesso em: 6 dez. 2026. ✔
+
+22. BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. **Acolhimento à demanda espontânea: queixas mais comuns na Atenção Básica.** 1. ed., 1. reimp. Brasília: Ministério da Saúde, 2013. 290 p. (Cadernos de Atenção Básica, n. 28, v. 2). ISBN 978-85-334-1973-5. Cópia consultada em: https://sites.usp.br/guiacseb/wp-content/uploads/sites/943/2023/02/caderno28.pdf. ✔ conferido em 6 dez. 2026 (classificação geral dos casos de demanda espontânea na Atenção Básica, p. 18-19).
+
+23. BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde e Ambiente. **Dengue: diagnóstico e manejo clínico: adulto e criança.** 6. ed. Brasília: Ministério da Saúde, 2024. 81 p. ISBN 978-65-5993-577-2. Disponível em: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca. ✔ conferido em 6 dez. 2026 (Quadro 1, sinais de alarme da dengue).
+
+24. BRASIL. Ministério da Saúde. **Dengue.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue. Acesso em: 6 dez. 2026. ✔
+
+25. BRASIL. Ministério da Saúde. Secretaria de Atenção Primária à Saúde. **Caderneta brasileira da gestante.** Brasília: Ministério da Saúde, 2026. 108 p. ISBN 978-85-334-2907-9. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-gestante.pdf. ✔ conferido em 6 dez. 2026 (2.6 Sinais de alerta na gestação, p. 28; quando levar a caderneta, p. 10; pré-natal, p. 33).
+
+26. BRASIL. Ministério da Saúde. Secretaria de Atenção Primária à Saúde. **Caderneta da criança: menina.** 6. ed. Brasília: Ministério da Saúde, 2023. Cópia consultada em: https://tedi.medicina.ufmg.br/wp-content/uploads/2024/02/caderneta_crianca_menina_6ed.pdf. ✔ conferido em 6 dez. 2026 (Sinais de perigo, p. 23; "Leve sempre a Caderneta da Criança", p. 4).
+
+27. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **Diretriz assistencial multidisciplinar de abordagem ao paciente com acidente vascular cerebral.** Versão 2025. Vitória: Sesa, 2025. Disponível em: https://saude.es.gov.br/Media/sesa/Protocolo/DIRETRIZ%20ESTADUAL%20DO%20ACIDENTE%20VASCULAR%20CEREBRAL%20-%20AVC%202025.pdf. ✔ conferido em 6 dez. 2026 (Escala de Cincinnati, p. 51; AVC na Atenção Primária, p. 96).
+
+28. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **Diretriz assistencial multidisciplinar de abordagem ao paciente com síndrome coronariana aguda.** Versão 2025. Vitória: Sesa, 2025. Disponível em: https://saude.es.gov.br/Media/sesa/Protocolo/Diretriz%20Estadual%20de%20S%C3%ADndromes%20Coronarianas%20Agudas%20%E2%80%93%202025.pdf. ✔ conferido em 6 dez. 2026 (apresentações atípicas em mulheres, idosos e pessoas com diabetes).
+
+29. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **Governo lança aplicativo "192 Fácil" e moderniza acionamento do SAMU 192.** Vitória: Governo do Estado do Espírito Santo, 6 mar. 2026. Disponível em: https://www.es.gov.br/Noticia/governo-lanca-aplicativo-192-facil-e-moderniza-acionamento-do-samu-192. Acesso em: 6 dez. 2026. ✔
