@@ -305,6 +305,21 @@ function servidor() {
   await p.goto(BASE);
   const portas = await p.$$eval("a.porta", (as) => as.map((a) => a.getAttribute("href")));
   ok(portas.every((h) => h.startsWith("conheca.html#")), "as 3 portas levam ao Conheça o SUS (" + portas.join(", ") + ")");
+  const ceu = {};
+  for (const h of [10, 18, 22, 3]) {
+    await p.goto(BASE + "index.html?hora=" + h);
+    ceu[h] = await p.$eval(".inicio-cena", (c) => ["dia", "tarde", "noite"].find((k) => c.classList.contains(k)));
+  }
+  ok(ceu[10] === "dia" && ceu[18] === "tarde" && ceu[22] === "noite" && ceu[3] === "noite", "o céu da tela inicial segue a hora (" + JSON.stringify(ceu) + ")");
+  ok(await p.$eval('.porta[data-porta="2"] .janela-acesa', (g) => getComputedStyle(g).fill === "rgb(255, 229, 138)"), "à noite, a UPA 24h fica com as janelas acesas");
+  await Promise.all([p.waitForURL(/conheca\.html#andar-1$/), p.click('a.porta[data-porta="1"]')]);
+  ok(true, "tocar no postinho leva ao 1º andar do Conheça o SUS");
+  await p.goto(BASE);
+  await p.click('a.porta[data-porta="3"]');
+  await p.waitForTimeout(150);
+  ok(await p.$eval(".inicio-cena", (c) => c.classList.contains("indo-3")), "ao tocar numa porta, o bonequinho anda até ela");
+  await p.waitForURL(/conheca\.html#andar-3$/);
+  await p.goto(BASE);
   await Promise.all([p.waitForURL(/conheca\.html#servico-upa$/), p.click('a.porta[href="conheca.html#servico-upa"]')]);
   await p.waitForSelector("#servico-upa[open]");
   ok(await p.$eval("#servico-upa", (d) => d.open), "a porta da UPA abre o cartão da UPA");

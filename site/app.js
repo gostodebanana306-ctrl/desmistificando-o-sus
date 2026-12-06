@@ -2,14 +2,26 @@
 (function () {
   var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Portas: ao tocar, a porta abre e depois a página segue o link.
+  // Tela inicial: o céu segue a hora do celular (dia, fim de tarde ou noite).
+  // À noite, a UPA 24h e o hospital ficam acesos. Para testar: index.html?hora=21
+  var cena = document.querySelector(".inicio-cena");
+  if (cena) {
+    var hora = parseInt(new URLSearchParams(location.search).get("hora"), 10);
+    if (isNaN(hora) || hora < 0 || hora > 23) hora = new Date().getHours();
+    cena.classList.add(hora >= 19 || hora < 6 ? "noite" : hora >= 17 ? "tarde" : "dia");
+  }
+
+  // Portas: ao tocar, o bonequinho anda até a porta, ela abre e depois a página segue o link.
   document.querySelectorAll(".porta").forEach(function (porta) {
     porta.addEventListener("click", function (ev) {
       if (semMovimento || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
       ev.preventDefault();
       var destino = porta.getAttribute("href");
+      var n = porta.getAttribute("data-porta");
+      var naCena = cena && n && cena.contains(porta);
+      if (naCena) cena.classList.add("indo", "indo-" + n);
       porta.classList.add("aberta");
-      setTimeout(function () { window.location.href = destino; }, 480);
+      setTimeout(function () { window.location.href = destino; }, naCena ? 720 : 480);
     });
   });
 
@@ -24,6 +36,7 @@
   // Ao voltar para a página (botão Voltar), as portas aparecem fechadas de novo.
   window.addEventListener("pageshow", function () {
     document.querySelectorAll(".porta.aberta").forEach(function (p) { p.classList.remove("aberta"); });
+    if (cena) cena.classList.remove("indo", "indo-1", "indo-2", "indo-3");
   });
 })();
 
