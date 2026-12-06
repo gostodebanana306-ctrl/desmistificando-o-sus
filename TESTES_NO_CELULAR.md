@@ -23,7 +23,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 27"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
+| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 28"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
 
 ## Parte 1 — Android (≈ 25 min)
 
@@ -85,7 +85,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 19 | Na [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/), role até o fim e toque em **"Cartão de bolso"**. No cartão, toque em **"Imprimir o cartão"**. Escolha **"Salvar como PDF"** (ou imprima de verdade, se puder). | Uma folha com o cartão: telefones na frente e "Meu postinho" no verso, com o nome guardado no teste 11. |
+| 19 | Na [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/), no cartão **Minha UBS**, toque em **"Imprimir meu cartão de bolso"**. No cartão, toque em **"Imprimir o cartão"**. Escolha **"Salvar como PDF"** (ou imprima de verdade, se puder). | Uma folha com o cartão: telefones na frente e "Meu postinho" no verso, com o nome guardado no teste 11. |
 | 20 | Com **outro celular**, aponte a câmera para o **QR code** do cartão (na tela do PDF ou no papel). | Abre o site. |
 | 21 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html#privacidade) → **"Ver o que foi contado nesta visita"**. | Lista nomes como `resultado/upa`, `teste/selo`, `minha-ubs/guardada`, **sem** o nome ou o telefone que você escreveu. |
 | 22 | No computador, entre no [painel do GoatCounter](https://desmistificando-sus.goatcounter.com) (pode levar alguns minutos). | Aparecem linhas começando com **`evento/`** (ex.: `evento/resultado/upa`). |
