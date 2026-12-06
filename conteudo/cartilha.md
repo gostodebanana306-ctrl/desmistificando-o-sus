@@ -101,7 +101,7 @@ No SUS, você **não marca o especialista direto**. O caminho é este:
 1. **Você vai ao postinho.** O médico ou enfermeiro avalia seu caso.
 2. **Se precisar, você recebe um encaminhamento.** É um papel (ou um registro no computador) que explica por que você precisa do especialista. Ele deve ser fácil de ler e trazer um resumo do seu caso e o nome do profissional. (Fonte: 8)
 3. **Seu pedido entra na fila da regulação.** A regulação é o setor que organiza essa fila. Ela vê se cada caso é grave. Quem está mais grave é chamado primeiro. (Fonte: 8, 10) Em Vitória, quem faz isso é a Gerência de Regulação da Secretaria de Saúde. (Fonte: 35)
-4. **Acompanhe o seu pedido.** Em Vitória, dá para ver a fila e o tempo de espera pelo Minha Especialidade ou pelo Painel de Acompanhamento, no celular, no computador ou nos totens das Unidades de Saúde. (Fonte: 35) [REVISAR: como Vitória avisa a data ao paciente]
+4. **Acompanhe o seu pedido.** Em Vitória, dá para ver a fila e o tempo de espera pelo Minha Especialidade ou pelo Painel de Acompanhamento. Eles funcionam no celular, no computador e nos totens das Unidades de Saúde. (Fonte: 35) [REVISAR: como Vitória avisa a data ao paciente]
 5. **Depois da consulta, volte ao postinho.** A equipe continua cuidando de você. (Fonte: 4)
 
 
