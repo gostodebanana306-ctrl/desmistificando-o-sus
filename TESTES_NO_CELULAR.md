@@ -23,7 +23,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 20"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
+| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 21"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
 
 ## Parte 1 — Android (≈ 25 min)
 
@@ -42,7 +42,7 @@ Todos os outros: ok
 | 9 | Abra o [teste](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/teste.html#casos-1) ("Você decide", rodada 1) e jogue até o fim, tentando acertar 6 ou mais. | O celular **vibra** a cada resposta. No fim, aparecem a **medalha** e "Reveja o que você errou" (se errou algo). |
 | 10 | No fim de uma rodada, toque em **"Desafiar um amigo"**. (Se ganhou as 3 medalhas, toque em **"Compartilhar meu selo"**.) | Abre o **menu de compartilhar** do celular. (Não precisa enviar.) |
 
-### Novidades das versões 18 a 20 (9 min)
+### Novidades das versões 18 a 21 (10 min)
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
@@ -61,6 +61,7 @@ Todos os outros: ok
 | N13 | Toque em **Você decide**. | Lista com 3 rodadas. Só a **rodada 1** está aberta; as outras têm um cadeado. |
 | N14 | Jogue a rodada 1 e acerte 6 ou mais. | Aparece a **medalha Postinho** com confete, e a rodada 2 abre. Voltando ao menu, a medalha está colorida. Feche o site e abra de novo: a medalha continua lá. |
 | N15 | (Opcional) Ganhe as 3 medalhas. | Aparece o **selo "Sei usar o SUS"** com o botão de compartilhar. |
+| N16 | Abra [Seus direitos](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/direitos.html). | Os direitos em 4 grupos (Atendimento; Respeito; Informação e participação; Remédios e documentos), com novos itens como **"Ser atendido com hora marcada"** e **"Participar dos conselhos de saúde"**. No fim, **"Como reclamar ou elogiar"** em 4 passos numerados, com a Ouvidoria de Vitória (telefone 156). |
 
 ### Funções do celular (7 min)
 

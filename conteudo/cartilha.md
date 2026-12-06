@@ -296,18 +296,25 @@ O SUS tem uma carta com os direitos e deveres de quem usa os serviços de saúde
 
 - **Ser acolhido** quando chegar ao serviço, de acordo com sua necessidade, mesmo sem senha ou papelada.
 - **Ser atendido na urgência e na emergência.** Nesses casos, qualquer serviço de saúde deve receber e cuidar de você, e encaminhar para outro serviço se precisar.
+- **Ser levado com segurança** a outro serviço que possa resolver o seu problema, se houver risco de vida ou de lesão grave.
+- **Ser encaminhado conforme a sua necessidade.** O encaminhamento do postinho para o especialista e o hospital depende de quanto o caso é grave, e a fila deve ser transparente.
+- **Ser atendido com hora marcada**, sempre que possível.
 - **Ser tratado com respeito**, sem preconceito por idade, cor, raça, religião, orientação sexual, identidade de gênero, condição social, doença ou deficiência.
-- **Ser chamado pelo nome que você usa.** **Nome social** é o nome que a pessoa usa e pelo qual prefere ser chamada. Todo documento deve ter um campo para ele. (Fonte: 8) Ninguém pode chamar você por número ou pelo nome da doença.
+- **Ser chamado pelo nome que você usa.** **Nome social** é o nome que a pessoa usa e pelo qual prefere ser chamada. Todo documento deve ter um campo para ele. Ninguém pode chamar você por número ou pelo nome da doença.
+- **Saber quem está cuidando de você.** Os profissionais devem usar crachá fácil de ver e de ler.
 - **Entender o que você tem.** O profissional deve explicar, com palavras que você entenda, o diagnóstico, os exames, o tratamento e os riscos.
 - **Aceitar ou recusar um tratamento**, depois de entender os riscos. Você pode mudar de ideia depois.
-- **Sigilo**: suas informações de saúde são só suas.
+- **Sigilo**: suas informações de saúde são só suas, mesmo depois da sua morte.
 - **Ver seu prontuário** e pedir uma cópia. Prontuário é o registro de todos os seus atendimentos.
 - **Pedir uma segunda opinião** de outro profissional.
 - **Ter um acompanhante** de sua escolha nas consultas e exames. Na internação, nos casos previstos em lei. (Fonte: 8, 20)
-- **Mulheres** têm direito a um acompanhante adulto, que elas escolhem, em consultas, exames e outros atendimentos, sem precisar avisar antes. Os serviços de saúde devem ter um aviso sobre esse direito em lugar visível. (Fonte: 31)
+- **A mulher pode ter um acompanhante** adulto, que ela escolhe, em consultas, exames e outros atendimentos, sem precisar avisar antes. Os serviços de saúde devem ter um aviso sobre esse direito em lugar visível. (Fonte: 31)
+- **Receber visitas** todos os dias quando estiver internado, por pelo menos 2 horas.
 - **Receber receitas legíveis**, com o nome genérico do remédio, a dose e o modo de usar.
-- **Receber os remédios da farmácia básica** quando forem receitados.
+- **Receber os remédios da farmácia básica** quando forem receitados. Se você precisar de um remédio de alto custo, o acesso segue as regras do Ministério da Saúde.
 - **Receber laudo, relatório e atestado** quando sua situação precisar.
+- **Ser ouvido** nas suas reclamações, denúncias e sugestões, pela Ouvidoria, com sigilo.
+- **Participar dos conselhos de saúde.** As UBS devem ter um conselho local, com gente da comunidade.
 
 (Fonte: 8)
 
@@ -316,18 +323,27 @@ O SUS tem uma carta com os direitos e deveres de quem usa os serviços de saúde
 - Contar aos profissionais o que sente, os remédios que usa, suas alergias e as doenças que já teve.
 - Dizer se entendeu as orientações e perguntar se tiver dúvidas.
 - Seguir o tratamento combinado. Se recusar um tratamento, você fica responsável por essa decisão.
+- Avisar a equipe se algo mudar na sua saúde.
 - Fazer os exames pedidos e mostrar os resultados aos profissionais.
 - Ter seus documentos e resultados de exames em mãos quando pedirem.
 - Respeitar os profissionais e os outros pacientes.
 - Não fumar e não beber nos serviços de saúde, e ajudar a manter o lugar limpo.
+- Cuidar da sua saúde no dia a dia e evitar o que coloca em risco você e as outras pessoas.
 
 (Fonte: 8)
 
 ### Como reclamar ou elogiar
 
-- **Ouvidoria do SUS: ligue 136.** Também dá para usar o formulário na internet ou o WhatsApp. A Ouvidoria garante o sigilo, e você pode se manifestar sem se identificar. (Fonte: 18)
-- Ouvidoria da Secretaria de Saúde de Vitória: {{contato:ouvidoria-vitoria}}
-- Ouvidoria da Secretaria de Saúde do Espírito Santo: {{contato:ouvidoria-es}}
+Seu direito não foi respeitado? Siga estes passos:
+
+1. **Converse no próprio serviço.** Peça para falar com a equipe ou com a direção. Quando há dificuldade para atender, o serviço deve acolher você, dar informações claras e encaminhar sem discriminação. (Fonte: 8)
+2. **Ligue 136, a Ouvidoria do SUS.** Também dá para usar o formulário na internet ou o WhatsApp. A Ouvidoria garante o sigilo, e você pode se manifestar sem se identificar. (Fonte: 18)
+3. **Procure a Ouvidoria da sua cidade ou do estado.**
+  - Em Vitória: {{contato:ouvidoria-vitoria}}
+  - No Espírito Santo: {{contato:ouvidoria-es}}
+4. **Conselhos de Saúde e Ministério Público** também são lugares para defender os seus direitos. (Fonte: 8)
+
+A Ouvidoria também recebe **elogios** e sugestões. (Fonte: 18)
 
 ---
 
@@ -412,3 +428,5 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 37. BRASIL. Ministério da Saúde. **Hipertensão (pressão alta).** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hipertensao. Acesso em: 6 dez. 2026. ✔ (remédios grátis na UBS e no Farmácia Popular; documento com foto, CPF e receita)
 
 38. BRASIL. Ministério da Saúde. **Sistema Nacional de Transplantes.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/composicao/saes/snt. Acesso em: 6 dez. 2026. ✔ (o que é o transplante)
+
+39. VITÓRIA (ES). Prefeitura Municipal. **Ouvidoria: canal para denúncias contra a administração pública.** Vitória: Prefeitura Municipal, 2022. Disponível em: https://vitoria.es.gov.br/prefeitura/ouvidoria-canal-para-denuncias-contra-a-administracao-publica. Acesso em: 6 dez. 2026. ✔ (página atualizada em 8 fev. 2022: endereço, horário, prazo de 15 dias, 156)

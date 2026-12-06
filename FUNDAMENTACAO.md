@@ -318,6 +318,29 @@ A cidade **não tem UPA com esse nome**. A Secretaria Municipal de Saúde (Semus
 
 **Vitória:** nas respostas de UPA, o site diz "UPA 24h (em Vitória, Pronto Atendimento)" [33].
 
+## 4.7 Seus direitos (seção 7 da cartilha)
+
+Todos os itens vêm da **Carta dos Direitos e Deveres da Pessoa Usuária da Saúde**, a Resolução CNS nº 553/2017 [8]. O acompanhante da mulher vem da Lei nº 14.737/2023 [31], e o das parturientes, da Lei nº 11.108/2005 [20].
+
+| Direito no site | Resolução CNS 553/2017 [8] |
+|---|---|
+| Ser acolhido, mesmo sem senha ou papelada | 1ª diretriz, I |
+| Atendimento na urgência e na emergência em qualquer serviço | 1ª diretriz, §2º |
+| Ser levado com segurança se houver risco de vida | 1ª diretriz, §3º |
+| Encaminhamento conforme a gravidade, com transparência | 1ª diretriz, §4º |
+| Hora marcada, sempre que possível | 3ª diretriz, I ("preferencialmente com hora marcada") |
+| Respeito, sem discriminação; nome social; não ser chamado por número ou doença | 3ª diretriz, §11, I |
+| Crachá dos profissionais | 3ª diretriz, §11, II |
+| Acompanhante nas consultas e exames; visitas diárias de pelo menos 2 horas | 3ª diretriz, II a IV |
+| Receitas legíveis, com nome genérico; remédios da farmácia básica; alto custo pelas normas do MS | 2ª diretriz |
+| Sigilo, prontuário, laudo, consentimento, segunda opinião | 4ª diretriz, II a V e IX |
+| Ser ouvido pela Ouvidoria, com sigilo | 4ª diretriz, XI |
+| Conselhos locais de saúde nas UBS; Ouvidoria e Ministério Público como espaços de participação | 6ª diretriz, §2º e §3º |
+| Deveres (informar, perguntar, seguir o tratamento, avisar mudanças, exames, documentos, respeito, não fumar, prevenção) | 5ª diretriz, I a IX, XI e XIII |
+| Passo 1 de "Como reclamar": o serviço deve acolher, informar e encaminhar quando houver dificuldade | 1ª diretriz, §5º |
+
+**Ouvidorias:** 136 [18]. A Ouvidoria da Prefeitura de Vitória [39] tem uma página de 2022, por isso deve ser confirmada. A da Sesa-ES continua sem fonte oficial atual.
+
 ## 5. O que ainda depende dos autores (deste dossiê)
 
 1. Confirmar a decisão UPA × SAMU para infarto, AVC, falta de ar e convulsão (3.8).

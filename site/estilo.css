@@ -1359,3 +1359,13 @@ a.andar.escolhido .janelas i { background: #FFF1A6; }
 .contado-visita ol { margin: 0; padding: 0 1rem 0.8rem 2.4rem; font-size: 0.95rem; color: var(--suave); }
 .tela ul.lista-rodadas li { padding: 0; background: none; border-radius: 0; }
 .tela ul.lista-rodadas li::before { display: none; }
+/* "Como reclamar": passos numerados */
+.reclamar ol { list-style: none; counter-reset: passo; padding: 0; margin: 0.6rem 0 1rem; display: grid; gap: 0.6rem; }
+.reclamar ol li { counter-increment: passo; position: relative; padding: 0.7rem 0.8rem 0.7rem 3.2rem; background: var(--fundo); border-radius: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.reclamar ol li::before {
+  content: counter(passo); position: absolute; left: 0.75rem; top: 0.7rem; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--azul); color: #fff; font-family: var(--titulo); font-weight: 800;
+}
+.reclamar ol li ul { margin: 0.5rem 0 0; gap: 0.4rem; }
+.reclamar ol li ul li { background: var(--cartao); counter-increment: none; padding-left: 2.1rem; }
+.reclamar ol li ul li::before { content: ""; left: 0.8rem; top: 0.95rem; width: 0.6rem; height: 0.6rem; background: var(--azul); }
