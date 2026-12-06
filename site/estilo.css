@@ -1231,6 +1231,12 @@ a.andar.escolhido .janelas i { background: #FFF1A6; }
 }
 .botao-instalar svg { width: 22px; height: 22px; }
 .dica-iphone { margin: 0; padding: 0.8rem 1rem; border-radius: 16px; background: var(--verde-claro); font-size: 0.98rem; line-height: 1.45; }
+.dica-outro-navegador p { margin: 0 0 0.5rem; }
+.dica-outro-navegador ol { margin: 0 0 0.6rem; padding-left: 1.4rem; }
+.dica-outro-navegador li { margin-bottom: 0.25rem; }
+.botao-copiar-endereco { font: inherit; font-weight: 700; min-height: 48px; padding: 0.5rem 1.1rem; border-radius: 12px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.dica-outro-navegador .copiado { margin: 0.4rem 0 0; font-weight: 700; }
+.dica-outro-navegador .copiado:empty { display: none; }
 
 /* ---------- Sobre: o que foi contado nesta visita ---------- */
 .contado-visita { margin-top: 0.4rem; border: 2px solid var(--linha); border-radius: 16px; }

@@ -225,6 +225,7 @@ Além das visitas, o site conta **onde as pessoas chegam e o que usam**. No pain
 | `teste/selo` | Ganhou o selo "Sei usar o SUS" |
 | `palavra/regulacao` (etc.) | Tocou numa palavra sublinhada (mostra quais palavras confundem mais) |
 | `instalar/aceitou`, `instalar/desistiu` | Tocou em "Pôr o site na tela do celular" e aceitou ou desistiu |
+| `instalar/iphone-outro-navegador` | No iPhone, fora do Safari (Chrome etc.), tocou em "Copiar o endereço" para abrir no Safari |
 | `ligar/192`, `ligar/193`, `ligar/136`, `ligar/188`, `ligar/minha-ubs`, `ligar/outro` | Tocou num botão de ligar (nunca o número do "Minha UBS") |
 | `mapa/upa`, `mapa/ubs` | Tocou em "Ver no mapa o mais perto" |
 | `minha-ubs/guardada` | Guardou o "Minha UBS" (só o fato; os dados ficam no celular) |

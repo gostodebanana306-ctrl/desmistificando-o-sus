@@ -23,7 +23,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 15"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
+| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 16"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
 
 ## Parte 1 — Android (≈ 20 min)
 
@@ -72,6 +72,7 @@ Repita só estes, que mudam no iPhone: **1, 3, 6, 10, 11, 13 e 21**. E mais:
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
 | 24 | Na [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/), procure o texto **"No iPhone: toque em Compartilhar..."** e siga o passo a passo no Safari. | O ícone aparece na tela do iPhone e o site abre por ele. |
+| 24b | Abra a [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/) no **Chrome do iPhone** e toque em **"Copiar o endereço"**. | Aparece "Endereço copiado". Colando no Safari, abre o site. |
 
 ## Parte 3 — Depois da próxima atualização (30 s)
 

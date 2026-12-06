@@ -673,7 +673,21 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
   if (iphone) {
     caixa.hidden = false;
-    caixa.querySelector(".dica-iphone").hidden = false;
+    // Chrome, Firefox, Edge e outros no iPhone (CriOS, FxiOS, EdgiOS...): nem sempre deixam pôr na tela.
+    // Nesses, ensinamos a abrir no Safari, com um botão para copiar o endereço.
+    var outro = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent);
+    var dica = caixa.querySelector(outro ? ".dica-outro-navegador" : ".dica-iphone:not(.dica-outro-navegador)");
+    dica.hidden = false;
+    var copiar = caixa.querySelector(".botao-copiar-endereco");
+    var aviso = caixa.querySelector(".copiado");
+    if (outro && copiar) copiar.addEventListener("click", function () {
+      var endereco = location.origin + location.pathname.replace(/index\.html$/, "");
+      var ok = function () { aviso.textContent = "Endereço copiado. Agora abra o Safari e cole."; };
+      var falhou = function () { aviso.textContent = "Não deu para copiar. Escreva no Safari: " + endereco; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(endereco).then(ok, falhou);
+      else falhou();
+      if (window.SUS.contar) window.SUS.contar("instalar/iphone-outro-navegador");
+    });
   }
 })();
 
