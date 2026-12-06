@@ -27,8 +27,8 @@ O SUS cuida do mais simples ao mais difícil: de medir a pressão no postinho at
 
 ### As ideias principais do SUS
 
-- **É para todo mundo.** Qualquer pessoa pode usar o SUS, sem pagar. Não importa sexo, cor, trabalho ou qualquer outra característica. (Fonte: 3)
-- **Cuida da pessoa inteira.** O SUS cuida da saúde, previne doenças, trata e ajuda na recuperação. (Fonte: 3)
+- **É para todo mundo.** Qualquer pessoa pode usar o SUS, sem pagar. Não importa sexo, cor, trabalho ou qualquer outra característica. Isso se chama **universalidade**. (Fonte: 3)
+- **Cuida da pessoa inteira.** O SUS cuida da saúde, previne doenças, trata e ajuda na recuperação. Isso se chama **integralidade**. (Fonte: 3)
 - **Dá mais a quem precisa mais.** As pessoas não são iguais e têm necessidades diferentes. Por isso, o SUS investe mais onde falta mais. Isso se chama **equidade**. (Fonte: 3)
 
 ### Como o SUS se organiza

@@ -1100,45 +1100,80 @@ def com_palavras(pagina, extra=frozenset()):
     return pagina.replace("</body>", dados_palavras(usadas) + "</body>", 1)
 
 
+def _ident_palavra(nome):
+    return "palavra-" + re.sub(r"[^a-z0-9]+", "-", _sem_acento(nome.lower())).strip("-")
+
+
+def _sem_acento(t):
+    return unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode()
+
+
 def gerar_palavras(md):
-    """Palavras do SUS (conteudo/palavras.md): um cartão por palavra, com link para a seção da cartilha."""
+    """Palavras do SUS (conteudo/palavras.md): um cartão por palavra, em ordem alfabética,
+    com exemplo, "Veja também", link para a seção da cartilha e um índice de A a Z."""
     global REF_ATUAL
     REF_ATUAL = "cartilha.html"
     itens, atual = [], None
+    campos = {"Seção:": "secao", "Busca:": "busca", "Exemplo:": "exemplo", "Veja também:": "veja", "Marcar:": "marcar"}
     for n, linha in enumerate(md.splitlines(), 1):
         l = linha.strip()
         if l.startswith(">") or not l or l.startswith("# "):
             continue
         if l.startswith("### "):
             nomes = [x.strip() for x in l[4:].split("|")]
-            atual = {"nomes": nomes, "texto": [], "secao": None, "busca": "", "linha": n}
+            atual = {"nomes": nomes, "texto": [], "secao": None, "busca": "", "exemplo": "", "veja": "", "marcar": "", "linha": n}
             itens.append(atual)
-        elif atual is None:
             continue
-        elif l.startswith("Seção:"):
-            atual["secao"] = l.split(":", 1)[1].strip()
-        elif l.startswith("Busca:"):
-            atual["busca"] = l.split(":", 1)[1].strip()
+        if atual is None:
+            continue
+        campo = next((c for c in campos if l.startswith(c)), None)
+        if campo:
+            atual[campos[campo]] = l[len(campo):].strip()
         else:
             atual["texto"].append(l)
-    html_itens = []
+    por_nome = {}
     for it in itens:
         if not it["texto"] or not it["secao"]:
             sys.exit(f"Erro em palavras.md, linha {it['linha']}: a palavra '{it['nomes'][0]}' precisa de explicação e da linha 'Seção: N'")
+        it["id"] = _ident_palavra(it["nomes"][0])
+        if it["id"] in {x["id"] for x in por_nome.values()}:
+            sys.exit(f"Erro em palavras.md, linha {it['linha']}: a palavra '{it['nomes'][0]}' está repetida")
+        por_nome[it["nomes"][0].lower()] = it
+    itens.sort(key=lambda it: _sem_acento(it["nomes"][0]).lower())
+    html_itens, letras = [], {}
+    for it in itens:
         nome = it["nomes"][0]
-        ident = "palavra-" + re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", nome.lower()).encode("ascii", "ignore").decode()).strip("-")
+        letra = _sem_acento(nome[0]).upper()
+        primeira = letra not in letras
+        if primeira:
+            letras[letra] = it["id"]
         outros = ""
         if len(it["nomes"]) > 1:
             outros = '<span class="outros-nomes">Também chamado: ' + ", ".join(html.escape(x) for x in it["nomes"][1:]) + "</span>"
+        exemplo = ""
+        if it["exemplo"]:
+            exemplo = f'<p class="exemplo-palavra"><strong>Exemplo:</strong> {inline(it["exemplo"])}</p>'
+        veja = ""
+        if it["veja"]:
+            links = []
+            for v in [x.strip() for x in it["veja"].split(",") if x.strip()]:
+                alvo = por_nome.get(v.lower())
+                if not alvo:
+                    sys.exit(f"Erro em palavras.md, linha {it['linha']}: 'Veja também' cita '{v}', que não está na lista (use o nome do ###)")
+                links.append(f'<a href="#{alvo["id"]}">{html.escape(alvo["nomes"][0])}</a>')
+            veja = '<p class="veja-tambem"><span>Veja também:</span> ' + " ".join(links) + "</p>"
         busca = html.escape(" ".join(it["nomes"]) + " " + it["busca"], quote=True)
-        PALAVRAS.append({"id": ident, "nomes": it["nomes"], "texto": inline(" ".join(it["texto"]))})
+        texto = inline(" ".join(it["texto"]))
+        if it["marcar"].lower() not in ("não", "nao"):
+            PALAVRAS.append({"id": it["id"], "nomes": it["nomes"], "texto": texto})
         html_itens.append(
-            f'      <li class="palavra" id="{ident}" data-busca="{busca}">'
+            f'      <li class="palavra" id="{it["id"]}" data-busca="{busca}"' + (f' data-letra="{letra}"' if primeira else "") + ">"
             f"<h3>{html.escape(nome)}</h3>{outros}"
-            f"<p>{inline(' '.join(it['texto']))}</p>"
+            f"<p>{texto}</p>{exemplo}{veja}"
             f'<a class="ler-cartilha" href="cartilha.html#{{{{secao:{it["secao"]}}}}}">Ler na cartilha ›</a></li>'
         )
-    return "\n".join(html_itens), len(itens)
+    indice = "\n".join(f'      <li><a href="#{i}">{l}</a></li>' for l, i in letras.items())
+    return "\n".join(html_itens), len(itens), indice
 
 
 def trocar_secoes(pagina, sumario):
@@ -1198,8 +1233,8 @@ def main():
     corpo = blocos(md.splitlines(), sumario)
 
     palavras_md = (RAIZ / "conteudo" / "palavras.md").read_text(encoding="utf-8")
-    lista_palavras, total_palavras = gerar_palavras(palavras_md)
-    pagina = (SITE / "template-palavras.html").read_text(encoding="utf-8").replace("{{palavras}}", lista_palavras)
+    lista_palavras, total_palavras, indice_az = gerar_palavras(palavras_md)
+    pagina = (SITE / "template-palavras.html").read_text(encoding="utf-8").replace("{{palavras}}", lista_palavras).replace("{{indice-az}}", indice_az)
     (SITE / "palavras.html").write_text(trocar_secoes(pagina, sumario), encoding="utf-8")
 
     itens = "\n".join(f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in sumario)

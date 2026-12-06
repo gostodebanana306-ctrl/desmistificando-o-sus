@@ -12,6 +12,7 @@
   var caixaTrechos = document.querySelector(".achados");
   var listaTrechos = caixaTrechos ? caixaTrechos.querySelector("ol") : null;
   var MAX_TRECHOS = 8;
+  var indice = document.querySelector(".indice-az");
 
   function simples(t) {
     return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -102,6 +103,7 @@
       li.style.order = q && li._nome.indexOf(q) < 0 ? 1 : 0;
       if (mostra) n++;
     });
+    if (indice) indice.hidden = !!q;
     var nt = mostrarTrechos(q);
     vazio.hidden = n > 0 || nt > 0 || (q.length >= 3 && !trechos);
     var txt = n === 0 && nt ? "Nenhuma palavra" : n === 1 ? "1 palavra" : n + " palavras";
@@ -111,6 +113,21 @@
     if (q.length >= 3 && !trechos) carregar();
   }
   campo.addEventListener("input", filtrar);
+  // "Veja também" e índice de A a Z: se a palavra estiver escondida pela busca, limpa a busca antes de pular.
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest('.lista-palavras a[href^="#"], .indice-az a');
+    if (!a) return;
+    var alvo = document.getElementById(a.getAttribute("href").slice(1));
+    if (alvo && alvo.hidden) { campo.value = ""; filtrar(); }
+    if (alvo) {
+      ev.preventDefault();
+      history.replaceState(null, "", "#" + alvo.id);
+      alvo.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      alvo.classList.remove("piscar"); void alvo.offsetWidth; alvo.classList.add("piscar");
+      var h = alvo.querySelector("h3");
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }
+  });
   campo.addEventListener("focus", carregar, { once: true });
   // Endereço com busca: palavras.html?q=vacina
   var inicial = new URLSearchParams(location.search).get("q");

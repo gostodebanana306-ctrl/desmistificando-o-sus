@@ -595,6 +595,29 @@ button.botao-texto { width: 100%; border: 0; background: none; font: inherit; fo
 .outros-nomes { display: block; font-size: 0.9rem; font-weight: 700; color: var(--suave); }
 .palavra p { margin: 0.35rem 0 0.2rem; }
 .ler-cartilha { display: inline-block; padding: 0.4rem 0; font-weight: 800; text-decoration: none; }
+.exemplo-palavra { margin: 0.55rem 0 0.3rem; padding: 0.55rem 0.75rem; border-radius: 12px; background: var(--fundo); line-height: 1.45; }
+.exemplo-palavra strong { color: var(--azul-texto); }
+.veja-tambem { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.5rem 0 0.1rem; font-size: 0.95rem; }
+.veja-tambem span { font-weight: 800; color: var(--suave); }
+.veja-tambem a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0.2rem 0.75rem; border-radius: 999px;
+  background: var(--azul-claro); color: var(--azul-texto); font-weight: 800; text-decoration: none;
+}
+.veja-tambem a:hover, .veja-tambem a:focus-visible { background: var(--azul); color: #fff; }
+.palavra { scroll-margin-top: 5.5rem; }
+.palavra h3:focus { outline: none; }
+.palavra:target, .palavra.piscar { animation: piscar-palavra 1.6s ease-out; }
+@keyframes piscar-palavra { 0%, 35% { box-shadow: 0 0 0 4px var(--amarelo), var(--sombra); } 100% { box-shadow: var(--sombra); } }
+@media (prefers-reduced-motion: reduce) { .palavra:target, .palavra.piscar { animation: none; outline: 4px solid var(--amarelo); } }
+.indice-az { margin: 0 0.75rem 0.8rem; }
+.indice-az[hidden] { display: none; }
+.indice-az ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.indice-az a {
+  display: grid; place-items: center; min-width: 40px; height: 40px; border-radius: 12px;
+  background: var(--cartao); box-shadow: var(--sombra); color: var(--azul-texto);
+  font-family: var(--titulo); font-weight: 800; font-size: 1.1rem; text-decoration: none;
+}
+.indice-az a:hover, .indice-az a:focus-visible { background: var(--azul); color: #fff; }
 .palavras .sem-resultado { margin: 0 0.75rem; }
 .achados { margin: 0 0.75rem; }
 .achados h2 { margin-top: 0; font-size: 1.35rem; }

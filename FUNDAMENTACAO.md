@@ -341,6 +341,31 @@ Todos os itens vêm da **Carta dos Direitos e Deveres da Pessoa Usuária da Saú
 
 **Ouvidorias:** 136 [18]. A Ouvidoria da Prefeitura de Vitória [39] tem uma página de 2022, por isso deve ser confirmada. A da Sesa-ES continua sem fonte oficial atual.
 
+## 4.8 Palavras do SUS (glossário)
+
+**66 palavras** (eram 36), em ordem alfabética, com índice de A a Z. Cada uma traz a explicação, a fonte, o link para a seção da cartilha e, quando ajuda, um **exemplo do dia a dia** e **"Veja também"** (palavras ligadas).
+
+**Critério de entrada:** só entra palavra que a cartilha já explica com fonte. A explicação é copiada da cartilha, com a mesma fonte e as mesmas marcas `[REVISAR]`. Os **exemplos** são as próprias situações da seção 6 da cartilha (gripe, dor no peito, AVC, corte, febre na criança, cardiologista, fratura, tristeza), com a fonte de cada uma. Um exemplo é ilustrativo: o da classificação de risco (pé torcido × falta de ar forte) aplica a regra "o mais grave primeiro" (fontes 14 e 22).
+
+**Exceção, para os autores conferirem:** em 6 palavras do dia a dia (diagnóstico, febre, internação, intoxicação, laudo, receita), a 1ª frase é só o sentido da palavra, como num dicionário ("Diagnóstico é o nome do problema de saúde que o profissional descobriu"). Não traz dado de saúde; o resto da explicação vem da cartilha.
+
+**Palavras novas, por grupo:**
+
+| Grupo | Palavras | Fontes |
+|---|---|---|
+| Princípios e organização | Universalidade, Integralidade, Porta de entrada, Rede de urgência e emergência | 3, 4, 12, 13 |
+| Postinho | Cadastro na UBS, Cartão SUS, Confirma Vitória, Demanda espontânea, Farmácia básica, Vacina | 4, 7, 8, 22, 34, 36, 37 |
+| Especialista | Minha Especialidade | 35 |
+| Urgência | Pronto Atendimento (PA), Protocolo de Manchester, Sinais de alerta, Sinais de perigo, Dengue, Febre, Engasgo, Intoxicação, Teste rápido do AVC (Escala de Cincinnati), Bombeiros 193, CVV 188 | 12, 13, 15, 16, 17, 22–27, 29, 32, 33 |
+| Hospital | Internação | 8, 13 |
+| Direitos | Acolhimento, Acompanhante, Conselho de Saúde, Consentimento, Diagnóstico, Laudo, Receita | 8, 20, 31, 37 |
+
+**Atualizadas:** Agente comunitário, Equipe de Saúde da Família (composição mínima, fonte 30), Pré-natal (3 primeiros meses, fonte 25), Diabetes, Hipertensão (Farmácia Popular, fonte 37), Regulação e UPA 24h (dados de Vitória, fontes 33 e 35), Classificação de risco, Nome social e Transplante. Elas tinham marcas `[REVISAR]` que a cartilha já tinha resolvido; agora as duas estão iguais.
+
+**Ficaram de fora** (estavam no plano, mas a cartilha ainda não tem texto com fonte para elas): contrarreferência, território, atenção domiciliar (Melhor em Casa), telessaúde, PICS, eMulti, CEO, hospital-dia, Meu SUS Digital, crise hipertensiva, hipoglicemia e desidratação. Se os autores quiserem alguma, o caminho é escrever primeiro o trecho na cartilha, com fonte, e depois copiar para o glossário.
+
+**Sublinhado nas outras páginas:** palavras muito comuns (acompanhante, febre, internação, receita, vacina) não ficam sublinhadas, para não poluir a leitura (`Marcar: não`). Elas continuam na página Palavras do SUS e na busca.
+
 ## 5. O que ainda depende dos autores (deste dossiê)
 
 1. Confirmar a decisão UPA × SAMU para infarto, AVC, falta de ar e convulsão (3.8).

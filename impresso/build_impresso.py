@@ -69,7 +69,9 @@ def main():
     guia_html = guia(b.ler_roteiro(roteiro_md))
 
     palavras_md = (RAIZ / "conteudo" / "palavras.md").read_text(encoding="utf-8")
-    palavras, _ = b.gerar_palavras(palavras_md)
+    palavras, _, _ = b.gerar_palavras(palavras_md)
+    # No papel, "Veja também" vira texto simples (sem link).
+    palavras = re.sub(r"<a href=\"#palavra-[^\"]+\">([^<]+)</a>", r'<span class="veja">\1</span>', palavras)
     # No papel, o link "Ler na cartilha" vira "Seção N".
     palavras = re.sub(r'<a class="ler-cartilha" href="cartilha\.html#\{\{secao:(\d+)\}\}">Ler na cartilha ›</a>',
                       r'<span class="ler-cartilha">Seção \1</span>', palavras)

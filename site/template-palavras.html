@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Palavras do SUS · Desmistificando o SUS</title>
-<meta name="description" content="O que querem dizer as palavras do SUS: UBS, UPA, regulação, encaminhamento e outras.">
+<meta name="description" content="O que querem dizer as palavras do SUS: UBS, UPA, regulação, encaminhamento e outras, com exemplos do dia a dia.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0055A5">
 <link rel="manifest" href="manifest.webmanifest">
@@ -38,13 +38,19 @@
         <text x="88" y="92" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="22" fill="#18212f">?</text>
       </svg>
       <h2>Palavras do SUS</h2>
-      <p>Não entendeu uma palavra? Procure aqui. As explicações vêm da cartilha. A busca também acha os trechos da cartilha e dos seus direitos.</p>
+      <p>Não entendeu uma palavra? Procure aqui ou toque numa letra. As explicações vêm da cartilha, muitas com um exemplo do dia a dia. A busca também acha os trechos da cartilha e dos seus direitos.</p>
       <form class="busca" role="search" onsubmit="return false">
         <label for="busca">Procurar palavra ou assunto</label>
         <input id="busca" type="search" autocomplete="off" placeholder="Ex.: postinho, vacina, fila" aria-describedby="contagem">
       </form>
       <p id="contagem" class="contagem" aria-live="polite"></p>
     </section>
+
+    <nav class="indice-az" aria-label="Pular para a letra">
+      <ul>
+{{indice-az}}
+      </ul>
+    </nav>
 
     <ul class="lista-palavras">
 {{palavras}}

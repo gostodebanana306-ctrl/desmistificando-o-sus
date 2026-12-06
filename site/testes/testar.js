@@ -227,6 +227,24 @@ function servidor() {
   await p.fill("#busca", "xyzw");
   await p.waitForTimeout(200);
   ok(await p.isVisible(".sem-resultado"), "busca sem resultado mostra o aviso");
+  await p.fill("#busca", "");
+  const lista = await p.$$eval(".lista-palavras > li h3", (l) => l.map((h) => h.textContent));
+  ok(lista.length >= 60, "Palavras do SUS: " + lista.length + " palavras (60 ou mais)");
+  const simples = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  ok(lista.every((t, i) => i === 0 || simples(lista[i - 1]) <= simples(t)), "as palavras estão em ordem alfabética");
+  const linksQuebrados = await p.$$eval(".indice-az a, .veja-tambem a", (l) => l.filter((a) => !document.getElementById(a.getAttribute("href").slice(1))).map((a) => a.textContent));
+  ok(linksQuebrados.length === 0, "índice de A a Z e \"Veja também\" levam a palavras que existem" + (linksQuebrados.length ? ": " + linksQuebrados.join(", ") : ""));
+  ok((await p.$$(".exemplo-palavra")).length >= 10, "há palavras com exemplo do dia a dia");
+  ok(await p.$$eval(".exemplo-palavra", (l) => l.every((e) => /Fonte/.test(e.textContent))), "todo exemplo cita a fonte");
+  await p.fill("#busca", "engasg");
+  await p.waitForTimeout(150);
+  ok(await p.isHidden(".indice-az") && await p.isHidden("#palavra-sinais-de-alerta"), "o índice de A a Z some durante a busca");
+  await p.click("#palavra-engasgo .veja-tambem a:has-text('Sinais de alerta')");
+  await p.waitForTimeout(300);
+  ok(await p.isVisible("#palavra-sinais-de-alerta") && (await p.inputValue("#busca")) === "", "\"Veja também\" mostra a palavra mesmo se a busca a escondia");
+  await p.click(".indice-az a:has-text('V')");
+  await p.waitForTimeout(300);
+  ok((await p.evaluate(() => location.hash)) === "#palavra-vacina", "tocar numa letra leva à 1ª palavra dela");
 
   // 8. Palavras tocáveis, Minha UBS e passos do encaminhamento
   console.log("8. Palavras tocáveis, Minha UBS e passos");

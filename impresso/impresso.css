@@ -150,3 +150,8 @@ tr:nth-child(4) td { background: var(--azul-claro); }
 .anotacoes { break-before: page; }
 .anotacoes .linhas { height: 160mm; background: repeating-linear-gradient(to bottom, transparent 0 9.5mm, var(--linha) 9.5mm 10mm); }
 .cartilha p:has(> strong:only-child) { break-after: avoid; }
+.palavra .exemplo-palavra { margin: 0.6mm 0; padding: 0.8mm 1.5mm; background: #eef4fb; border-radius: 1.5mm; font-size: 8.2pt; }
+.palavra .exemplo-palavra strong { color: var(--azul-texto); }
+.palavra .veja-tambem { margin: 0.5mm 0 0; font-size: 7.5pt; color: var(--suave); }
+.palavra .veja-tambem span:first-child { font-weight: 700; }
+.palavra .veja-tambem .veja:not(:last-child)::after { content: ","; }
