@@ -109,6 +109,13 @@
           </g>
         </g>
 
+        <!-- rua do SAMU: sai do caminho principal e vai para a direita -->
+        <g class="rua-samu">
+          <rect x="217" y="392" width="200" height="30" fill="#c9d3de"/>
+          <rect x="217" y="395" width="200" height="24" fill="#8C96A3"/>
+          <path d="M228 407 H400" stroke="#fff" stroke-width="2.4" stroke-dasharray="10 9" opacity=".85"/>
+        </g>
+
         <!-- sombra da noite sobre o chão (só aparece à noite) -->
         <rect class="noite-chao" y="150" width="400" height="290" fill="#0b1a3a"/>
 
@@ -180,18 +187,18 @@
 
         <!-- AMBULÂNCIA DO SAMU: leva à parte de urgência e emergência do Conheça o SUS -->
         <a class="ambulancia-cena" href="conheca.html#urgencia" aria-label="Ambulância do SAMU 192: toque para saber sobre urgência e emergência">
-          <rect class="contorno" x="244" y="334" width="140" height="84" rx="14" fill="transparent" stroke="none"/>
-          <g transform="translate(254 352)">
+          <rect class="contorno" x="238" y="324" width="156" height="96" rx="14" fill="transparent" stroke="none"/>
+          <g transform="translate(246 336) scale(1.15)">
             <ellipse cx="62" cy="58" rx="60" ry="6" fill="#1b4d2e" opacity=".25"/>
             <g class="farol-luz"><path d="M118 36 L168 22 L168 58 Z" fill="#FFF4C2" opacity=".55"/></g>
             <g class="carroceria">
               <!-- giroflex -->
               <g class="giroflex-cena">
-                <circle class="brilho brilho-a" cx="31" cy="1.5" r="8" fill="#E63946" opacity=".3"/>
-                <circle class="brilho brilho-b" cx="45" cy="1.5" r="8" fill="#FF6B6B" opacity=".3"/>
-                <rect x="24" y="-3" width="28" height="9" rx="4" fill="#9aa5b1"/>
+                <circle class="brilho brilho-a" cx="31" cy="1.5" r="7" fill="#E63946" opacity=".28"/>
+                <circle class="brilho brilho-b" cx="45" cy="1.5" r="7" fill="#fff" opacity=".5"/>
+                <rect x="24" y="1" width="28" height="5" rx="2" fill="#c9d3de"/>
                 <rect class="luz-a" x="25" y="-2" width="12" height="7" rx="3" fill="#E63946"/>
-                <rect class="luz-b" x="39" y="-2" width="12" height="7" rx="3" fill="#FF6B6B"/>
+                <rect class="luz-b" x="39" y="-2" width="12" height="7" rx="3" fill="#fff" stroke="#E63946" stroke-width="1.2"/>
               </g>
               <!-- baú -->
               <rect x="0" y="6" width="80" height="44" rx="8" fill="#fff" stroke="#c9d3de" stroke-width="2"/>
