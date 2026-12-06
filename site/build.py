@@ -1246,9 +1246,15 @@ def main():
     roteiro_md = aplicar_contatos(ROTEIRO.read_text(encoding="utf-8"), "pra-onde-eu-vou.md", contatos)
     roteiro = ler_roteiro(roteiro_md)
     roteiro["testeAvc"] = ler_teste_avc(md)
+    # Minha UBS: a lista "O que levar" do resultado do postinho vira a lista para marcar antes da consulta.
+    levar = next((list(bl["itens"]) for bl in roteiro["resultados"].get("ubs", {}).get("blocos", []) if bl["titulo"] == "O que levar"), [])
+    if not levar:
+        print("Atenção: não achei o bloco 'O que levar' no resultado 'ubs'. A Minha UBS ficou sem a lista do que levar.")
+    dados_levar = ('<script type="application/json" id="levar-dados">' +
+                   json.dumps(levar, ensure_ascii=False).replace("</", "<\\/") + "</script>\n</body>")
     usadas_roteiro = marcar_roteiro(roteiro)
     dados = json.dumps(roteiro, ensure_ascii=False).replace("</", "<\\/")
-    pra_onde = TEMPLATE_PRA_ONDE.read_text(encoding="utf-8").replace("{{roteiro}}", dados)
+    pra_onde = TEMPLATE_PRA_ONDE.read_text(encoding="utf-8").replace("{{roteiro}}", dados).replace("</body>", dados_levar, 1)
     (SITE / "pra-onde.html").write_text(trocar_secoes(com_palavras(pra_onde, usadas_roteiro), sumario), encoding="utf-8")
 
     partes = gerar_conheca(md, sumario)
@@ -1278,7 +1284,7 @@ def main():
     cartao = cartao.replace("{{rascunho}}", " <span class=\"rascunho-cartao\">Rascunho: falta a revisão dos autores.</span>" if "RASCUNHO" in md else "")
     (SITE / "cartao.html").write_text(trocar_secoes(cartao, sumario), encoding="utf-8")
 
-    inicio = TEMPLATE_INICIO.read_text(encoding="utf-8")
+    inicio = TEMPLATE_INICIO.read_text(encoding="utf-8").replace("</body>", dados_levar, 1)
     (SITE / "index.html").write_text(trocar_secoes(inicio, sumario), encoding="utf-8")
 
     for nome in PAGINAS:

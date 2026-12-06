@@ -17,8 +17,8 @@
   <div class="desenho"><svg viewBox="0 40 400 390" aria-hidden="true">
         <defs>
           <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#BFE3FF"/>
-            <stop offset="1" stop-color="#E9F6FF"/>
+            <stop class="ceu-1" offset="0" stop-color="#BFE3FF"/>
+            <stop class="ceu-2" offset="1" stop-color="#E9F6FF"/>
           </linearGradient>
           <linearGradient id="grama" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#8FDCA8"/>
@@ -28,8 +28,19 @@
 
         <!-- céu, sol e nuvens -->
         <rect width="400" height="430" fill="url(#ceu)"/>
-        <circle cx="214" cy="84" r="22" fill="#FFD43B"/>
-        <circle cx="214" cy="84" r="31" fill="#FFD43B" opacity=".25"/>
+        <g class="estrelas" fill="#fff">
+          <circle cx="40" cy="58" r="1.6"/><circle cx="96" cy="94" r="1.2"/><circle cx="142" cy="60" r="1.8"/>
+          <circle cx="178" cy="112" r="1.1"/><circle cx="262" cy="70" r="1.4"/><circle cx="300" cy="104" r="1.7"/>
+          <circle cx="352" cy="62" r="1.3"/><circle cx="384" cy="96" r="1.1"/><circle cx="18" cy="120" r="1.2"/>
+        </g>
+        <g class="sol">
+          <circle cx="214" cy="84" r="31" fill="#FFD43B" opacity=".25"/>
+          <circle cx="214" cy="84" r="22" fill="#FFD43B"/>
+        </g>
+        <g class="lua">
+          <circle cx="214" cy="84" r="30" fill="#FFF4C2" opacity=".14"/>
+          <path d="M210 64 a20 20 0 1 0 22 30 a17 17 0 1 1 -22 -30z" fill="#FFF4C2"/>
+        </g>
         <g class="nuvem" fill="#fff">
           <rect x="34" y="62" width="78" height="22" rx="11"/>
           <circle cx="62" cy="62" r="15"/><circle cx="84" cy="66" r="11"/>
@@ -66,8 +77,11 @@
           </g>
         </g>
 
+        <!-- sombra da noite sobre o chão (só aparece à noite) -->
+        <rect class="noite-chao" y="150" width="400" height="290" fill="#0b1a3a"/>
+
         <!-- PORTA 1: UBS -->
-        <a class="porta" href="conheca.html#andar-1" aria-label="UBS, o postinho: toque para saber mais">
+        <a class="porta" data-porta="1" href="conheca.html#andar-1" aria-label="UBS, o postinho: toque para saber mais">
           <rect class="contorno" x="14" y="104" width="118" height="146" rx="14" fill="transparent" stroke="none"/>
           <path d="M18 160 L73 112 L128 160 Z" fill="#00843F" stroke="#00843F" stroke-width="8" stroke-linejoin="round"/>
           <rect x="26" y="152" width="94" height="96" rx="10" fill="#00A859"/>
@@ -75,8 +89,10 @@
             <rect x="40" y="162" width="66" height="26" rx="13" fill="#fff"/>
             <text x="73" y="181" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="17" fill="#00703b">UBS</text>
           </g>
-          <rect x="34" y="200" width="16" height="16" rx="4" fill="#E2F6EA"/>
-          <rect x="96" y="200" width="16" height="16" rx="4" fill="#E2F6EA"/>
+          <g class="janela janela-ubs" fill="#E2F6EA">
+            <rect x="34" y="200" width="16" height="16" rx="4"/>
+            <rect x="96" y="200" width="16" height="16" rx="4"/>
+          </g>
           <rect x="57" y="194" width="32" height="54" rx="7" fill="#0a5a35"/>
           <rect class="luz" x="60" y="197" width="26" height="51" rx="4" fill="#FFF1A6"/>
           <g class="folha">
@@ -87,7 +103,7 @@
         </a>
 
         <!-- PORTA 2: UPA 24h -->
-        <a class="porta" href="conheca.html#servico-upa" aria-label="UPA 24h: toque para saber mais">
+        <a class="porta" data-porta="2" href="conheca.html#servico-upa" aria-label="UPA 24h: toque para saber mais">
           <rect class="contorno" x="140" y="132" width="120" height="118" rx="14" fill="transparent" stroke="none"/>
           <rect x="146" y="140" width="108" height="108" rx="10" fill="#FFD43B"/>
           <g class="placa">
@@ -95,8 +111,10 @@
             <rect x="146" y="158" width="108" height="12" fill="#E63946"/>
             <text x="200" y="162" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="18" fill="#fff">UPA 24h</text>
           </g>
-          <rect x="156" y="180" width="18" height="16" rx="4" fill="#fff6d1"/>
-          <rect x="226" y="180" width="18" height="16" rx="4" fill="#fff6d1"/>
+          <g class="janela janela-acesa" fill="#fff6d1">
+            <rect x="156" y="180" width="18" height="16" rx="4"/>
+            <rect x="226" y="180" width="18" height="16" rx="4"/>
+          </g>
           <rect x="182" y="192" width="36" height="56" rx="7" fill="#8a6a00"/>
           <rect class="luz" x="185" y="195" width="30" height="53" rx="4" fill="#FFF1A6"/>
           <g class="folha">
@@ -107,7 +125,7 @@
         </a>
 
         <!-- PORTA 3: Hospital -->
-        <a class="porta" href="conheca.html#andar-3" aria-label="Hospital: toque para saber mais">
+        <a class="porta" data-porta="3" href="conheca.html#andar-3" aria-label="Hospital: toque para saber mais">
           <rect class="contorno" x="266" y="84" width="120" height="166" rx="14" fill="transparent" stroke="none"/>
           <rect x="272" y="92" width="108" height="156" rx="10" fill="#0055A5"/>
           <g class="placa">
@@ -115,7 +133,7 @@
             <path d="M321 107h10v9h9v10h-9v9h-10v-9h-9v-10h9z" fill="#00A859"/>
           </g>
           <text x="326" y="158" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="14" letter-spacing="1" fill="#fff">HOSPITAL</text>
-          <g fill="#BFE3FF">
+          <g class="janela janela-acesa" fill="#BFE3FF">
             <rect x="284" y="168" width="16" height="14" rx="3"/><rect x="352" y="168" width="16" height="14" rx="3"/>
             <rect x="284" y="194" width="16" height="14" rx="3"/><rect x="352" y="194" width="16" height="14" rx="3"/>
           </g>
@@ -128,7 +146,8 @@
           </g>
         </a>
 
-        <!-- bonequinho com dúvida -->
+        <!-- bonequinho com dúvida: ao tocar numa porta, ele anda até ela -->
+        <g class="viajante">
         <ellipse class="boneco-sombra" cx="200" cy="410" rx="24" ry="6" fill="#1b4d2e" opacity=".25"/>
         <g class="boneco">
           <rect x="183" y="352" width="34" height="56" rx="17" fill="#E63946"/>
@@ -143,6 +162,7 @@
           <circle cx="236" cy="304" r="17" fill="#fff"/>
           <path d="M226 316 l-6 10 l12 -6z" fill="#fff"/>
           <text x="236" y="313" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="24" fill="#E63946">?</text>
+        </g>
         </g>
       </svg></div>
   <p class="chamada">Na maioria das vezes, o caminho começa no <strong>postinho</strong>. <span class="fonte">(Fonte: 4, 8)</span></p>

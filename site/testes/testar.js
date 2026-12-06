@@ -284,6 +284,32 @@ function servidor() {
   await p.fill("#ubs-tel", "(27) 3333-4444");
   await p.click(".botoes-ubs button[value=guardar]");
   ok((await p.getAttribute("a.ligar-ubs", "href")) === "tel:2733334444", "Minha UBS: guarda e mostra o botão de ligar");
+  // Próxima consulta, endereço, lista do que levar e perguntas
+  const isoDaqui = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  await p.click(".mais-ubs");
+  ok(await p.evaluate(() => document.activeElement && document.activeElement.id === "ubs-data"), "Minha UBS: \"Anotar minha próxima consulta\" abre o formulário no dia");
+  await p.fill("#ubs-data", isoDaqui(-3));
+  await p.click(".botoes-ubs button[value=guardar]");
+  ok(await p.isVisible("dialog.form-ubs[open]") && !(await p.evaluate(() => (JSON.parse(localStorage.getItem("sus-minha-ubs")) || {}).consulta)),
+    "Minha UBS: não aceita consulta num dia que já passou");
+  await p.fill("#ubs-data", isoDaqui(1));
+  await p.fill("#ubs-hora", "08:00");
+  await p.fill("#ubs-endereco", "Rua de Teste, 1");
+  await p.click(".botoes-ubs button[value=guardar]");
+  ok(/É amanhã/.test(await p.textContent(".consulta-ubs")) && /às 8h/.test(await p.textContent(".quando-ubs")), "Minha UBS: mostra a próxima consulta e quanto falta");
+  ok((await p.getAttribute("[data-como-chegar-ubs]", "href")).includes("Rua%20de%20Teste"), "Minha UBS: o endereço vira o botão \"Como chegar\"");
+  const ics = await p.evaluate(() => window.SUS.minhaUbs.arquivoAgenda(window.SUS.minhaUbs.ler()));
+  ok(/BEGIN:VEVENT[\s\S]*DTSTART:\d{8}T080000[\s\S]*TRIGGER:-P1D[\s\S]*END:VCALENDAR/.test(ics) && /Documento com foto/.test(ics.replace(/\r\n /g, "")),
+    "Minha UBS: o arquivo da agenda tem a hora, o lembrete de 1 dia antes e o que levar");
+  ok((await p.$$(".levar-ubs [data-levar]")).length >= 4, "Minha UBS: a lista do que levar vem do resultado do postinho");
+  await p.click(".levar-ubs summary");
+  await p.check('[data-levar="1"]');
+  await p.click(".perguntas-ubs summary");
+  await p.fill("[data-perguntas-ubs]", "Pergunta de teste");
+  await p.waitForTimeout(600);
+  await p.reload();
+  ok((await p.textContent(".conta-levar")).trim().startsWith("1 de") && (await p.inputValue("[data-perguntas-ubs]")) === "Pergunta de teste",
+    "Minha UBS: o que foi marcado e as perguntas continuam depois de fechar o site");
   await axeAqui("tela inicial com Minha UBS");
   await p.goto(BASE + "pra-onde.html#r-ubs");
   await p.waitForTimeout(300);

@@ -820,6 +820,41 @@ dialog.form-ubs::backdrop { background: rgba(16, 42, 84, 0.45); }
 .botoes-ubs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 1rem; }
 .botoes-ubs .botao { width: auto; margin: 0; }
 .apagar-ubs { color: #B3261E !important; }
+.acoes-ubs { display: flex; flex-wrap: wrap; }
+.botao-ubs.secundario, a.ligar-ubs.secundario { background: #fff; color: #00602f; box-shadow: inset 0 0 0 2px #00703b; }
+.botao-ubs svg { width: 20px; height: 20px; }
+.info-ubs { display: flex; align-items: center; gap: 0.35rem; font-weight: 700; color: #00602f; }
+.info-ubs svg { width: 18px; height: 18px; flex: none; }
+.mais-ubs { display: block; margin-top: 0.3rem; font-weight: 800; color: #00602f !important; }
+.consulta-ubs { margin: 0.7rem 0 0.5rem; padding: 0.75rem 0.85rem; border-radius: 16px; background: #fff; border: 2px solid #BFE8CF; }
+.consulta-ubs.perto { border-color: var(--amarelo); box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.35); }
+.consulta-ubs.passou { background: transparent; border-style: dashed; }
+.consulta-ubs .rotulo-ubs { display: flex; align-items: center; gap: 0.3rem; margin-bottom: 0.15rem; }
+.consulta-ubs .rotulo-ubs svg { width: 18px; height: 18px; }
+.quando-ubs { font-size: 1.08rem; line-height: 1.35; }
+.falta-ubs { display: inline-block; margin-left: 0.2rem; padding: 0.05rem 0.6rem; border-radius: 999px; background: #E2F6EA; color: #00602f; font-size: 0.9rem; font-weight: 900; white-space: nowrap; }
+.perto .falta-ubs { background: var(--amarelo); color: #3d2f00; }
+.obs-ubs { color: var(--suave); font-weight: 700; }
+.dica-ubs { font-size: 0.92rem; color: var(--suave); margin: 0.3rem 0 0 !important; }
+.levar-ubs, .perguntas-ubs { margin: 0.5rem 0; border-radius: 14px; background: rgba(255, 255, 255, 0.7); }
+.levar-ubs summary, .perguntas-ubs summary { display: flex; align-items: center; gap: 0.4rem; min-height: 46px; padding: 0.4rem 0.8rem; font-weight: 800; color: #00602f; cursor: pointer; list-style: none; }
+.levar-ubs summary::-webkit-details-marker, .perguntas-ubs summary::-webkit-details-marker { display: none; }
+.levar-ubs summary::after, .perguntas-ubs summary::after { content: "▾"; margin-left: auto; transition: transform 0.2s; }
+.levar-ubs[open] summary::after, .perguntas-ubs[open] summary::after { transform: rotate(180deg); }
+.conta-levar { padding: 0.05rem 0.55rem; border-radius: 999px; background: #E2F6EA; font-size: 0.85rem; font-weight: 900; }
+.levar-ubs ul { list-style: none; margin: 0; padding: 0 0.6rem 0.6rem; }
+.levar-ubs label { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.45rem 0.2rem; border-top: 1px solid #d5eedd; cursor: pointer; line-height: 1.4; }
+.levar-ubs input { flex: none; width: 24px; height: 24px; margin: 0.05rem 0 0; accent-color: #00703b; }
+.levar-ubs input:checked + span { color: var(--suave); text-decoration: line-through; text-decoration-color: rgba(0, 96, 47, 0.5); }
+.perguntas-ubs { padding-bottom: 0.6rem; }
+.perguntas-ubs textarea {
+  display: block; width: calc(100% - 1.2rem); box-sizing: border-box; margin: 0 0.6rem; min-height: 84px; padding: 0.6rem 0.7rem;
+  font: inherit; font-size: 1rem; border: 2px solid #BFE8CF; border-radius: 12px; background: #fff; color: #1a1a1a; resize: vertical;
+}
+.perguntas-ubs textarea:focus { border-color: var(--azul); outline: 3px solid var(--azul-claro); }
+.perguntas-ubs .dica-ubs { padding: 0 0.7rem; }
+.form-ubs fieldset { margin: 1rem 0 0; padding: 0.2rem 0.9rem 0.9rem; border: 2px solid var(--linha); border-radius: 16px; }
+.form-ubs legend { padding: 0 0.4rem; font-family: var(--titulo); font-weight: 800; font-size: 1.1rem; color: #00602f; }
 
 /* ---------- palavras tocáveis (balão com a explicação) ---------- */
 a.termo {
@@ -1337,6 +1372,13 @@ html.escuro {
 .escuro .passos-encaminhamento li:first-child .passo-ico, .escuro .passos-encaminhamento li:last-child .passo-ico { background: var(--verde-claro); border-color: #2c6b4c; }
 .escuro .suas-respostas .r-sim { background: var(--verde-claro); color: var(--verde-texto); }
 .escuro .erro-ubs, .escuro .apagar-ubs { color: #ff9aa3 !important; }
+.escuro .consulta-ubs, .escuro .perguntas-ubs textarea { background: var(--cartao); color: var(--texto); border-color: #2c6b4c; }
+.escuro .levar-ubs, .escuro .perguntas-ubs { background: rgba(0, 0, 0, 0.2); }
+.escuro .levar-ubs summary, .escuro .perguntas-ubs summary, .escuro .info-ubs, .escuro .mais-ubs, .escuro .form-ubs legend { color: var(--verde-texto) !important; }
+.escuro .levar-ubs label { border-top-color: #2c6b4c; }
+.escuro .botao-ubs.secundario, .escuro a.ligar-ubs.secundario { background: transparent; color: var(--verde-texto); box-shadow: inset 0 0 0 2px var(--verde-texto); }
+.escuro .falta-ubs, .escuro .conta-levar { background: #1f4a36; color: var(--verde-texto); }
+.escuro .perto .falta-ubs { background: var(--amarelo); color: #3d2f00; }
 /* barra com a cor da porta */
 .escuro.barra-samu .barra, .escuro .barra-samu .barra { background: rgba(66, 34, 42, 0.95); }
 .escuro .barra-upa .barra { background: rgba(58, 50, 20, 0.95); }

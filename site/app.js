@@ -412,25 +412,143 @@
 })();
 
 // ---------- Minha UBS ----------
-// A pessoa escreve o nome e o telefone do postinho dela (e do agente comunitário, se quiser).
-// Fica guardado só neste aparelho (localStorage). O site não inventa nenhum número.
+// A pessoa escreve os dados do postinho dela: nome, telefone, endereço, horário, agente comunitário
+// e a próxima consulta. Fica guardado só neste aparelho (localStorage): não há cadastro nem servidor.
+// O site não inventa nenhum número. A lista "O que levar" vem do resultado do postinho em
+// conteudo/pra-onde-eu-vou.md (o build.py põe na página como id="levar-dados").
 // Onde houver <div data-minha-ubs></div>, aparece o cartão. O pra-onde.js chama SUS.minhaUbs.preencher().
 (function () {
   window.SUS = window.SUS || {};
   var CHAVE = "sus-minha-ubs";
-  var form = null;
+  var form = null, contador = 0;
+  var DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function digitos(t) { return String(t || "").replace(/\D/g, ""); }
+  function dois(n) { return (n < 10 ? "0" : "") + n; }
   function ler() {
     try { return JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { return null; }
   }
+  function guardar(u) {
+    try { localStorage.setItem(CHAVE, JSON.stringify(u)); } catch (e) {}
+  }
+  function contar(c) { if (window.SUS.contar) window.SUS.contar(c); } // só o fato; os dados ficam no celular
+  function levarItens() {
+    var el = document.getElementById("levar-dados");
+    try { return el ? JSON.parse(el.textContent) : []; } catch (e) { return []; }
+  }
+  function textoPuro(htmlItem) {
+    var d = document.createElement("div");
+    d.innerHTML = htmlItem;
+    d.querySelectorAll(".fonte, .revisar").forEach(function (x) { x.parentNode.removeChild(x); });
+    return d.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  var SVG_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
+  var SVG_MAPA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>';
+  var SVG_AGENDA = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13v5M9.5 15.5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  var SVG_RELOGIO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
   function ligar(tel, rotulo) {
     var d = digitos(tel);
     if (d.length < 8) return "";
-    return '<a class="ligar-ubs" href="tel:' + d + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>' +
-      rotulo + " <span>" + esc(tel) + "</span></a>";
+    return '<a class="ligar-ubs" href="tel:' + d + '">' + SVG_TEL + rotulo + " <span>" + esc(tel) + "</span></a>";
+  }
+  // O endereço só sai do celular se a pessoa tocar em "Como chegar" (abre o mapa).
+  function comoChegar(endereco) {
+    if (!endereco) return "";
+    return '<a class="ligar-ubs secundario" data-como-chegar-ubs target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=' +
+      encodeURIComponent(endereco) + '">' + SVG_MAPA + 'Como chegar<span class="so-leitor"> (abre o mapa)</span></a>';
+  }
+
+  // ---------- próxima consulta ----------
+  function dataConsulta(c) {
+    if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(c.data || "")) return null;
+    var p = c.data.split("-"), h = /^\d{2}:\d{2}$/.test(c.hora || "") ? c.hora.split(":") : [0, 0];
+    var d = new Date(+p[0], +p[1] - 1, +p[2], +h[0], +h[1]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function diasAte(d) {
+    var a = new Date(); a.setHours(0, 0, 0, 0);
+    var b = new Date(d); b.setHours(0, 0, 0, 0);
+    return Math.round((b - a) / 86400000);
+  }
+  function horaTexto(d) { return d.getHours() + "h" + (d.getMinutes() ? dois(d.getMinutes()) : ""); }
+  function dataLonga(d, comHora) {
+    var dia = DIAS[d.getDay()];
+    return dia.charAt(0).toUpperCase() + dia.slice(1) + ", " + d.getDate() + " de " + MESES[d.getMonth()] + (comHora ? ", às " + horaTexto(d) : "");
+  }
+
+  // Arquivo de agenda (.ics), feito aqui no celular, com lembrete 1 dia antes (e 2 horas antes, se tiver hora).
+  function arquivoAgenda(u) {
+    var c = u.consulta, d = dataConsulta(c), comHora = !!c.hora;
+    function quando(x) {
+      return x.getFullYear() + dois(x.getMonth() + 1) + dois(x.getDate()) + (comHora ? "T" + dois(x.getHours()) + dois(x.getMinutes()) + "00" : "");
+    }
+    function t(s) { return String(s).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1"); }
+    function dobrar(linha) { // linhas curtas (o formato pede no máximo 75 bytes)
+      var out = [];
+      while (linha.length > 60) { out.push(linha.slice(0, 60)); linha = " " + linha.slice(60); }
+      out.push(linha);
+      return out.join("\r\n");
+    }
+    var fim = new Date(d.getTime() + (comHora ? 3600000 : 86400000));
+    var carimbo = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    var levar = levarItens().map(textoPuro);
+    var linhas = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Desmistificando o SUS//Minha UBS//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:" + carimbo + "-" + Math.random().toString(36).slice(2) + "@desmistificando-o-sus",
+      "DTSTAMP:" + carimbo,
+      (comHora ? "DTSTART:" : "DTSTART;VALUE=DATE:") + quando(d),
+      (comHora ? "DTEND:" : "DTEND;VALUE=DATE:") + quando(fim),
+      "SUMMARY:" + t("Consulta no postinho" + (c.obs ? " (" + c.obs + ")" : "") + ": " + u.nome),
+      u.endereco ? "LOCATION:" + t(u.endereco) : "",
+      "DESCRIPTION:" + t((levar.length ? "O que levar:\n- " + levar.join("\n- ") + "\n" : "") + (u.tel ? "Telefone do postinho: " + u.tel : "")),
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + t("Amanhã: consulta no postinho"), "TRIGGER:-P1D", "END:VALARM",
+      comHora ? "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:" + t("Daqui a 2 horas: consulta no postinho") + "\r\nTRIGGER:-PT2H\r\nEND:VALARM" : "",
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    return linhas.filter(Boolean).map(function (l) { return l.indexOf("\r\n") >= 0 ? l : dobrar(l); }).join("\r\n") + "\r\n";
+  }
+
+  function blocoConsulta(u) {
+    var d = dataConsulta(u.consulta);
+    if (!d) {
+      return '<button type="button" class="botao-texto mais-ubs" data-editar-ubs data-foco="ubs-data">+ Anotar minha próxima consulta</button>';
+    }
+    var n = diasAte(d), comHora = !!u.consulta.hora;
+    if (n < 0) {
+      return '<div class="consulta-ubs passou"><p>A consulta de ' + d.getDate() + " de " + MESES[d.getMonth()] + " já passou.</p>" +
+        '<button type="button" class="botao-texto mais-ubs" data-editar-ubs data-foco="ubs-data">+ Anotar a próxima consulta</button></div>';
+    }
+    var falta = n === 0 ? "É hoje!" : n === 1 ? "É amanhã" : "Daqui a " + n + " dias";
+    return '<div class="consulta-ubs' + (n <= 1 ? " perto" : "") + '">' +
+      '<p class="rotulo-ubs">' + SVG_AGENDA + "Próxima consulta</p>" +
+      '<p class="quando-ubs"><strong>' + dataLonga(d, comHora) + '</strong> <span class="falta-ubs">' + falta + "</span></p>" +
+      (u.consulta.obs ? '<p class="obs-ubs">' + esc(u.consulta.obs) + "</p>" : "") +
+      '<button type="button" class="botao-ubs secundario" data-agenda-ubs>' + SVG_AGENDA + "Pôr na agenda do celular</button>" +
+      '<p class="dica-ubs">Em Vitória, confirme ou cancele pelo <a href="palavras.html#palavra-confirma-vitoria">Confirma Vitória</a>.</p></div>';
+  }
+
+  function blocoLevar(u) {
+    var itens = levarItens();
+    if (!itens.length) return "";
+    var marcados = u.levar || [];
+    var feitos = itens.filter(function (_, i) { return marcados.indexOf(i) >= 0; }).length;
+    return '<details class="levar-ubs"><summary>O que levar na consulta <span class="conta-levar">' + feitos + " de " + itens.length + "</span></summary>" +
+      "<ul>" + itens.map(function (it, i) {
+        return '<li><label><input type="checkbox" data-levar="' + i + '"' + (marcados.indexOf(i) >= 0 ? " checked" : "") + "><span>" + it + "</span></label></li>";
+      }).join("") + "</ul></details>";
+  }
+
+  function blocoPerguntas(u) {
+    var id = "perguntas-ubs-" + (++contador);
+    return '<details class="perguntas-ubs"' + (u.perguntas ? " open" : "") + '><summary>Minhas perguntas para a consulta</summary>' +
+      '<label class="so-leitor" for="' + id + '">Minhas perguntas para a consulta</label>' +
+      '<textarea id="' + id + '" data-perguntas-ubs rows="3" maxlength="600" placeholder="Ex.: Posso tomar este remédio junto com o outro?">' + esc(u.perguntas || "") + "</textarea>" +
+      '<p class="dica-ubs">Fica só neste celular. É seu direito entender o seu <a href="palavras.html#palavra-diagnostico">diagnóstico</a> e o tratamento.</p></details>';
   }
 
   // Cartão de bolso: telefones úteis + o postinho guardado, para imprimir (cartao.html).
@@ -441,15 +559,18 @@
     var icone = '<span class="ico-ubs" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 14 L16 4 L29 14Z" fill="#00843F"/><rect x="6" y="13" width="20" height="16" rx="3" fill="#00A859"/><rect x="13" y="18" width="6" height="11" rx="1.5" fill="#fff"/></svg></span>';
     if (!u || !u.nome) {
       return '<div class="cartao-ubs vazio">' + icone +
-        '<div><h2>Minha UBS</h2><p>Guarde o nome e o telefone do seu postinho para achar rápido quando precisar.</p>' +
+        '<div><h2>Minha UBS</h2><p>Guarde os dados do seu postinho e anote a próxima consulta, para achar rápido quando precisar.</p>' +
         '<p class="nota-ubs-curta">Sem cadastro e sem senha. Fica guardado só neste celular.</p>' +
         '<button type="button" class="botao-ubs" data-editar-ubs>Guardar meu postinho</button>' +
         linkCartao + '</div></div>';
     }
+    var horario = u.horario ? '<p class="info-ubs">' + SVG_RELOGIO + "<span>" + esc(u.horario) + "</span></p>" : "";
     var agente = u.agente ? '<p class="agente-ubs">Agente comunitário: <strong>' + esc(u.agente) + "</strong></p>" : "";
     return '<div class="cartao-ubs">' + icone +
-      '<div><p class="rotulo-ubs">Meu postinho</p><h2>' + esc(u.nome) + "</h2>" +
-      ligar(u.tel, "Ligar") + agente + ligar(u.agenteTel, "Ligar para o agente") +
+      '<div><p class="rotulo-ubs">Meu postinho</p><h2>' + esc(u.nome) + "</h2>" + horario +
+      '<div class="acoes-ubs">' + ligar(u.tel, "Ligar") + comoChegar(u.endereco) + "</div>" +
+      agente + ligar(u.agenteTel, "Ligar para o agente") +
+      blocoConsulta(u) + blocoLevar(u) + blocoPerguntas(u) +
       '<button type="button" class="botao-texto" data-editar-ubs>Mudar<span class="so-leitor"> os dados do meu postinho</span></button>' +
       linkCartao + '</div></div>';
   }
@@ -468,14 +589,16 @@
     }
   }
 
-  function campo(id, rotulo, tipo, dica) {
+  function campo(id, rotulo, tipo, dica, extra) {
     return '<label for="' + id + '">' + rotulo + "</label>" +
       (dica ? '<span class="dica" id="' + id + '-dica">' + dica + "</span>" : "") +
       '<input id="' + id + '" name="' + id + '" type="' + tipo + '"' + (tipo === "tel" ? ' inputmode="tel"' : "") +
-      ' autocomplete="off"' + (dica ? ' aria-describedby="' + id + '-dica"' : "") + ">";
+      ' autocomplete="off"' + (dica ? ' aria-describedby="' + id + '-dica"' : "") + (extra || "") + ">";
   }
 
-  function abrir() {
+  var CAMPOS = { "ubs-nome": "nome", "ubs-tel": "tel", "ubs-endereco": "endereco", "ubs-horario": "horario", "ubs-agente": "agente", "ubs-agente-tel": "agenteTel" };
+
+  function abrir(foco) {
     if (!form) {
       form = document.createElement("dialog");
       form.className = "form-ubs";
@@ -483,52 +606,110 @@
       form.innerHTML = '<form method="dialog">' +
         '<h2 id="form-ubs-titulo">Minha UBS</h2>' +
         '<p class="nota-ubs">Não precisa de cadastro. Fica guardado <strong>só neste celular</strong>, neste navegador, até você apagar. Ninguém mais vê, nem nós. Se trocar de celular ou limpar os dados do navegador, é só guardar de novo.</p>' +
-        '<p class="nota-ubs">Não sabe o telefone? Pergunte na recepção do postinho.</p>' +
+        '<p class="nota-ubs">Não sabe o telefone ou o horário? Pergunte na recepção do postinho.</p>' +
+        '<fieldset><legend>Meu postinho</legend>' +
         campo("ubs-nome", "Nome do postinho", "text", "Ex.: UBS do seu bairro") +
-        campo("ubs-tel", "Telefone do postinho (se souber)", "tel") +
-        campo("ubs-agente", "Nome do agente comunitário de saúde (se tiver)", "text") +
-        campo("ubs-agente-tel", "Telefone do agente (se tiver)", "tel") +
+        campo("ubs-tel", "Telefone (se souber)", "tel") +
+        campo("ubs-endereco", "Endereço (se quiser)", "text", "Ex.: rua, número e bairro. Ele só sai do celular se você tocar em \"Como chegar\", que abre o mapa.") +
+        campo("ubs-horario", "Horário (se souber)", "text", "Ex.: segunda a sexta, das 7h às 17h") +
+        "</fieldset>" +
+        '<fieldset><legend>Agente comunitário de saúde</legend>' +
+        campo("ubs-agente", "Nome (se tiver)", "text") +
+        campo("ubs-agente-tel", "Telefone (se tiver)", "tel") +
+        "</fieldset>" +
+        '<fieldset><legend>Próxima consulta</legend>' +
+        campo("ubs-data", "Dia", "date") +
+        campo("ubs-hora", "Hora (se souber)", "time") +
+        campo("ubs-obs", "Com quem ou para quê (se quiser)", "text", "Ex.: médica, dentista, pré-natal") +
+        "</fieldset>" +
         '<p class="erro-ubs" role="alert"></p>' +
         '<div class="botoes-ubs"><button type="submit" class="botao" value="guardar">Guardar</button>' +
         '<button type="submit" class="botao-texto" value="cancelar" formnovalidate>Cancelar</button>' +
-        '<button type="submit" class="botao-texto apagar-ubs" value="apagar" formnovalidate>Apagar</button></div></form>';
+        '<button type="submit" class="botao-texto apagar-ubs" value="apagar" formnovalidate>Apagar tudo</button></div></form>';
       document.body.appendChild(form);
       form.querySelector("form").addEventListener("submit", function (ev) {
         var acao = ev.submitter ? ev.submitter.value : "guardar";
-        if (acao === "apagar") { localStorage.removeItem(CHAVE); preencher(); return; }
+        if (acao === "apagar") { guardar(null); preencher(); return; }
         if (acao !== "guardar") return;
-        var v = function (id) { return form.querySelector("#" + id).value.trim().slice(0, 80); };
+        var v = function (id) { return form.querySelector("#" + id).value.trim().slice(0, 120); };
         var erro = form.querySelector(".erro-ubs");
-        if (!v("ubs-nome")) { ev.preventDefault(); erro.textContent = "Escreva o nome do postinho."; form.querySelector("#ubs-nome").focus(); return; }
-        var tels = [v("ubs-tel"), v("ubs-agente-tel")];
+        var falhou = function (id, msg) { ev.preventDefault(); erro.textContent = msg; form.querySelector("#" + id).focus(); };
+        if (!v("ubs-nome")) return falhou("ubs-nome", "Escreva o nome do postinho.");
+        var tels = ["ubs-tel", "ubs-agente-tel"];
         for (var i = 0; i < tels.length; i++) {
-          var d = digitos(tels[i]).length;
-          if (tels[i] && (d < 8 || d > 13)) {
-            ev.preventDefault();
-            erro.textContent = "Confira o telefone: ele deve ter de 8 a 13 números (com o DDD).";
-            form.querySelector(i ? "#ubs-agente-tel" : "#ubs-tel").focus();
-            return;
-          }
+          var d = digitos(v(tels[i])).length;
+          if (v(tels[i]) && (d < 8 || d > 13)) return falhou(tels[i], "Confira o telefone: ele deve ter de 8 a 13 números (com o DDD).");
         }
-        try {
-          localStorage.setItem(CHAVE, JSON.stringify({ nome: v("ubs-nome"), tel: v("ubs-tel"), agente: v("ubs-agente"), agenteTel: v("ubs-agente-tel") }));
-        } catch (e) {}
-        if (window.SUS.contar) window.SUS.contar("minha-ubs/guardada"); // só o fato; os dados ficam no celular
+        var consulta = { data: v("ubs-data"), hora: v("ubs-hora"), obs: v("ubs-obs") };
+        if ((consulta.hora || consulta.obs) && !consulta.data) return falhou("ubs-data", "Escolha o dia da consulta.");
+        if (consulta.data && !dataConsulta(consulta)) return falhou("ubs-data", "Confira o dia da consulta.");
+        if (consulta.data && diasAte(dataConsulta(consulta)) < 0) return falhou("ubs-data", "Esse dia já passou. Escolha o dia da próxima consulta.");
+        var antes = ler() || {};
+        var novo = { consulta: consulta.data ? consulta : null, perguntas: antes.perguntas || "" };
+        Object.keys(CAMPOS).forEach(function (id) { novo[CAMPOS[id]] = v(id); });
+        // Consulta nova: a lista do que levar começa desmarcada.
+        var mesma = antes.consulta && novo.consulta && antes.consulta.data === novo.consulta.data;
+        novo.levar = mesma ? antes.levar || [] : [];
+        guardar(novo);
+        contar("minha-ubs/guardada");
+        if (novo.consulta && !mesma) contar("minha-ubs/consulta");
         preencher();
       });
     }
     var u = ler() || {};
-    form.querySelector("#ubs-nome").value = u.nome || "";
-    form.querySelector("#ubs-tel").value = u.tel || "";
-    form.querySelector("#ubs-agente").value = u.agente || "";
-    form.querySelector("#ubs-agente-tel").value = u.agenteTel || "";
+    Object.keys(CAMPOS).forEach(function (id) { form.querySelector("#" + id).value = u[CAMPOS[id]] || ""; });
+    var c = u.consulta || {};
+    form.querySelector("#ubs-data").value = c.data || "";
+    form.querySelector("#ubs-hora").value = c.hora || "";
+    form.querySelector("#ubs-obs").value = c.obs || "";
+    var hoje = new Date();
+    form.querySelector("#ubs-data").min = hoje.getFullYear() + "-" + dois(hoje.getMonth() + 1) + "-" + dois(hoje.getDate());
     form.querySelector(".erro-ubs").textContent = "";
     form.querySelector(".apagar-ubs").hidden = !u.nome;
     form.showModal();
+    var alvo = foco && u.nome ? form.querySelector("#" + foco) : null;
+    if (alvo) alvo.focus();
   }
 
   document.addEventListener("click", function (ev) {
-    if (ev.target.closest("[data-editar-ubs]") && typeof HTMLDialogElement !== "undefined") abrir();
+    var editar = ev.target.closest("[data-editar-ubs]");
+    if (editar && typeof HTMLDialogElement !== "undefined") abrir(editar.getAttribute("data-foco"));
+    if (ev.target.closest("[data-agenda-ubs]")) {
+      var u = ler();
+      if (!u || !dataConsulta(u.consulta)) return;
+      var a = document.createElement("a");
+      a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(arquivoAgenda(u));
+      a.download = "consulta-postinho.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.parentNode.removeChild(a);
+      contar("minha-ubs/agenda");
+    }
+    if (ev.target.closest("[data-como-chegar-ubs]")) contar("minha-ubs/como-chegar");
+  });
+  document.addEventListener("change", function (ev) {
+    var caixa = ev.target.closest("[data-levar]");
+    if (!caixa) return;
+    var u = ler();
+    if (!u) return;
+    var lista = [];
+    var detalhes = caixa.closest(".levar-ubs");
+    detalhes.querySelectorAll("[data-levar]").forEach(function (x) { if (x.checked) lista.push(+x.getAttribute("data-levar")); });
+    u.levar = lista;
+    guardar(u);
+    detalhes.querySelector(".conta-levar").textContent = lista.length + " de " + detalhes.querySelectorAll("[data-levar]").length;
+  });
+  var espera = null;
+  document.addEventListener("input", function (ev) {
+    var caixa = ev.target.closest("[data-perguntas-ubs]");
+    if (!caixa) return;
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      var u = ler();
+      if (!u) return;
+      u.perguntas = caixa.value.slice(0, 600);
+      guardar(u);
+    }, 400);
   });
   // Cartão de bolso: botão de imprimir.
   var imprimir = document.querySelector("[data-imprimir]");
@@ -536,8 +717,10 @@
     imprimir.hidden = false;
     imprimir.addEventListener("click", function () { window.print(); });
   }
-  window.SUS.minhaUbs = { ler: ler, preencher: preencher };
+  window.SUS.minhaUbs = { ler: ler, preencher: preencher, arquivoAgenda: arquivoAgenda };
   preencher();
+  // A lista "O que levar" (id="levar-dados") vem depois deste script na página: desenha de novo quando ela chegar.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { preencher(); });
 })();
 
 // ---------- Passos do encaminhamento: cada passo acende quando aparece na tela ----------
@@ -746,7 +929,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     else if (b.matches("a.termo[data-palavra]")) window.SUS.contar("palavra/" + b.getAttribute("data-palavra").replace(/^palavra-/, ""));
     else if (b.matches("[data-imprimir]")) window.SUS.contar("cartao-de-bolso/imprimir");
     else if (b.matches(".como-chegar")) window.SUS.contar("mapa/" + (location.hash.slice(3) || "pagina"));
-    else if (b.matches("a.ligar-ubs")) window.SUS.contar("ligar/minha-ubs"); // o número da pessoa nunca é enviado
+    else if (b.matches("a.ligar-ubs:not([data-como-chegar-ubs])")) window.SUS.contar("ligar/minha-ubs"); // o número da pessoa nunca é enviado
     else if (b.matches('a[href^="tel:"]')) {
       var numero = b.getAttribute("href").slice(4);
       window.SUS.contar("ligar/" + (/^(192|193|136|188)$/.test(numero) ? numero : "outro"));

@@ -303,8 +303,11 @@ Resumo: O postinho é a principal porta de entrada do SUS. Lá, uma equipe perto
 - Cuida de sintomas leves, como gripe, febre baixa e dor de garganta. (Fonte: 12, 22)
 
 #### O que levar
-- Documento com foto e CPF. Para pegar remédio, leve também a receita. (Fonte: 37)
-- Ainda não tem o Cartão SUS? Em Vitória, dá para fazer na UBS. (Fonte: 34)
+- Documento com foto e CPF. (Fonte: 34, 37)
+- Cartão SUS. Ainda não tem? Em Vitória, dá para fazer na UBS. (Fonte: 34)
+- As receitas e o nome dos remédios que você usa. Para pegar remédio, leve também a receita. (Fonte: 8, 37)
+- Os resultados dos exames que você já fez. (Fonte: 8)
+- A caderneta de vacinação. Na gravidez, a caderneta da gestante, em todas as consultas. (Fonte: 7, 25)
 
 #### Como marcar em Vitória
 - Faça um cadastro na UBS do seu bairro. Cada equipe cuida das pessoas de uma área. (Fonte: 34)
