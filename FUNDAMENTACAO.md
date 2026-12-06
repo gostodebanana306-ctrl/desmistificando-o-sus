@@ -295,6 +295,29 @@ A cidade **não tem UPA com esse nome**. A Secretaria Municipal de Saúde (Semus
 
 **Ponto de atenção:** a página dos PA lista "sangramentos" entre os motivos para ir ao PA [33], e o site manda ao 192 o "sangramento forte que não para". As duas coisas não se contradizem (sangramento leve ou moderado → PA; forte e que não para → 192), mas a distinção é dos autores. Ver o item 2 da seção 5.
 
+## 4.6 Teste seus conhecimentos (rodadas e medalhas)
+
+**Desenho.** São 2 jogos ("Mito ou verdade" e "Você decide"), cada um com 3 rodadas de 8 itens, 48 itens no total. Cada item tem a explicação com a fonte (as mesmas referências da cartilha) e está em `conteudo/teste.md`.
+
+| Rodada | Medalha | Tema | O que treina |
+|---|---|---|---|
+| 1 | Postinho | O básico do SUS | Postinho como porta de entrada; o que ele faz; quando não chamar o SAMU |
+| 2 | UPA | Urgência e caminhos | Classificação de risco, regulação, volta ao postinho, casos de UPA × postinho |
+| 3 | SAMU | Sinais de alerta e direitos | Infarto atípico, falta de ar grave, AVC, dengue, criança, intoxicação, acidente; direitos (Res. CNS 553, Lei 14.737) |
+
+**Critério da medalha:** 6 de 8 (75%), o mesmo corte usado antes no selo. A rodada seguinte abre quando a anterior é vencida. O selo "Sei usar o SUS" vem com as 3 medalhas. Tudo fica guardado só no aparelho.
+
+**Sensibilidade e especificidade nos casos:**
+- **Sinais de alerta (192):** os casos que pedem o 192 foram escritos com os sinais das fontes oficiais. Exemplos: infarto sem dor no peito em idoso com diabetes [21, 28]; "não consegue falar uma frase inteira" e "lábios roxos" [29]; convulsão, envenenamento e acidente de moto [12].
+- **Não sobrecarregar a urgência:** há casos que parecem urgentes, mas são do postinho ou da UPA. Exemplos:
+  - postinho: febre baixa há dias sem sinais de alerta [12, 22]; ardência ao urinar [22]; dor nas costas antiga sem sinais de alerta [12, 22]; pressão alta sem sintomas [37];
+  - UPA: cólica de rim e vômito que não para [12, 13].
+
+  Eles treinam a especificidade, para que nem todo susto vire 192.
+- Os casos de **grupos de risco** (bebê com respiração rápida, dengue com sinais de alarme) levam ao serviço de urgência, como no "Pra onde eu vou?" [24, 26].
+
+**Vitória:** nas respostas de UPA, o site diz "UPA 24h (em Vitória, Pronto Atendimento)" [33].
+
 ## 5. O que ainda depende dos autores (deste dossiê)
 
 1. Confirmar a decisão UPA × SAMU para infarto, AVC, falta de ar e convulsão (3.8).
@@ -304,4 +327,5 @@ A cidade **não tem UPA com esse nome**. A Secretaria Municipal de Saúde (Semus
 5. Ler o artigo do BE-FAST antes de citar os números (3.3).
 6. Copiar o §4º da Primeira diretriz da Resolução CNS 553/2017 (3.9).
 7. Os pontos locais de Vitória que as páginas da Semus não cobrem: como a regulação avisa a data ao paciente e qual serviço atende fraturas (a página dos PA não fala de ortopedia).
-8. Decidir se as portarias são citadas pela versão original ou pelas Portarias de Consolidação de 2017. Sugestão: citar a original e indicar entre parênteses a consolidação onde ela está hoje, conferindo o anexo no texto oficial.
+8. Revisar os 48 itens do teste (`conteudo/teste.md`), em especial o caso "pressão 15 por 9 sem sintomas → postinho".
+9. Decidir se as portarias são citadas pela versão original ou pelas Portarias de Consolidação de 2017. Sugestão: citar a original e indicar entre parênteses a consolidação onde ela está hoje, conferindo o anexo no texto oficial.

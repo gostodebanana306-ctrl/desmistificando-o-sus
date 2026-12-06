@@ -833,12 +833,16 @@ def ler_teste(md):
             atual = {"id": s[4:].strip()}
             (mitos if parte == "mitos" else casos).append(atual)
             continue
-        m = re.match(r"^(Frase|Situação|Resposta|Explicação):\s*(.*)$", s)
+        m = re.match(r"^(Frase|Situação|Resposta|Explicação|Rodada):\s*(.*)$", s)
         if not m or atual is None:
             falha(f"linha {n}: não entendi '{s}'")
         campo, valor = m.group(1), m.group(2).strip()
         if campo == "Resposta":
             atual["resposta"] = valor.lower()
+        elif campo == "Rodada":
+            if valor not in ("1", "2", "3"):
+                falha(f"linha {n}: Rodada deve ser 1, 2 ou 3")
+            atual["rodada"] = int(valor)
         else:
             atual[{"Frase": "texto", "Situação": "texto", "Explicação": "explicacao"}[campo]] = inline(valor, ref)
     for item in mitos:
@@ -852,6 +856,13 @@ def ler_teste(md):
             falha(f"'{item['id']}' está sem frase/situação ou sem explicação")
     if not mitos or not casos:
         falha("precisa ter itens em 'Mito ou verdade' e em 'Você decide'")
+    for nome, lista in (("Mito ou verdade", mitos), ("Você decide", casos)):
+        for item in lista:
+            item.setdefault("rodada", 1)
+        for r in (1, 2, 3):
+            q = sum(1 for item in lista if item["rodada"] == r)
+            if q and q < 4:
+                print(f"Atenção: '{nome}' tem só {q} itens na rodada {r}.")
     return {"mitos": mitos, "casos": casos}
 
 

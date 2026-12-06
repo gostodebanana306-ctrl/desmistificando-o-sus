@@ -23,7 +23,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 19"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
+| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 20"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
 
 ## Parte 1 — Android (≈ 25 min)
 
@@ -39,10 +39,10 @@ Todos os outros: ok
 | 6 | Abra a [cartilha](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/cartilha.html) e toque numa palavra **sublinhada com pontinhos** (ex.: "postinho"). | Abre um balão com a explicação. O ✕ fecha. |
 | 7 | Na cartilha, role até a seção 5, feche a aba e abra a [cartilha](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/cartilha.html) de novo. | Aparece **"Você parou em 5. Urgência e emergência"** com **"Continuar de onde parei"**. |
 | 8 | Abra o [Palavras do SUS](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/palavras.html) e digite **vacina**. | Aparece **"Na cartilha"** com trechos e a palavra destacada. Tocar num trecho leva à cartilha. |
-| 9 | Abra o [teste](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/teste.html#casos) ("Você decide") e jogue até o fim, tentando acertar 6 ou mais. | O celular **vibra** a cada resposta. No fim, aparecem o **selo** e "Reveja o que você errou" (se errou algo). |
-| 10 | No fim do teste, toque em **"Compartilhar meu selo"**. | Abre o **menu de compartilhar** do celular com a imagem do selo. (Não precisa enviar.) |
+| 9 | Abra o [teste](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/teste.html#casos-1) ("Você decide", rodada 1) e jogue até o fim, tentando acertar 6 ou mais. | O celular **vibra** a cada resposta. No fim, aparecem a **medalha** e "Reveja o que você errou" (se errou algo). |
+| 10 | No fim de uma rodada, toque em **"Desafiar um amigo"**. (Se ganhou as 3 medalhas, toque em **"Compartilhar meu selo"**.) | Abre o **menu de compartilhar** do celular. (Não precisa enviar.) |
 
-### Novidades das versões 18 e 19 (7 min)
+### Novidades das versões 18 a 20 (9 min)
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
@@ -57,6 +57,10 @@ Todos os outros: ok
 | N9 | Abra o [resultado da UPA](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#r-upa) e abra **"Onde fica em Vitória"**. | Aparecem o **PA Praia do Suá** e o **PA São Pedro**, com endereço. Tocar no telefone abre o discador (não precisa ligar). |
 | N10 | Abra o [resultado do postinho](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#r-ubs) e abra **"Como marcar em Vitória"** e **"Horário"**. | Cadastro, Confirma Vitória e o horário das UBS, com as 6 que abrem até mais tarde. |
 | N11 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html#como-citar). | A seção **"Como citar"** com a referência no formato da ABNT. |
+| N12 | Abra o [teste](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/teste.html). | No topo, 3 medalhas cinzas: **Postinho, UPA e SAMU**. |
+| N13 | Toque em **Você decide**. | Lista com 3 rodadas. Só a **rodada 1** está aberta; as outras têm um cadeado. |
+| N14 | Jogue a rodada 1 e acerte 6 ou mais. | Aparece a **medalha Postinho** com confete, e a rodada 2 abre. Voltando ao menu, a medalha está colorida. Feche o site e abra de novo: a medalha continua lá. |
+| N15 | (Opcional) Ganhe as 3 medalhas. | Aparece o **selo "Sei usar o SUS"** com o botão de compartilhar. |
 
 ### Funções do celular (7 min)
 

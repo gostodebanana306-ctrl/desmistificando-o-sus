@@ -156,37 +156,65 @@ function servidor() {
   console.log("4. Teste");
   await p.goto(BASE + "teste.html");
   const dados = await p.evaluate(() => JSON.parse(document.getElementById("dados-teste").textContent));
+  // Banco: 3 rodadas de 8 em cada jogo.
+  for (const modo of ["mitos", "casos"]) {
+    const porRodada = [1, 2, 3].map((r) => dados[modo].filter((x) => (x.rodada || 1) === r).length);
+    ok(porRodada.every((q) => q === 8), modo + ": 3 rodadas de 8 itens (" + porRodada.join(", ") + ")");
+  }
+  await p.evaluate(() => localStorage.setItem("sus-medalhas", "{}"));
   await p.goto(BASE + "teste.html#mitos");
   await p.waitForTimeout(300);
-  for (let i = 0; i < dados.mitos.length; i++) {
+  ok((await p.$$(".lista-rodadas a.rodada")).length === 1 && (await p.$$(".lista-rodadas .rodada.fechada")).length === 2,
+    "no começo, só a rodada 1 está aberta");
+  await p.goto(BASE + "teste.html#casos-3");
+  await p.waitForTimeout(300);
+  ok(p.url().endsWith("#casos"), "rodada fechada volta para a escolha da rodada");
+  await p.goto(BASE + "teste.html#mitos-1");
+  await p.waitForTimeout(300);
+  const r1 = dados.mitos.filter((x) => (x.rodada || 1) === 1);
+  for (let i = 0; i < r1.length; i++) {
     await p.click(".escolha .botao >> nth=0");
     await p.waitForTimeout(100);
     await p.click(".seguir button");
     await p.waitForTimeout(100);
   }
-  ok((await p.$(".fim-teste .placar")) !== null, "Mito ou verdade vai até o fim");
+  ok((await p.$(".fim-teste")) !== null, "Mito ou verdade: a rodada 1 vai até o fim");
   {
-    // Sempre "Mito": erra todas as verdades. A revisão mostra uma explicação por erro.
-    const verdades = dados.mitos.filter((m) => m.resposta === "verdade").length;
+    // Sempre "Mito": erra todas as verdades da rodada. A revisão mostra uma explicação por erro.
+    const verdades = r1.filter((m) => m.resposta === "verdade").length;
     ok((await p.$$(".reveja li")).length === verdades, "\"Reveja o que você errou\" mostra os " + verdades + " erros");
   }
-  await p.goto(BASE + "teste.html#casos");
-  await p.waitForTimeout(300);
-  // O jogo pode sortear a ordem: a resposta certa é lida do próprio caso na tela.
-  for (let i = 0; i < dados.casos.length; i++) {
-    const texto = (await p.textContent(".balao-caso h2")).trim();
-    const caso = dados.casos.find((c) => c.texto.replace(/<[^>]+>/g, "").trim() === texto);
-    await p.click('.porta-escolha[data-r="' + (caso ? caso.resposta : "ubs") + '"]', { force: true });
-    await p.waitForTimeout(100);
-    await p.click(".retorno button");
-    await p.waitForTimeout(120);
+  // Você decide: acertando tudo nas 3 rodadas, ganha as 3 medalhas e o selo.
+  // O jogo sorteia a ordem: a resposta certa é lida do próprio caso na tela.
+  for (const r of [1, 2, 3]) {
+    await p.goto(BASE + "teste.html#casos-" + r);
+    await p.waitForTimeout(300);
+    const lista = dados.casos.filter((x) => (x.rodada || 1) === r);
+    for (let i = 0; i < lista.length; i++) {
+      const texto = (await p.textContent(".balao-caso h2")).trim();
+      const caso = lista.find((c) => c.texto.replace(/<[^>]+>/g, "").trim() === texto);
+      await p.click('.porta-escolha[data-r="' + (caso ? caso.resposta : "ubs") + '"]', { force: true });
+      await p.waitForTimeout(80);
+      await p.click(".retorno button");
+      await p.waitForTimeout(100);
+    }
+    if (r < 3) ok((await p.$(".medalha.grande.ganha")) !== null, "Você decide: a rodada " + r + " dá a medalha " + ["Postinho", "UPA"][r - 1]);
   }
-  ok((await p.$(".selo-sus")) !== null, "Você decide: acertando tudo, ganha o selo");
+  ok((await p.$(".selo-sus")) !== null, "Você decide: com as 3 medalhas, ganha o selo");
   {
     const ev = await p.evaluate(() => window.SUS.eventos);
-    ok(ev.includes("teste/selo") && ev.includes("teste/casos/" + dados.casos.length + "-de-" + dados.casos.length),
-      "conta a pontuação e o selo do teste (" + ev.join(", ") + ")");
+    ok(ev.includes("teste/selo") && ev.includes("teste/medalha/3") && ev.includes("teste/casos/r3/8-de-8"),
+      "conta a pontuação, as medalhas e o selo (" + ev.slice(-5).join(", ") + ")");
   }
+  await p.goto(BASE + "teste.html#inicio");
+  await p.waitForTimeout(300);
+  ok((await p.$$(".estante-medalhas .medalha.ganha")).length === 3, "o menu mostra as 3 medalhas ganhas");
+  {
+    await p.addScriptTag({ path: AXE });
+    const r = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((v) => v.id));
+    ok(r.length === 0, "menu do teste com medalhas sem erro de acessibilidade" + (r.length ? ": " + r.join(", ") : ""));
+  }
+  await p.evaluate(() => { localStorage.setItem("sus-medalhas", "{}"); localStorage.setItem("sus-selo", "0"); });
 
   // 7. Palavras do SUS
   console.log("7. Palavras do SUS");

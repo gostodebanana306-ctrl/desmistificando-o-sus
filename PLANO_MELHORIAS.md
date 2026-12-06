@@ -324,7 +324,7 @@ O Gabriel aprovou o plano em 6 dez. 2026 e deixou a ordem e os detalhes por cont
 |---|---|
 | 1 | ✔ feito (v18): perguntas alinhadas a SAMU 192, Infarto, AVC (MS e diretriz Sesa-ES 2025), Caderno de Atenção Básica 28, Caderneta da Gestante 2026, Caderneta da Criança e manual da dengue 2024. Novas perguntas: gestante, criança, dengue. Teste do AVC = Escala de Cincinnati, com aviso para os outros sinais (BE-FAST). Fundamentação pergunta por pergunta em `FUNDAMENTACAO.md`. Decisões para os autores na seção 5 desse arquivo. |
 | 2 | ✔ feito (v19): painéis dos andares com resumo (onde fica, para quê, como chegar, nova coluna da tabela da seção 1), blocos com ícone, exemplos em cartões, lista com ícones em "Como usar o postinho" e os 2 caminhos até o hospital em destaque. No 1º andar, quadro "Por que começar pelo postinho?" com fonte em cada frase. O texto continua o da cartilha. |
-| 3 | ⏳ na fila |
+| 3 | ✔ feito (v20): 2 jogos × 3 rodadas de 8 (48 itens, 32 novos), cada um com fonte na explicação. Medalhas Postinho, UPA e SAMU (6 de 8 para ganhar; a rodada seguinte abre); selo com as 3 medalhas; tudo guardado só no celular. Casos novos de sinais de alerta (sensibilidade) e de casos que parecem urgentes, mas são do postinho (especificidade). Fundamentação em FUNDAMENTACAO.md, seção 4.6. |
 | 4 | ◐ fase 1 feita (v17): aviso "sem cadastro, fica só neste celular" na tela e no formulário. Novas funções na fase 5. |
 | 5 | ⏳ na fila |
 | 6 | ⏳ na fila |
