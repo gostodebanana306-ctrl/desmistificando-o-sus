@@ -916,7 +916,9 @@ def data_atualizacao():
 # ---------- PDF para imprimir ----------
 
 PDF_IMPRESSO = RAIZ / "impresso" / "pdf" / "cartilha-A5.pdf"
-FONTES_DO_PDF = ["conteudo", "impresso/template-cartilha.html", "impresso/impresso.css", "impresso/build_impresso.py"]
+FONTES_DO_PDF = ["conteudo", "impresso/template-cartilha.html", "impresso/impresso.css", "impresso/build_impresso.py",
+                 "impresso/template-folder.html", "impresso/folder.css"]
+PDF_FOLDER = RAIZ / "impresso" / "pdf" / "folder-A4.pdf"
 
 
 def _git(*args):
@@ -940,11 +942,15 @@ def pdf_desatualizado():
 
 
 def copiar_pdf():
-    """O site oferece o livreto para baixar: copia o PDF do impresso para site/ (fora do git)."""
+    """O site oferece o livreto e o folder para baixar: copia os PDFs do impresso para site/ (fora do git)."""
     if PDF_IMPRESSO.exists():
         (SITE / "cartilha-para-imprimir.pdf").write_bytes(PDF_IMPRESSO.read_bytes())
     else:
         print("Atenção: falta impresso/pdf/cartilha-A5.pdf (o link 'Baixar para imprimir' vai quebrar).")
+    if PDF_FOLDER.exists():
+        (SITE / "folder-para-imprimir.pdf").write_bytes(PDF_FOLDER.read_bytes())
+    else:
+        print("Atenção: falta impresso/pdf/folder-A4.pdf (o link da versão resumida vai quebrar).")
     if pdf_desatualizado():
         print("Atenção: o texto mudou depois do último PDF. Gere de novo: python3 impresso/build_impresso.py && node impresso/gerar-pdf.js")
 

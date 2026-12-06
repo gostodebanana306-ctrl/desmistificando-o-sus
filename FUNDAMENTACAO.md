@@ -366,6 +366,31 @@ Todos os itens vêm da **Carta dos Direitos e Deveres da Pessoa Usuária da Saú
 
 **Sublinhado nas outras páginas:** palavras muito comuns (acompanhante, febre, internação, receita, vacina) não ficam sublinhadas, para não poluir a leitura (`Marcar: não`). Elas continuam na página Palavras do SUS e na busca.
 
+## 4.9 Revisão da cartilha completa e versão resumida (6 dez. 2026)
+
+**Revisão frase por frase de `conteudo/cartilha.md`.** Toda frase sem fonte foi conferida. As que já tinham `[REVISAR]` continuam marcadas para os autores. Mudou isto:
+
+| Onde | Antes | Agora | Por quê |
+|---|---|---|---|
+| Seção 1 | "...hospitais e da vigilância em saúde." | "...E faz a **vigilância em saúde**: fica de olho nas doenças e nos riscos à saúde, para prevenir e controlar esses problemas." (Fonte: 2, 3) | "Vigilância em saúde" é termo técnico; a explicação segue a Lei 8.080, art. 6º (vigilância sanitária: "prevenir riscos à saúde"; vigilância epidemiológica: "prevenção e controle das doenças"), conferida no planalto.gov.br em 6 dez. 2026. |
+| Seção 3, passo 1 | sem fonte | (Fonte: 4, 8) | O postinho como porta de entrada e a avaliação antes do encaminhamento. |
+| Seção 3, dica | sem fonte | (Fonte: 34) | A página das UBS de Vitória pede para atualizar telefone e endereço. |
+| Seção 5, UPA | "Use quando o problema não pode esperar e o postinho está fechado." | "Use quando o problema precisa de atendimento na hora." (Fonte: 33) | A página da UPA 24h (fonte 13) não fala do postinho fechado. A de Vitória (fonte 33) diz que os PA são para quem precisa de "assistência médica imediata". |
+| Seção 5, classificação de risco | "um caso leve pode esperar **muitas horas**. Se o seu caso é leve, o postinho **costuma ser** o lugar certo." | "quem tem um caso leve pode esperar mais. **Se o seu caso não é urgente, o melhor lugar é o seu postinho.**" (Fonte: 33) | "Muitas horas" não está em nenhuma fonte. A fonte 33 diz que "problemas de saúde não urgentes podem ser avaliados preferencialmente na rede de atenção primária". |
+| Seção 5, título | "Sinais de perigo que pedem atendimento de urgência agora (o SAMU 192 é para quando não der para ir ou for grave):" | "Sinais de perigo na gestante, na criança e na dengue. Não espere: procure atendimento na hora, no lugar indicado em cada item." | O título antigo era longo e misturava regras. Cada item já diz onde ir, com a sua fonte. |
+
+As mesmas frases mudaram no teste (`teste.md`, item "upa-rapida") e nos roteiros dos vídeos 3 e 5 (`videos/roteiros.md`).
+
+**Versão resumida (folder).** Uma folha A4, frente e verso, dobrada em três, com QR code para o site. O texto fica em `conteudo/cartilha-resumida.md`. **Toda frase é copiada, inteira, da cartilha completa**, com a mesma fonte. O `impresso/build_impresso.py` confere isso e para com erro se uma frase for mudada, cortada no meio ou ganhar uma fonte que não é a dela. Os números das fontes são os mesmos da cartilha completa; o verso traz o título de cada fonte usada.
+
+**O que entrou e por quê:**
+- **Sinais de alerta e teste do AVC** ficam na aba, a primeira parte que a pessoa vê ao abrir o folder. São os casos em que errar a porta custa mais.
+- **O que é o SUS e a escada dos três degraus** (a mesma tabela da seção 1).
+- **O postinho como porta de entrada**: o que ele resolve, o que levar e o caminho até o especialista.
+- **UPA 24h**, com os endereços dos PA de Vitória, e **quem é atendido primeiro**.
+- **Quatro direitos** e o **136**.
+- **Ficaram só na cartilha completa:** a seção 4 (hospitais), as 12 situações da seção 6, os sinais de perigo da gestante, da criança e da dengue, e a maior parte dos direitos. O QR code leva até eles.
+
 ## 5. O que ainda depende dos autores (deste dossiê)
 
 1. Confirmar a decisão UPA × SAMU para infarto, AVC, falta de ar e convulsão (3.8).
@@ -377,3 +402,4 @@ Todos os itens vêm da **Carta dos Direitos e Deveres da Pessoa Usuária da Saú
 7. Os pontos locais de Vitória que as páginas da Semus não cobrem: como a regulação avisa a data ao paciente e qual serviço atende fraturas (a página dos PA não fala de ortopedia).
 8. Revisar os 48 itens do teste (`conteudo/teste.md`), em especial o caso "pressão 15 por 9 sem sintomas → postinho".
 9. Decidir se as portarias são citadas pela versão original ou pelas Portarias de Consolidação de 2017. Sugestão: citar a original e indicar entre parênteses a consolidação onde ela está hoje, conferindo o anexo no texto oficial.
+10. Revisar a versão resumida (`conteudo/cartilha-resumida.md`): conferir se os trechos escolhidos são os mais importantes e se os sinais de perigo da gestante, da criança e da dengue devem entrar também (hoje não cabem; seria preciso tirar outra parte).

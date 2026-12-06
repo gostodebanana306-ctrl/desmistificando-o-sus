@@ -4,6 +4,7 @@
 // Saídas em impresso/pdf/ (fora do git):
 //   cartilha-A5.pdf   páginas na ordem de leitura (para ler na tela e revisar)
 //   banner-60x90.pdf  banner vertical
+//   folder-A4.pdf     versão resumida: folha A4 deitada, frente e verso, dobrada em três
 // Um livreto dobrado precisa de um número de páginas múltiplo de 4. Se faltar, o script
 // acrescenta páginas de "Anotações" antes da contracapa.
 const fs = require("fs");
@@ -47,5 +48,21 @@ function contarPaginas(buf) {
   await banner.evaluate(() => document.fonts.ready);
   fs.writeFileSync(path.join(saida, "banner-60x90.pdf"), await banner.pdf(opcoes));
   console.log("Gerado: impresso/pdf/banner-60x90.pdf");
+  // Versão resumida: folder A4, frente e verso, dobrado em três
+  const folder = await navegador.newPage();
+  await folder.goto("file://" + path.join(pasta, "folder.html"));
+  await folder.evaluate(() => document.fonts.ready);
+  const cheios = await folder.evaluate(() =>
+    [...document.querySelectorAll(".painel")]
+      .filter((p) => p.scrollHeight > p.clientHeight + 1)
+      .map((p) => p.dataset.painel + " (sobram " + Math.round((p.scrollHeight - p.clientHeight) * 25.4 / 96) + " mm)"));
+  if (cheios.length) {
+    console.error("Erro: o texto não cabe nestes painéis do folder: " + cheios.join(", ") +
+      ". Corte frases em conteudo/cartilha-resumida.md.");
+    process.exitCode = 1;
+  }
+  const pdfFolder = await folder.pdf(opcoes);
+  fs.writeFileSync(path.join(saida, "folder-A4.pdf"), pdfFolder);
+  console.log("Gerado: impresso/pdf/folder-A4.pdf (" + contarPaginas(pdfFolder) + " páginas: fora e dentro)");
   await navegador.close();
 })();

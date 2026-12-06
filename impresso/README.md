@@ -1,6 +1,6 @@
 # impresso/
 
-Versão impressa da cartilha: livreto A5 (uma folha A4 dobrada ao meio), 500 exemplares previstos, e banners (5 previstos).
+Versão impressa da cartilha: livreto A5 (uma folha A4 dobrada ao meio), 500 exemplares previstos, banners (5 previstos) e a **versão resumida**: um folder A4 dobrado em três, com QR code para o site.
 
 > **STATUS: RASCUNHO — pendente de revisão dos autores.** O PDF mostra as marcas ⚠ REVISAR e "telefone local" de propósito, para a revisão. Não mandar para a gráfica antes de a cartilha sair de rascunho.
 
@@ -10,6 +10,8 @@ Versão impressa da cartilha: livreto A5 (uma folha A4 dobrada ao meio), 500 exe
 |---|---|
 | `pdf/cartilha-A5.pdf` | **O livreto para ler e revisar**, página por página. É também o arquivo para mandar à gráfica. |
 | `pdf/banner-60x90.pdf` | **O banner** vertical de 60 x 90 cm (PDF vetorial: pode ser ampliado para 80 x 120 cm sem perder qualidade). |
+| `pdf/folder-A4.pdf` | **A versão resumida** (folder): 2 páginas A4 deitadas, frente e verso, para dobrar em três. |
+| `template-folder.html` e `folder.css` | Visual do folder, verso (QR code, telefones, fontes e créditos) e capa. O texto dos painéis vem de `conteudo/cartilha-resumida.md`. |
 | `template-banner.html` e `banner.css` | Texto e visual do banner. As frases foram copiadas da cartilha (seções 1, 2, 3 e 5), com as fontes. Se a cartilha mudar, confira o banner. |
 | `template-cartilha.html` | Capa, "Antes de começar", guia rápido, contracapa e a ordem das partes |
 | `impresso.css` | Tamanho da página, cores, fontes e números de página |
@@ -51,6 +53,24 @@ O texto **não** é escrito aqui. Ele vem dos mesmos arquivos do site: `conteudo
 7. Contracapa: QR code do site, os números 192, 136 e 188, e os créditos.
 
 Letra do texto: 10,5 pt (Nunito). Títulos em Baloo 2. As mesmas cores do site.
+
+## A versão resumida (folder)
+
+Uma folha **A4 deitada, frente e verso, dobrada em três** (dobra para dentro, como um folder de posto de saúde).
+
+| Folha | Esquerda (97 mm) | Meio (100 mm) | Direita (100 mm) |
+|---|---|---|---|
+| 1 (fora) | Aba: sinais de alerta, teste do AVC e quando **não** ligar 192 | Verso: QR code, 192/136/188, fontes e créditos | **Capa** |
+
+| Folha | Esquerda (100 mm) | Meio (100 mm) | Direita (97 mm) |
+|---|---|---|---|
+| 2 (dentro) | O que é o SUS, a escada dos três degraus e as ideias principais | O postinho: o que resolve, o que levar e o caminho até o especialista | UPA 24h (com os PA de Vitória), quem é atendido primeiro, direitos e o 136 |
+
+**Como imprimir:** frente e verso, **virando pela borda curta**. Dobre primeiro a parte da direita da folha 2 (a de 97 mm, a "aba") para dentro; depois dobre a capa por cima. Há marquinhas de dobra no alto e no pé da folha. Ao abrir a capa, a primeira coisa que aparece são os sinais de alerta.
+
+**O texto** fica em `conteudo/cartilha-resumida.md` e **toda frase é copiada, inteira, da cartilha completa**, com a mesma fonte. O `build_impresso.py` confere isso: se a cartilha mudar e o folder ficar diferente, ele para com erro e diz qual frase. O `gerar-pdf.js` também avisa se algum painel ficar com texto demais.
+
+Letra: 9,3 pt no texto (a lista de fontes do verso é menor). As cores e o desenho da capa são os mesmos do livreto e do site.
 
 ## O banner
 

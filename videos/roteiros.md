@@ -53,9 +53,9 @@ Fim de todos os vídeos (3 s): logo "Desmistificando o SUS", o QR code do site e
 |---|---|---|---|
 | 0–4 s | Bonequinho correndo para a UPA com um relógio gigante. | "Vou na UPA que é mais rápido." Será? | **?** vermelho |
 | 4–16 s | Fila na UPA; uma profissional avalia cada pessoa na entrada. | Na UPA, não é por ordem de chegada. Um profissional avalia cada pessoa logo na entrada. Quem está mais grave é atendido primeiro. (Fonte: 14) [REVISAR: fonte não pôde ser aberta] | Selo **CLASSIFICAÇÃO DE RISCO** |
-| 16–24 s | Relógio girando rápido; bonequinho com gripe esperando. | Por isso, um caso leve pode esperar muitas horas. | Relógio |
+| 16–24 s | Relógio girando rápido; bonequinho com gripe esperando. | Por isso, quem tem um caso leve pode esperar mais. | Relógio |
 | 24–40 s | Porta amarela; ícones: termômetro "39 °C", band-aid, osso, vômito. | A UPA atende casos que precisam de atendimento rápido: febre acima de 39 °C, corte com pouco sangue, suspeita de fratura, vômito que não para. Ela fica aberta 24 horas, todos os dias. (Fonte: 13) | Selo **UPA 24h** |
-| 40–50 s | Porta verde; bonequinho com gripe entrando. | Se o seu caso é leve, o postinho costuma ser o lugar certo. | Selo **POSTINHO** |
+| 40–50 s | Porta verde; bonequinho com gripe entrando. | Se o seu caso não é urgente, o melhor lugar é o seu postinho. (Fonte: 33) | Selo **POSTINHO** |
 | 50–55 s | Cartão de fonte. | | "Ministério da Saúde · UPA 24h · gov.br/saude" |
 
 ## Vídeo 4. Quando ligar 192
@@ -79,7 +79,7 @@ Formato: o cartão aparece, 2 segundos de suspense, e o carimbo **MITO** (vermel
 | Tempo | Cartão | Carimbo | Voz (explicação) |
 |---|---|---|---|
 | 0–3 s | Título "Mito ou verdade?" | | Será que você sabe usar o SUS? |
-| 3–14 s | "Na UPA eu sou atendido mais rápido do que no postinho." | MITO | Na UPA, quem está mais grave é atendido primeiro. Um caso leve pode esperar muitas horas. (Fonte: 14) [REVISAR] |
+| 3–14 s | "Na UPA eu sou atendido mais rápido do que no postinho." | MITO | Na UPA, quem está mais grave é atendido primeiro. Quem tem um caso leve pode esperar mais. (Fonte: 14) [REVISAR] |
 | 14–25 s | "O SUS é só para quem tem carteira assinada." | MITO | Antes do SUS era assim. Hoje, o SUS é para todos e é gratuito. (Fonte: 3) |
 | 25–36 s | "Para ir ao especialista, preciso passar pelo postinho." | VERDADE | O postinho avalia seu caso e, se precisar, faz o encaminhamento. (Fonte: 8) |
 | 36–47 s | "Posso chamar o SAMU para me levar a uma consulta." | MITO | O SAMU é para emergência. (Fonte: 12) |

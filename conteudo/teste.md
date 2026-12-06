@@ -65,7 +65,7 @@ Explicação: O agente comunitário faz parte da equipe de Saúde da Família. E
 Rodada: 2
 Frase: Na UPA eu sou atendido mais rápido do que no postinho.
 Resposta: Mito
-Explicação: Na UPA, não é por ordem de chegada. Um profissional avalia cada pessoa, e quem está mais grave é atendido primeiro. Por isso, um caso leve pode esperar muito. (Fonte: 14, 22)
+Explicação: Na UPA, não é por ordem de chegada. Um profissional avalia cada pessoa, e quem está mais grave é atendido primeiro. Por isso, quem tem um caso leve pode esperar mais. (Fonte: 14, 22)
 
 ### hospital-direto
 Rodada: 2

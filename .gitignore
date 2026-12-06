@@ -5,5 +5,6 @@ _site/
 impresso/pdf/cartilha-livreto-A4.pdf
 __pycache__/
 site/cartilha-para-imprimir.pdf
+site/folder-para-imprimir.pdf
 site/testes/node_modules/
 site/testes/package-lock.json

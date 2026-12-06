@@ -59,6 +59,143 @@ def guia(roteiro):
     return '<ol class="guia">' + "\n".join(passos) + "</ol>"
 
 
+# ---------- versão resumida (folder A4 dobrado em três) ----------
+
+def _plano(t):
+    """Texto sem marcas: sem (Fonte: N), sem [REVISAR], sem negrito, sem marcador de lista ou título."""
+    t = re.sub(r"\(Fonte:[^)]*\)", " ", t)
+    t = re.sub(r"\[(?:REVISAR|TELEFONE LOCAL)[^\]]*\]", " ", t)
+    t = t.replace("**", "")
+    t = re.sub(r"^\s*(?:[-*]|\d+\.|#{1,6})\s+", "", t)
+    t = re.sub(r"^\d+\.\s+", "", t.strip())  # "## 1. O que é o SUS" vira "O que é o SUS"
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _frases(t):
+    return [f for f in re.split(r"(?<=[.!?])\s+", t) if f]
+
+
+def _nums_fonte(t):
+    return {n for m in re.finditer(r"\(Fonte: ([\d,\s]+)\)", t) for n in re.findall(r"\d+", m.group(1))}
+
+
+def conferir_resumo(resumo, cartilha):
+    """Cada frase do resumo tem de ser uma frase inteira da cartilha completa (nem cortada, nem mudada),
+    e as fontes de cada linha
+    têm de ser fontes que a cartilha usa para aquelas frases. Devolve a lista de erros."""
+    fonte_linhas = cartilha.splitlines()
+    origem = []  # (texto plano, fontes permitidas)
+    for i, l in enumerate(fonte_linhas):
+        if not l.strip() or l.lstrip().startswith(">"):
+            continue
+        nums = _nums_fonte(l)
+        if not nums:  # frase sem fonte na linha: vale a próxima fonte do mesmo trecho
+            for prox in fonte_linhas[i + 1:]:
+                if prox.startswith("#"):
+                    break
+                nums = _nums_fonte(prox)
+                if nums:
+                    break
+        origem.append((set(_frases(_plano(l))), nums))
+    erros = []
+    for n, l in enumerate(resumo.splitlines(), 1):
+        s = l.strip()
+        if not s or s.startswith(">") or s.startswith("# ") or s.startswith("## Painel:") or s == "{{escada}}":
+            continue
+        plano = _plano(s)
+        permitidas = set()
+        for frase in _frases(plano):
+            achou = [nums for frases, nums in origem if frase in frases]
+            if not achou:
+                erros.append(f"linha {n}: esta frase não está na cartilha completa: “{frase}”")
+            for nums in achou:
+                permitidas |= nums
+        sobra = _nums_fonte(s) - permitidas
+        if sobra and permitidas:
+            erros.append(f"linha {n}: fonte {', '.join(sorted(sobra, key=int))} não é a fonte desta frase na cartilha "
+                         f"(lá: {', '.join(sorted(permitidas, key=int))})")
+    return erros
+
+
+def escada(cartilha):
+    """Os três degraus, da tabela da seção 1 da cartilha (mesmo texto)."""
+    linhas = [l for l in cartilha.splitlines() if re.match(r"^\|\s*[123]º\s*\|", l)]
+    if len(linhas) != 3:
+        sys.exit("Erro: o folder não achou a tabela dos três degraus na seção 1 da cartilha")
+    itens = []
+    for l in linhas:
+        deg, nome, onde, para, como = [c.strip() for c in l.strip().strip("|").split("|")]
+        itens.append(f'<li class="d{deg[0]}"><span class="nome"><span class="num">{deg}</span>{b.inline(nome)}</span>'
+                     f'{b.inline(onde)} · {b.inline(para)}<span class="como">{b.inline(como)}</span></li>')
+    return '<ol class="escada">' + "".join(itens) + "</ol>"
+
+
+def referencias_curtas(md, numeros):
+    """'4 Saiba mais sobre a APS (Ministério da Saúde)': título e autor de cada fonte usada no folder."""
+    refs = {}
+    for l in md[md.index("\n## 8."):].splitlines():
+        m = re.match(r"^(\d+)\.\s+(.*?)\*\*(.+?)\*\*", l)
+        if m:
+            autor = m.group(2)
+            for chave, nome in (("Ministério da Saúde", "Ministério da Saúde"), ("CONSELHO NACIONAL", "Conselho Nacional de Saúde"),
+                                ("AGÊNCIA NACIONAL", "Anvisa"), ("ESPÍRITO SANTO", "Governo do Espírito Santo"),
+                                ("VITÓRIA", "Prefeitura de Vitória"), ("BRASIL", "Brasil")):
+                if chave in autor:
+                    autor = nome
+                    break
+            refs[m.group(1)] = f"{m.group(3).rstrip('.')} ({autor})"
+    faltam = [n for n in numeros if n not in refs]
+    if faltam:
+        sys.exit(f"Erro: o folder cita fontes que não estão nas referências da cartilha: {faltam}")
+    return "\n".join(f"        <li><b>{n}</b> {html_escape(refs[n])}</li>" for n in sorted(numeros, key=int))
+
+
+def html_escape(t):
+    import html
+    return html.escape(t, quote=False)
+
+
+def folder(md, contatos):
+    """Gera impresso/folder.html a partir de conteudo/cartilha-resumida.md."""
+    arq = RAIZ / "conteudo" / "cartilha-resumida.md"
+    resumo = b.aplicar_contatos(arq.read_text(encoding="utf-8"), "cartilha-resumida.md", contatos)
+    corpo = md[md.index("\n## 1."):md.index("\n## 8.")]
+    erros = conferir_resumo(resumo, corpo)
+    if erros:
+        sys.exit("Erro em conteudo/cartilha-resumida.md (o folder só pode copiar frases da cartilha):\n  " + "\n  ".join(erros))
+
+    paineis = {}
+    for parte in re.split(r"^## Painel:\s*", resumo, flags=re.M)[1:]:
+        nome, _, texto = parte.partition("\n")
+        b.REF_ATUAL = ""
+        h = b.blocos(texto.splitlines(), [])
+        h = h.replace("<p>{{escada}}</p>", escada(corpo))
+        h = re.sub(r' id="[^"]*"', "", h)  # os títulos do folder não precisam de âncora
+        paineis[nome.strip()] = h
+
+    pagina = (PASTA / "template-folder.html").read_text(encoding="utf-8")
+    usados = set(re.findall(r'href="#ref-(\d+)"', "".join(paineis.values())))
+    usados |= set(re.findall(r"\d+", " ".join(re.findall(r"\(Fonte: ([\d,\s]+)\)", pagina))))
+    for chave, valor in paineis.items():
+        pagina = pagina.replace("{{painel:" + chave + "}}", valor)
+    for chave, valor in {
+        "capa": desenho_capa(),
+        "qr": (PASTA / "qr-site.svg").read_text(encoding="utf-8").strip(),
+        "site_url": b.SITE_URL,
+        "atualizado": b.ATUALIZADO,
+        "fontes": referencias_curtas(md, usados),
+    }.items():
+        pagina = pagina.replace("{{" + chave + "}}", valor)
+    # No papel, nada é link: fonte vira número, telefone vira negrito.
+    pagina = re.sub(r'<a href="#ref-(\d+)">\1</a>', r"\1", pagina)
+    pagina = re.sub(r'<a class="tel" href="tel:[^"]*">([^<]*)</a>', r'<strong class="tel">\1</strong>', pagina)
+    pagina = re.sub(r'<a class="tel-local" href="tel:[^"]*">([^<]*)</a>', r"\1", pagina)
+    if "{{" in pagina:
+        sys.exit("Erro: sobrou um {{...}} sem trocar no folder: " + re.search(r"\{\{[^}]*\}\}", pagina).group(0))
+    (PASTA / "folder.html").write_text(pagina, encoding="utf-8")
+    print(f"Gerado: impresso/folder.html (versão resumida; {len(usados)} fontes; frases conferidas com a cartilha)")
+
+
 def main():
     contatos = b.ler_contatos()
     b.ATUALIZADO = b.data_atualizacao()
@@ -111,6 +248,7 @@ def main():
         banner = banner.replace("{{" + chave + "}}", valor)
     (PASTA / "banner.html").write_text(banner, encoding="utf-8")
     print("Gerado: impresso/banner.html")
+    folder(md, contatos)
     if "RASCUNHO" in md:
         print("Atenção: a cartilha ainda está marcada como RASCUNHO. Não mandar para a gráfica.")
 

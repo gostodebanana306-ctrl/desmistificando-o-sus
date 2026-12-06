@@ -23,7 +23,7 @@ O SUS existe por causa da Constituição de 1988. Ela diz que **a saúde é um d
 
 Antes do SUS, a saúde pública atendia só quem tinha carteira assinada. Hoje, o SUS é para todos e é gratuito. (Fonte: 3)
 
-O SUS cuida do mais simples ao mais difícil: de medir a pressão no postinho até o transplante de órgãos. Ele também cuida de vacinas, remédios, urgências, hospitais e da vigilância em saúde. (Fonte: 3)
+O SUS cuida do mais simples ao mais difícil: de medir a pressão no postinho até o transplante de órgãos. Ele também cuida de vacinas, remédios, urgências e hospitais. E faz a **vigilância em saúde**: fica de olho nas doenças e nos riscos à saúde, para prevenir e controlar esses problemas. (Fonte: 2, 3)
 
 ### As ideias principais do SUS
 
@@ -98,7 +98,7 @@ Esses atendimentos acontecem em policlínicas (clínicas com médicos de várias
 
 No SUS, você **não marca o especialista direto**. O caminho é este:
 
-1. **Você vai ao postinho.** O médico ou enfermeiro avalia seu caso.
+1. **Você vai ao postinho.** O médico ou enfermeiro avalia seu caso. (Fonte: 4, 8)
 2. **Se precisar, você recebe um encaminhamento.** É um papel (ou um registro no computador) que explica por que você precisa do especialista. Ele deve ser fácil de ler e trazer um resumo do seu caso e o nome do profissional. (Fonte: 8)
 3. **Seu pedido entra na fila da regulação.** A regulação é o setor que organiza essa fila. Ela vê se cada caso é grave. Quem está mais grave é chamado primeiro. (Fonte: 8, 10) Em Vitória, quem faz isso é a Gerência de Regulação da Secretaria de Saúde. (Fonte: 35)
 4. **Acompanhe o seu pedido.** Em Vitória, dá para ver a fila e o tempo de espera pelo Minha Especialidade ou pelo Painel de Acompanhamento. Eles funcionam no celular, no computador e nos totens das Unidades de Saúde. (Fonte: 35) [REVISAR: como Vitória avisa a data ao paciente]
@@ -107,7 +107,7 @@ No SUS, você **não marca o especialista direto**. O caminho é este:
 
 **Por que precisa passar pelo postinho?** Porque, muitas vezes, o postinho já cuida do problema ali mesmo, sem fila de especialista. E porque assim quem precisa mais é atendido antes. (Fonte: 4, 8, 22)
 
-**Dica:** mudou de telefone ou de endereço? Avise o postinho. Assim você não perde o aviso da consulta.
+**Dica:** mudou de telefone ou de endereço? Avise o postinho. Assim você não perde o aviso da consulta. (Fonte: 34)
 
 Dúvidas sobre sua consulta marcada: {{contato:consulta-marcada}}
 
@@ -164,7 +164,7 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 - UPA quer dizer Unidade de Pronto Atendimento. Fica **aberta 24 horas, todos os dias**. (Fonte: 13)
 - Atende casos que precisam de atendimento rápido. Exemplos: febre acima de 39 °C, corte com pouco sangue, suspeita de fratura, queda com torção e dor forte, cólica de rim e vômito que não para. (Fonte: 13)
 - A UPA faz o primeiro atendimento. Se você precisar ser internado, ela encaminha para o hospital. (Fonte: 13)
-- Use quando o problema não pode esperar e o postinho está fechado.
+- Use quando o problema precisa de atendimento na hora. (Fonte: 33)
 - **Em Vitória**, quem faz o papel da UPA são os {{contato:upas-vitoria}} Eles atendem clínica geral, crianças e dentista. (Fonte: 33)
 
 **Pronto-socorro do hospital**
@@ -177,7 +177,7 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 
 Na UPA e no pronto-socorro, **não é por ordem de chegada**. Um profissional avalia cada pessoa logo na entrada. Isso se chama **classificação de risco**. Quem está mais grave é atendido primeiro. (Fonte: 14, 22) Nos Prontos Atendimentos de Vitória, essa avaliação segue um protocolo chamado Manchester. Leve um documento com foto. (Fonte: 33)
 
-Por isso, um caso leve pode esperar muitas horas. **Se o seu caso é leve, o postinho costuma ser o lugar certo.**
+Por isso, quem tem um caso leve pode esperar mais. **Se o seu caso não é urgente, o melhor lugar é o seu postinho.** (Fonte: 33)
 
 ### Sinais de alerta: ligue 192
 
@@ -205,7 +205,7 @@ Não espere se você ou alguém perto tiver:
 
 **Por que a UPA não aparece aqui?** A página da UPA 24h (Fonte: 13) também cita infarto, derrame e dor forte no peito. Mas as páginas do SAMU, do infarto e do AVC (Fonte: 12, 15, 21) mandam ligar 192, e a diretriz de AVC do Espírito Santo também (Fonte: 27). Por isso, nesses casos, a cartilha orienta a ligar 192: o SAMU começa o atendimento no caminho e leva a pessoa ao hospital certo. [REVISAR: decisão a confirmar pelos autores]
 
-**Sinais de perigo que pedem atendimento de urgência agora** (o SAMU 192 é para quando não der para ir ou for grave):
+**Sinais de perigo na gestante, na criança e na dengue.** Não espere: procure atendimento na hora, no lugar indicado em cada item.
 
 - **Na gestante:** sangramento pela vagina; dor forte na barriga, ou que não passa; pressão acima de 14 por 9; febre de 37,8 °C ou mais; dor de cabeça forte; mudança na visão; inchaço que aparece de repente; o bebê mexe menos ou parou de mexer; mal-estar forte. Procure o postinho, a maternidade de referência ou um serviço de urgência, na hora. (Fonte: 25)
 - **Na criança:** dificuldade para respirar ou respiração rápida; não consegue mamar ou beber; vomita tudo; muito sonolenta ou muito molinha; convulsão; manchas vermelhas ou roxas na pele. No bebê com menos de 2 meses, também febre de 37,5 °C ou mais, ou o corpo frio. Leve a criança a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 26)

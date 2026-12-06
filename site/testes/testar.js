@@ -271,6 +271,16 @@ function servidor() {
   await p.waitForTimeout(300);
   ok(await p.isVisible("dialog.balao-palavra[open] h2"), "tocar numa palavra abre o balão");
   await axeAqui("balão da palavra");
+  // PDFs para imprimir: o livreto (completo) e o folder (versão resumida)
+  for (const pg of ["sobre.html", "cartilha.html"]) {
+    await p.goto(BASE + pg);
+    const pdfs = await p.$$eval('a[href$="-para-imprimir.pdf"]', (l) => l.map((a) => a.getAttribute("href")));
+    ok(pdfs.includes("cartilha-para-imprimir.pdf") && pdfs.includes("folder-para-imprimir.pdf"), pg + ": tem os links da cartilha completa e da versão resumida em PDF");
+    for (const arq of pdfs) {
+      const r = await p.request.get(BASE + arq);
+      ok(r.ok() && (await r.body()).subarray(0, 5).toString() === "%PDF-", pg + ": " + arq + " abre (é um PDF)");
+    }
+  }
   const limparUbs = () => p.evaluate(() => localStorage.setItem("sus-minha-ubs", "null"));
   await p.goto(BASE + "index.html");
   await limparUbs();

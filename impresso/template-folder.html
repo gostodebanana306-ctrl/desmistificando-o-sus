@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desmistificando o SUS · versão resumida (folder A4)</title>
+<!-- Gerado por impresso/build_impresso.py a partir de conteudo/cartilha-resumida.md.
+     Folha A4 deitada, frente e verso, dobrada em três (dobra em "C", para dentro).
+     Folha 1 (fora): aba | verso | capa.   Folha 2 (dentro): painel 1 | painel 2 | painel 3.
+     A aba e o painel 3 são 3 mm mais estreitos: são eles que dobram para dentro.
+     O número das fontes é o mesmo da cartilha completa. -->
+<link rel="stylesheet" href="folder.css">
+</head>
+<body>
+
+<!-- ================= FOLHA 1: lado de fora ================= -->
+<div class="folha fora">
+  <section class="painel aba alerta" data-painel="alerta">
+    {{painel:alerta}}
+  </section>
+
+  <section class="painel verso" data-painel="verso">
+    <div class="qr-bloco">
+      <div class="qr">{{qr}}</div>
+      <strong>Veja também no celular</strong>
+      <p>Aponte a câmera para o código. O site tem o guia “Pra onde eu vou?”, testes e a cartilha para ouvir.</p>
+      <p class="url">{{site_url}}</p>
+    </div>
+    <ul class="numeros">
+      <li><b>192</b><span>SAMU: emergência. Grátis, 24 horas. <span class="fonte">(Fonte: 12)</span></span></li>
+      <li><b>136</b><span>Disque Saúde: Ouvidoria do SUS. Dúvidas, reclamações e elogios. <span class="fonte">(Fonte: 18)</span></span></li>
+      <li><b>188</b><span>CVV: para conversar sobre sofrimento. Grátis, 24 horas. <span class="fonte">(Fonte: 16)</span></span></li>
+    </ul>
+    <div class="fontes-lista">
+      <strong>Fontes</strong> (os números são os mesmos da cartilha completa, onde está a referência inteira):
+      <ol>
+{{fontes}}
+      </ol>
+    </div>
+    <div class="creditos">
+      <p><strong>Desmistificando o SUS</strong>: cartilha para orientar o uso correto dos níveis de atenção à saúde. Versão resumida.</p>
+      <p>Trabalho de Conclusão de Curso de Medicina, EMESCAM, Vitória/ES.
+      Autores: Gabriel Barreto de Sousa, Júlia Ferri Leal Borges e Luciano Rabelo Bragatto.
+      Orientador: Prof. Dr. Dalton Valentim Vassallo.</p>
+      <p>Este material informa e orienta. Ele não substitui a avaliação de um profissional de saúde.
+      Atualizado em {{atualizado}}.</p>
+    </div>
+  </section>
+
+  <section class="painel capa" data-painel="capa">
+    <div class="carimbo">RASCUNHO · em revisão</div>
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M12 33V18a8 8 0 0 1 16 0v15z" fill="#0055A5"/><path d="M15 33V19a5 5 0 0 1 10 0v14z" fill="#00A859"/><circle cx="22.4" cy="26" r="1.6" fill="#FFD43B"/></svg>Cartilha do SUS · versão resumida</div>
+    <h1>Desmistificando<br>o SUS</h1>
+    <p class="capa-sub">Por qual porta entrar? Saiba onde procurar atendimento.</p>
+    <div class="desenho">{{capa}}</div>
+    <div class="chamada">{{painel:capa}}</div>
+    <div class="portas"><b class="p-ubs">Postinho</b><b class="p-upa">UPA 24h</b><b class="p-192">Ligue 192</b></div>
+  </section>
+</div>
+
+<!-- ================= FOLHA 2: lado de dentro ================= -->
+<div class="folha dentro">
+  <section class="painel p1" data-painel="dentro-1">
+    {{painel:dentro-1}}
+  </section>
+  <section class="painel p2" data-painel="dentro-2">
+    {{painel:dentro-2}}
+  </section>
+  <section class="painel p3" data-painel="dentro-3">
+    {{painel:dentro-3}}
+  </section>
+</div>
+
+</body>
+</html>
