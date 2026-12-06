@@ -26,6 +26,14 @@ def desenho_capa():
     i = s.index('<svg viewBox="0 40 400 390"')
     j = s.index("</svg>", i) + 6
     svg = s[i:j]
+    # No papel é sempre dia: tira a lua, as estrelas, a sombra da noite e o facho do farol
+    # (no site, eles só aparecem com o CSS da tela inicial).
+    svg = re.sub(r'\s*<g class="(?:lua|estrelas|farol-luz)">.*?</g>', "", svg, flags=re.S)
+    svg = re.sub(r'\s*<g class="estrelas"[^>]*>.*?</g>', "", svg, flags=re.S)
+    svg = re.sub(r'\s*<rect class="noite-chao"[^>]*/>', "", svg)
+    for camada in ("lua", "estrelas", "noite-chao", "farol-luz"):
+        if f'class="{camada}' in svg:
+            sys.exit(f"Erro: a camada '{camada}' da noite ficou no desenho impresso")
     return re.sub(r'role="group" aria-label="[^"]*"', 'aria-hidden="true"', svg, count=1)
 
 

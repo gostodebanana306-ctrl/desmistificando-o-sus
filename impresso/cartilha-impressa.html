@@ -29,18 +29,9 @@
 
         <!-- céu, sol e nuvens -->
         <rect width="400" height="430" fill="url(#ceu)"/>
-        <g class="estrelas" fill="#fff">
-          <circle cx="40" cy="58" r="1.6"/><circle cx="96" cy="94" r="1.2"/><circle cx="142" cy="60" r="1.8"/>
-          <circle cx="178" cy="112" r="1.1"/><circle cx="262" cy="70" r="1.4"/><circle cx="300" cy="104" r="1.7"/>
-          <circle cx="352" cy="62" r="1.3"/><circle cx="384" cy="96" r="1.1"/><circle cx="18" cy="120" r="1.2"/>
-        </g>
         <g class="sol">
           <circle cx="214" cy="84" r="31" fill="#FFD43B" opacity=".25"/>
           <circle cx="214" cy="84" r="22" fill="#FFD43B"/>
-        </g>
-        <g class="lua">
-          <circle cx="214" cy="84" r="30" fill="#FFF4C2" opacity=".14"/>
-          <path d="M210 64 a20 20 0 1 0 22 30 a17 17 0 1 1 -22 -30z" fill="#FFF4C2"/>
         </g>
         <g class="nuvem" fill="#fff">
           <rect x="34" y="62" width="78" height="22" rx="11"/>
@@ -79,7 +70,6 @@
         </g>
 
         <!-- sombra da noite sobre o chão (só aparece à noite) -->
-        <rect class="noite-chao" y="150" width="400" height="290" fill="#0b1a3a"/>
 
         <!-- PORTA 1: UBS -->
         <a class="porta" data-porta="1" href="conheca.html#andar-1" aria-label="UBS, o postinho: toque para saber mais">
@@ -144,6 +134,40 @@
             <rect x="312" y="195" width="28" height="53" rx="4" fill="#fff"/>
             <rect x="316" y="201" width="20" height="16" rx="3" fill="#e3effa"/>
             <circle cx="336" cy="225" r="2.4" fill="#0055A5"/>
+          </g>
+        </a>
+
+        <!-- AMBULÂNCIA DO SAMU: leva à parte de urgência e emergência do Conheça o SUS -->
+        <a class="ambulancia-cena" href="conheca.html#urgencia" aria-label="Ambulância do SAMU 192: toque para saber sobre urgência e emergência">
+          <rect class="contorno" x="244" y="334" width="140" height="84" rx="14" fill="transparent" stroke="none"/>
+          <g transform="translate(254 352)">
+            <ellipse cx="62" cy="58" rx="60" ry="6" fill="#1b4d2e" opacity=".25"/>
+            <g class="carroceria">
+              <!-- giroflex -->
+              <g class="giroflex-cena">
+                <circle class="brilho brilho-a" cx="31" cy="1.5" r="7" fill="#E63946" opacity=".28"/>
+                <circle class="brilho brilho-b" cx="45" cy="1.5" r="7" fill="#fff" opacity=".5"/>
+                <rect x="24" y="1" width="28" height="5" rx="2" fill="#c9d3de"/>
+                <rect class="luz-a" x="25" y="-2" width="12" height="7" rx="3" fill="#E63946"/>
+                <rect class="luz-b" x="39" y="-2" width="12" height="7" rx="3" fill="#fff" stroke="#E63946" stroke-width="1.2"/>
+              </g>
+              <!-- baú -->
+              <rect x="0" y="6" width="80" height="44" rx="8" fill="#fff" stroke="#c9d3de" stroke-width="2"/>
+              <rect x="6" y="12" width="16" height="11" rx="3" fill="#BFE3FF"/>
+              <rect x="1" y="30" width="78" height="10" fill="#E63946"/>
+              <text x="40" y="38.4" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="8.6" fill="#fff" letter-spacing=".5">SAMU 192</text>
+              <path d="M46 11h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#E63946"/>
+              <!-- cabine -->
+              <path d="M80 16h22a6 6 0 0 1 4.6 2.2l11 13.4a6 6 0 0 1 1.4 3.8V44a6 6 0 0 1-6 6H80z" fill="#fff" stroke="#c9d3de" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M86 21h15l9.5 11.5H86z" fill="#BFE3FF"/>
+              <rect x="80" y="30" width="38" height="10" fill="#E63946"/>
+              <path d="M84 42h8" stroke="#c9d3de" stroke-width="2" stroke-linecap="round"/>
+              <rect class="farol" x="114" y="40" width="6" height="5" rx="2" fill="#FFD43B"/>
+              <rect x="112" y="46" width="9" height="4" rx="2" fill="#9aa5b1"/>
+            </g>
+            <!-- rodas -->
+            <g class="roda"><circle cx="22" cy="51" r="9" fill="#18212f"/><circle cx="22" cy="51" r="3.6" fill="#dfe6ee"/></g>
+            <g class="roda"><circle cx="98" cy="51" r="9" fill="#18212f"/><circle cx="98" cy="51" r="3.6" fill="#dfe6ee"/></g>
           </g>
         </a>
 
