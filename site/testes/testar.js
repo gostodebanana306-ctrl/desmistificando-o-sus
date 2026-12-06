@@ -423,6 +423,19 @@ function servidor() {
   await c.waitForTimeout(60);
   ok((await c.evaluate(() => innerWidth)) === largura, "troca de tela não alarga a página");
 
+  // Android sem o aviso de instalar do navegador: aparece a dica pelo menu (Chrome e Internet Samsung)
+  for (const [nome, ua, classe] of [
+    ["Chrome", "Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", ".dica-chrome"],
+    ["Internet Samsung", "Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0 Mobile Safari/537.36", ".dica-samsung"]]) {
+    const ctx = await navegador.newContext({ ...devices["Galaxy S9+"], userAgent: ua });
+    const a = await ctx.newPage();
+    vigiar(a);
+    await a.goto(BASE);
+    await a.waitForTimeout(2800);
+    ok(await a.isVisible(".instalar " + classe), "Android (" + nome + "): mostra como pôr o site na tela pelo menu");
+    await ctx.close();
+  }
+
   // 2. Erros de JavaScript
   console.log("2. Erros de JavaScript");
   ok(erros.length === 0, "nenhum erro" + (erros.length ? ":\n    " + erros.join("\n    ") : ""));

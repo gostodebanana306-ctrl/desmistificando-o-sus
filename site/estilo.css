@@ -1447,7 +1447,7 @@ a.andar.escolhido .janelas i { background: #FFF1A6; }
   color: var(--verde-texto); font: inherit; font-weight: 800; cursor: pointer;
 }
 .botao-instalar svg { width: 22px; height: 22px; }
-.dica-iphone { margin: 0; padding: 0.8rem 1rem; border-radius: 16px; background: var(--verde-claro); font-size: 0.98rem; line-height: 1.45; }
+.dica-iphone, .dica-android { margin: 0; padding: 0.8rem 1rem; border-radius: 16px; background: var(--verde-claro); font-size: 0.98rem; line-height: 1.45; }
 .dica-outro-navegador p { margin: 0 0 0.5rem; }
 .dica-outro-navegador ol { margin: 0 0 0.6rem; padding-left: 1.4rem; }
 .dica-outro-navegador li { margin-bottom: 0.25rem; }

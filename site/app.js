@@ -856,11 +856,24 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   if (jaInstalado) return;
   var botao = caixa.querySelector(".botao-instalar");
   var pedido = null;
+  // Android: se o navegador não avisar que dá para instalar (acontece no Chrome e na Internet Samsung),
+  // mostramos como fazer pelo menu do navegador.
+  var android = /Android/.test(navigator.userAgent);
+  var dicaAndroid = null;
+  if (android) {
+    dicaAndroid = caixa.querySelector(/SamsungBrowser/.test(navigator.userAgent) ? ".dica-samsung" : ".dica-chrome");
+    setTimeout(function () {
+      if (pedido || !dicaAndroid) return;
+      caixa.hidden = false;
+      dicaAndroid.hidden = false;
+    }, 2500);
+  }
   window.addEventListener("beforeinstallprompt", function (ev) {
     ev.preventDefault();
     pedido = ev;
     caixa.hidden = false;
     botao.hidden = false;
+    if (dicaAndroid) dicaAndroid.hidden = true;
   });
   botao.addEventListener("click", function () {
     if (!pedido) return;
