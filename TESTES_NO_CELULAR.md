@@ -23,7 +23,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 25"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
+| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 26"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
 
 ## Parte 1 — Android (≈ 25 min)
 
@@ -66,6 +66,7 @@ Todos os outros: ok
 | N18 | Abra a [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/) e toque no **postinho**. Depois abra a [tela inicial à noite](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/?hora=21). | O bonequinho **anda pelo caminho até a porta** antes de abrir o Conheça o SUS. No link da noite, o céu fica **escuro, com lua e estrelas**; a UPA 24h e o hospital ficam com as **janelas acesas** e o postinho, apagado. (De dia, o céu fica azul; no fim da tarde, laranja.) |
 | N19 | Na [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/), toque em **Mudar** (ou **Guardar meu postinho**) no cartão Minha UBS. Preencha o **endereço** e, em **Próxima consulta**, um dia da semana que vem e uma hora. Guarde. | O cartão mostra **"Próxima consulta"** com o dia, a hora e **"Daqui a N dias"**; o botão **"Como chegar"** abre o mapa no endereço. **"Pôr na agenda do celular"** abre a agenda (no iPhone, toque em "Adicionar"). Em **"O que levar na consulta"**, marque um item; em **"Minhas perguntas"**, escreva algo. Feche o site e abra de novo: tudo continua lá. |
 | N20 | (Android) Abra a [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/) no Chrome ou na Internet Samsung e role até o fim. | Aparece o botão **"Pôr o site na tela do celular"** ou, se o navegador não oferecer, a explicação de como fazer pelo menu (**⋮** no Chrome; **☰** na Internet Samsung). |
+| N21 | Na [tela inicial](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/), olhe a **ambulância do SAMU** embaixo, à direita, e toque nela. | O giroflex pisca. Ao tocar, a ambulância **sai andando** e abre o Conheça o SUS na parte **"E quando não dá para esperar?"**, que pisca em amarelo, com o cartão do **SAMU 192 aberto**. À noite (`?hora=21`), os faróis ficam acesos. |
 
 ### Funções do celular (7 min)
 

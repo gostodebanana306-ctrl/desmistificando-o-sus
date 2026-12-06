@@ -346,6 +346,13 @@ function servidor() {
   ok(await p.$eval(".inicio-cena", (c) => c.classList.contains("indo-3")), "ao tocar numa porta, o bonequinho anda até ela");
   await p.waitForURL(/conheca\.html#andar-3$/);
   await p.goto(BASE);
+  await p.click("a.ambulancia-cena");
+  await p.waitForTimeout(150);
+  ok(await p.$eval("a.ambulancia-cena", (a) => a.classList.contains("partindo")), "ao tocar na ambulância, ela sai com o giroflex ligado");
+  await p.waitForURL(/conheca\.html#urgencia$/);
+  await p.waitForTimeout(300);
+  ok(await p.$eval("#servico-samu", (d) => d.open) && await p.isVisible("#urgencia h2"), "a ambulância leva à parte de urgência e emergência, com o SAMU aberto");
+  await p.goto(BASE);
   await Promise.all([p.waitForURL(/conheca\.html#servico-upa$/), p.click('a.porta[href="conheca.html#servico-upa"]')]);
   await p.waitForSelector("#servico-upa[open]");
   ok(await p.$eval("#servico-upa", (d) => d.open), "a porta da UPA abre o cartão da UPA");

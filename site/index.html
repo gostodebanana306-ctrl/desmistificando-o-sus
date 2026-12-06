@@ -46,7 +46,7 @@
   <main id="conteudo">
     <h1 class="so-leitor">Desmistificando o SUS: por qual porta entrar?</h1>
     <div class="inicio-cena">
-      <svg viewBox="0 40 400 390" role="group" aria-label="Um caminho que se divide em três portas: UBS, UPA 24h e Hospital. Uma pessoa está no começo do caminho, com dúvida.">
+      <svg viewBox="0 40 400 390" role="group" aria-label="Um caminho que se divide em três portas: UBS, UPA 24h e Hospital. Uma pessoa está no começo do caminho, com dúvida. Ao lado, uma ambulância do SAMU 192.">
         <defs>
           <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
             <stop class="ceu-1" offset="0" stop-color="#BFE3FF"/>
@@ -178,6 +178,41 @@
           </g>
         </a>
 
+        <!-- AMBULÂNCIA DO SAMU: leva à parte de urgência e emergência do Conheça o SUS -->
+        <a class="ambulancia-cena" href="conheca.html#urgencia" aria-label="Ambulância do SAMU 192: toque para saber sobre urgência e emergência">
+          <rect class="contorno" x="244" y="334" width="140" height="84" rx="14" fill="transparent" stroke="none"/>
+          <g transform="translate(254 352)">
+            <ellipse cx="62" cy="58" rx="60" ry="6" fill="#1b4d2e" opacity=".25"/>
+            <g class="farol-luz"><path d="M118 36 L168 22 L168 58 Z" fill="#FFF4C2" opacity=".55"/></g>
+            <g class="carroceria">
+              <!-- giroflex -->
+              <g class="giroflex-cena">
+                <circle class="brilho brilho-a" cx="31" cy="1.5" r="8" fill="#E63946" opacity=".3"/>
+                <circle class="brilho brilho-b" cx="45" cy="1.5" r="8" fill="#FF6B6B" opacity=".3"/>
+                <rect x="24" y="-3" width="28" height="9" rx="4" fill="#9aa5b1"/>
+                <rect class="luz-a" x="25" y="-2" width="12" height="7" rx="3" fill="#E63946"/>
+                <rect class="luz-b" x="39" y="-2" width="12" height="7" rx="3" fill="#FF6B6B"/>
+              </g>
+              <!-- baú -->
+              <rect x="0" y="6" width="80" height="44" rx="8" fill="#fff" stroke="#c9d3de" stroke-width="2"/>
+              <rect x="6" y="12" width="16" height="11" rx="3" fill="#BFE3FF"/>
+              <rect x="1" y="30" width="78" height="10" fill="#E63946"/>
+              <text x="40" y="38.4" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="8.6" fill="#fff" letter-spacing=".5">SAMU 192</text>
+              <path d="M46 11h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#E63946"/>
+              <!-- cabine -->
+              <path d="M80 16h22a6 6 0 0 1 4.6 2.2l11 13.4a6 6 0 0 1 1.4 3.8V44a6 6 0 0 1-6 6H80z" fill="#fff" stroke="#c9d3de" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M86 21h15l9.5 11.5H86z" fill="#BFE3FF"/>
+              <rect x="80" y="30" width="38" height="10" fill="#E63946"/>
+              <path d="M84 42h8" stroke="#c9d3de" stroke-width="2" stroke-linecap="round"/>
+              <rect class="farol" x="114" y="40" width="6" height="5" rx="2" fill="#FFD43B"/>
+              <rect x="112" y="46" width="9" height="4" rx="2" fill="#9aa5b1"/>
+            </g>
+            <!-- rodas -->
+            <g class="roda"><circle cx="22" cy="51" r="9" fill="#18212f"/><circle cx="22" cy="51" r="3.6" fill="#dfe6ee"/></g>
+            <g class="roda"><circle cx="98" cy="51" r="9" fill="#18212f"/><circle cx="98" cy="51" r="3.6" fill="#dfe6ee"/></g>
+          </g>
+        </a>
+
         <!-- bonequinho com dúvida: ao tocar numa porta, ele anda até ela -->
         <g class="viajante">
         <ellipse class="boneco-sombra" cx="200" cy="410" rx="24" ry="6" fill="#1b4d2e" opacity=".25"/>
@@ -202,7 +237,7 @@
     <div class="inicio-texto">
       <span class="selo-conceito">Porta de entrada</span>
       <h2>Do que você precisa hoje?</h2>
-      <p>Escolha um caminho. Ou toque em uma das portas.</p>
+      <p>Escolha um caminho. Ou toque em uma das portas ou na ambulância.</p>
     </div>
 
     <ul class="acoes">

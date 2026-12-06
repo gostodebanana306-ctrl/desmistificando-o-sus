@@ -25,6 +25,18 @@
     });
   });
 
+  // Ambulância da tela inicial: ao tocar, ela sai com o giroflex ligado e depois abre a parte de urgência.
+  document.querySelectorAll(".ambulancia-cena").forEach(function (amb) {
+    amb.addEventListener("click", function (ev) {
+      if (semMovimento || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      var destino = amb.getAttribute("href");
+      amb.classList.add("partindo");
+      if (cena) cena.classList.add("indo");
+      setTimeout(function () { window.location.href = destino; }, 700);
+    });
+  });
+
   // Barra do topo ganha uma linha quando a página rola.
   var barra = document.querySelector(".barra");
   if (barra) {
@@ -37,6 +49,7 @@
   window.addEventListener("pageshow", function () {
     document.querySelectorAll(".porta.aberta").forEach(function (p) { p.classList.remove("aberta"); });
     if (cena) cena.classList.remove("indo", "indo-1", "indo-2", "indo-3");
+    document.querySelectorAll(".ambulancia-cena.partindo").forEach(function (a) { a.classList.remove("partindo"); });
   });
 })();
 

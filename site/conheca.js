@@ -51,6 +51,19 @@
 // leva a #servico-upa: o cartão da UPA abre, aparece na tela e pisca uma vez.
 (function () {
   function abrirServico() {
+    // A ambulância da tela inicial leva a #urgencia: a parte "E quando não dá para esperar?"
+    // aparece desde o começo (urgência × emergência) e o cartão do SAMU já fica aberto.
+    if (location.hash === "#urgencia") {
+      var samu = document.getElementById("servico-samu");
+      var secao = document.getElementById("urgencia");
+      if (samu) samu.open = true;
+      if (secao) {
+        secao.classList.remove("destaque");
+        void secao.offsetWidth;
+        secao.classList.add("destaque");
+      }
+      return;
+    }
     var m = location.hash.match(/^#servico-(\w+)$/);
     var d = m && document.getElementById("servico-" + m[1]);
     if (!d) return;

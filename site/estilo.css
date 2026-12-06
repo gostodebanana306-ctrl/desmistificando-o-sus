@@ -221,6 +221,25 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.15; le
 @keyframes ir-2 { 45% { transform: translate(40px, 2px) scale(0.8); } 100% { transform: translate(100px, 45px) scale(0.5); } }
 @keyframes ir-3 { 45% { transform: translate(40px, 2px) scale(0.8); } 100% { transform: translate(226px, 45px) scale(0.5); } }
 
+/* ambulância do SAMU na tela inicial: o giroflex pisca; ao tocar, ela sai em direção ao hospital */
+.ambulancia-cena { cursor: pointer; }
+.ambulancia-cena .luz-a, .ambulancia-cena .brilho-a { animation: giro-a 1s steps(1) infinite; }
+.ambulancia-cena .luz-b, .ambulancia-cena .brilho-b { animation: giro-b 1s steps(1) infinite; }
+.ambulancia-cena .carroceria { animation: motor 2.6s ease-in-out infinite; }
+.ambulancia-cena .farol-luz { opacity: 0; transition: opacity 0.3s; }
+.ambulancia-cena:hover .luz-a, .ambulancia-cena:hover .brilho-a, .ambulancia-cena:focus-visible .luz-a, .ambulancia-cena:focus-visible .brilho-a { animation-duration: 0.45s; }
+.ambulancia-cena:hover .luz-b, .ambulancia-cena:hover .brilho-b, .ambulancia-cena:focus-visible .luz-b, .ambulancia-cena:focus-visible .brilho-b { animation-duration: 0.45s; }
+.ambulancia-cena:hover .farol-luz, .ambulancia-cena:focus-visible .farol-luz, .inicio-cena.noite .ambulancia-cena .farol-luz { opacity: 1; }
+.ambulancia-cena:focus-visible { outline: none; }
+.ambulancia-cena:focus-visible .contorno { stroke: var(--texto); stroke-width: 4; stroke-dasharray: 6 4; }
+.ambulancia-cena.partindo { animation: partir 0.75s ease-in forwards; }
+.ambulancia-cena.partindo .luz-a, .ambulancia-cena.partindo .brilho-a, .ambulancia-cena.partindo .luz-b, .ambulancia-cena.partindo .brilho-b { animation-duration: 0.3s; }
+.ambulancia-cena.partindo .contorno { stroke: none; }
+@keyframes giro-a { 0% { opacity: 1; } 50% { opacity: 0.1; } }
+@keyframes giro-b { 0% { opacity: 0.1; } 50% { opacity: 1; } }
+@keyframes motor { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes partir { 0% { transform: translateX(0); } 15% { transform: translateX(-6px); } 100% { transform: translateX(190px); } }
+
 .inicio-texto { padding: 1rem 1.1rem 0.3rem; }
 .selo-conceito {
   display: inline-block;
@@ -1319,6 +1338,8 @@ dialog.painel::backdrop { background: rgba(16, 33, 52, 0.55); }
 .servico-corpo ul { margin: 0; padding-left: 1.2rem; }
 .servico-corpo li { margin-bottom: 0.4rem; }
 .servico.destaque { animation: servico-pisca 1.6s ease-out 1; }
+.urgencia-card.destaque { animation: servico-pisca 1.6s ease-out 1; scroll-margin-top: 5rem; }
+#urgencia { scroll-margin-top: 5rem; }
 @keyframes servico-pisca { 0%, 40% { box-shadow: 0 0 0 5px var(--amarelo); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .servicos-mais { margin: 0.2rem 0 0.8rem; }
 @media (prefers-reduced-motion: reduce) { .servico.destaque { animation: none; box-shadow: 0 0 0 4px var(--amarelo); } }
