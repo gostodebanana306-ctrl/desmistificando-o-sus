@@ -323,12 +323,12 @@ O Gabriel aprovou o plano em 6 dez. 2026 e deixou a ordem e os detalhes por cont
 | Ponto | Situação |
 |---|---|
 | 1 | ✔ feito (v18): perguntas alinhadas a SAMU 192, Infarto, AVC (MS e diretriz Sesa-ES 2025), Caderno de Atenção Básica 28, Caderneta da Gestante 2026, Caderneta da Criança e manual da dengue 2024. Novas perguntas: gestante, criança, dengue. Teste do AVC = Escala de Cincinnati, com aviso para os outros sinais (BE-FAST). Fundamentação pergunta por pergunta em `FUNDAMENTACAO.md`. Decisões para os autores na seção 5 desse arquivo. |
-| 2 | ⏳ na fila |
+| 2 | ✔ feito (v19): painéis dos andares com resumo (onde fica, para quê, como chegar, nova coluna da tabela da seção 1), blocos com ícone, exemplos em cartões, lista com ícones em "Como usar o postinho" e os 2 caminhos até o hospital em destaque. No 1º andar, quadro "Por que começar pelo postinho?" com fonte em cada frase. O texto continua o da cartilha. |
 | 3 | ⏳ na fila |
 | 4 | ◐ fase 1 feita (v17): aviso "sem cadastro, fica só neste celular" na tela e no formulário. Novas funções na fase 5. |
 | 5 | ⏳ na fila |
 | 6 | ⏳ na fila |
-| 7 | ⏳ na fila |
+| 7 | ◐ em andamento (v19): [REVISAR] da cartilha 64 → 33. Conferidos: equipe de Saúde da Família, pré-natal, criança, receita, dor nas costas, acompanhante da mulher (Lei 14.737/2023), nome social, 193, Toxcen-ES, transplante, documentos. Dados oficiais de Vitória (PA São Pedro e Praia do Suá, 29 UBS, horários, cadastro, regulação, farmácias). "Como citar" (ABNT) no Sobre. Os 33 restantes dependem dos autores ou de fontes que não abriram (lista em FUNDAMENTACAO.md, seção 5). |
 | 8 | ✔ feito (v16); aguardando teste no Android |
 | 9 | ◐ fase 1 feita (v17): a porta da UPA abre o cartão da UPA no Conheça o SUS (SAMU, UPA e pronto-socorro, texto da seção 5 da cartilha). Arte dinâmica na fase 5. |
 | 10 | ✔ feito (v18): resultado do 192 com "Ao ligar" (texto do SAMU), aplicativo 192 Fácil (ES), cuidados em acidente e horário do AVC. Novos resultados para gestante, criança e dengue, com rótulo próprio. |

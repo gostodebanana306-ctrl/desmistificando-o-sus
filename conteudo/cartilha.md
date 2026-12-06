@@ -35,11 +35,11 @@ O SUS cuida do mais simples ao mais difícil: de medir a pressão no postinho at
 
 O SUS organiza os serviços em níveis, do mais simples ao mais especializado. Funciona como uma escada com três degraus: (Fonte: 3)
 
-| Degrau | Nome | Onde fica | Para quê |
-|---|---|---|---|
-| 1º | Atenção Primária | UBS, o "postinho" | Cuidar da saúde no dia a dia |
-| 2º | Atenção Secundária | Especialistas e exames | Problemas que pedem um médico especialista |
-| 3º | Atenção Terciária | Hospitais | Casos graves e tratamentos mais difíceis |
+| Degrau | Nome | Onde fica | Para quê | Como chegar |
+|---|---|---|---|---|
+| 1º | Atenção Primária | UBS, o "postinho" | Cuidar da saúde no dia a dia | Vá direto: é a porta de entrada |
+| 2º | Atenção Secundária | Especialistas e exames | Problemas que pedem um médico especialista | Com encaminhamento do postinho |
+| 3º | Atenção Terciária | Hospitais | Casos graves e tratamentos mais difíceis | Com encaminhamento ou pela emergência |
 
 Além disso, existe a **rede de urgência e emergência** (UPA, pronto-socorro e SAMU 192). Ela é para quando a situação não pode esperar. (Fonte: 3, 12, 13)
 
@@ -55,7 +55,7 @@ Ela é feita na **UBS**, a Unidade Básica de Saúde. Muita gente chama de "post
 
 O postinho também funciona como um **filtro**. Ele resolve o que dá para resolver e organiza o caminho para os outros serviços quando é preciso. (Fonte: 4)
 
-Em muitas UBS trabalha uma **equipe de Saúde da Família**. A equipe conhece você, sua família e seu bairro. Ela acompanha sua saúde ao longo do tempo. (Fonte: 5)
+Em muitas UBS trabalha uma **equipe de Saúde da Família**. A equipe conhece você, sua família e seu bairro. Ela acompanha sua saúde ao longo do tempo. O trabalho dessas equipes ajudou a diminuir as mortes de bebês e as internações que dava para evitar. (Fonte: 5)
 
 A equipe tem, no mínimo, médico, enfermeiro, técnico ou auxiliar de enfermagem e agentes comunitários de saúde. O agente comunitário é a pessoa da equipe que visita as casas do bairro. A equipe pode ter também dentista e outros profissionais, como psicólogo e nutricionista. (Fonte: 30)
 

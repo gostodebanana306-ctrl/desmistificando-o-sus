@@ -386,14 +386,15 @@ def secoes_md(md):
 
 
 def tabela_niveis(linhas):
-    """Lê a tabela da seção 1: | Degrau | Nome | Onde fica | Para quê |."""
+    """Lê a tabela da seção 1: | Degrau | Nome | Onde fica | Para quê | Como chegar |."""
     linhas_tab = [l for l in linhas if l.strip().startswith("|")]
     if len(linhas_tab) < 5:
         sys.exit("Erro: a seção 1 da cartilha precisa da tabela com os três degraus")
     niveis = []
     for l in linhas_tab[2:5]:
         c = [x.strip() for x in l.strip().strip("|").split("|")]
-        niveis.append({"degrau": c[0], "nome": c[1], "onde": c[2], "praque": c[3]})
+        niveis.append({"degrau": c[0], "nome": c[1], "onde": c[2], "praque": c[3],
+                       "chegar": c[4] if len(c) > 4 else ""})
     return niveis
 
 
@@ -432,7 +433,7 @@ ICONES_PASSOS = [
 
 
 def passos_encaminhamento(pagina):
-    m = re.search(r'(<h3[^>]*>[^<]*encaminhamento</h3>(?:(?!<h[23]).)*?)<ol>(.*?)</ol>', pagina, re.S)
+    m = re.search(r'(<h3[^>]*>(?:<svg.*?</svg>)?[^<]*encaminhamento</h3>(?:(?!<h[23]).)*?)<ol>(.*?)</ol>', pagina, re.S)
     if not m:
         print("Atenção: não achei a lista de passos do encaminhamento (seção 3) para desenhar.")
         return pagina
@@ -445,6 +446,187 @@ def passos_encaminhamento(pagina):
         f'<div class="passo-texto">{texto}</div></li>'
         for (attrs, texto), ico in zip(itens, ICONES_PASSOS))
     return pagina[:m.start()] + m.group(1) + f'<ol class="passos-encaminhamento">{lis}</ol>' + pagina[m.end():]
+
+
+# ---------- Painéis dos andares de "Conheça o SUS", mais visuais ----------
+# O texto é o mesmo da cartilha. Só muda a forma:
+# - faixa de resumo (Onde fica / Para quê / Como chegar), da tabela da seção 1;
+# - cada "###" vira um bloco com ícone;
+# - a lista logo depois de uma frase com "exemplos:" vira cartões com ícone;
+# - a lista de "Como usar ..." vira lista com ícones; a de "Como se chega ..." vira cartões de caminho;
+# - no 1º andar, um destaque "Por que começar pelo postinho?", com o bloco do resultado "ubs" do Pra onde eu vou?.
+
+def _svg(p):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
+
+_T = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+ICONES_CARTAO = [
+    (r"achar|lista", f'<circle cx="11" cy="11" r="6" {_T}/><path d="M20 20l-4.5-4.5" {_T}/>'),
+    (r"bairro|perto|casa", f'<path d="M4 11l8-7 8 7v9H4z" {_T}/><path d="M10 20v-5h4v5" {_T}/>'),
+    (r"documento|CPF", f'<rect x="3" y="5" width="18" height="14" rx="2" {_T}/><circle cx="8.5" cy="11" r="2" {_T}/><path d="M6 16c.5-1.5 1.5-2 2.5-2s2 .5 2.5 2M14 10h4M14 14h4" {_T}/>'),
+    (r"marca|agend", f'<rect x="4" y="5" width="16" height="15" rx="2" {_T}/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4" {_T}/>'),
+    (r"horário", f'<circle cx="12" cy="12" r="9" {_T}/><path d="M12 7v5l3 2" {_T}/>'),
+    (r"vacin", f'<path d="M14 4l6 6M17 7l-9.5 9.5-3 1 1-3L15 5M10 12l2 2M4 20l2-2" {_T}/>'),
+    (r"pré-natal|gravidez|grávida", f'<circle cx="11" cy="4.5" r="2" {_T}/><path d="M9 21v-6l-1-4a3 3 0 0 1 3-4h1a4 4 0 0 1 4 4v1a3 3 0 0 1-3 3h-1v6" {_T}/>'),
+    (r"pressão", f'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" {_T}/><path d="M7 12h3l1.5-2.5 2 5L15 12h2" {_T}/>'),
+    (r"diabetes|açúcar", f'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" {_T}/>'),
+    (r"receita", f'<path d="M7 3h7l4 4v14H7z" {_T}/><path d="M14 3v4h4M10 12h5M10 16h5" {_T}/>'),
+    (r"sintoma|gripe", f'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z" {_T}/><path d="M12 9v7" {_T}/>'),
+    (r"criança", f'<circle cx="12" cy="12" r="8" {_T}/><path d="M9 11h.01M15 11h.01M9.5 15a3.5 3.5 0 0 0 5 0M12 4c-1 1.5 0 2.5 1 2.5" {_T}/>'),
+    (r"dentista", f'<path d="M7 3c-2 0-3 2-3 4 0 3 2 4 2 7 0 4 1 7 2.5 7S10 16 12 16s2 5 3.5 5S18 18 18 14c0-3 2-4 2-7 0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z" {_T}/>'),
+    (r"curativ", f'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)" {_T}/><path d="M11 11h.01M13 13h.01M11 13h.01M13 11h.01" {_T}/>'),
+    (r"remédio", f'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)" {_T}/><path d="M9.5 9.5l5 5" {_T}/>'),
+    (r"consulta|exame", f'<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2" {_T}/><circle cx="20" cy="11" r="2" {_T}/>'),
+    (r"cirurgia", f'<path d="M4 20l9-9M13 11l5-6 2 2-6 5M4 20h6" {_T}/>'),
+    (r"UTI", f'<rect x="3" y="4" width="18" height="13" rx="2" {_T}/><path d="M6 11h3l1.5-3 2 6 1.5-3h4M9 21h6M12 17v4" {_T}/>'),
+    (r"câncer", f'<path d="M12 3a3 3 0 0 1 3 3c0 2-3 6-3 6s-3-4-3-6a3 3 0 0 1 3-3zM12 12l-5 9M12 12l5 9" {_T}/>'),
+    (r"hemodiálise|rins", f'<path d="M9 4C5 4 4 8 4 12s1 8 5 8c2 0 3-2 3-4 0-2-2-2-2-4s2-2 2-4c0-2-1-4-3-4z" {_T}/><path d="M12 12h5a3 3 0 0 0 3-3V5" {_T}/>'),
+    (r"transplante", f'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" {_T}/><path d="M9 11h6M13 9l2 2-2 2" {_T}/>'),
+    (r"encaminhamento", f'<path d="M7 3h7l4 4v14H7z" {_T}/><path d="M10 13h6M13 10l3 3-3 3" {_T}/>'),
+    (r"emergência|SAMU|UPA", f'<path d="M3 16V9h11v7M14 11h4l3 3v2h-7" {_T}/><circle cx="7" cy="17" r="2" {_T}/><circle cx="17" cy="17" r="2" {_T}/><path d="M8.5 10v4M6.5 12h4" {_T}/>'),
+    (r".", f'<circle cx="12" cy="12" r="9" {_T}/><path d="M8 12l3 3 5-6" {_T}/>'),
+]
+ICONES_BLOCO_ANDAR = [
+    (r"resolve|faz", ICONES_CARTAO[-1][1]),
+    (r"como usar", f'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z" {_T}/><path d="M9 4v14M15 6v14" {_T}/>'),
+    (r"encaminhamento|como se chega|como chegar", f'<path d="M5 19c4 0 4-14 9-14h5M16 2l3 3-3 3" {_T}/><circle cx="5" cy="19" r="2" {_T}/>'),
+    (r".", f'<circle cx="12" cy="12" r="9" {_T}/><path d="M12 11v6M12 7.5h.01" {_T}/>'),
+]
+
+
+def _icone(texto, tabela):
+    t = re.sub(r"<[^>]+>", "", texto)
+    for padrao, ico in tabela:
+        if re.search(padrao, t, re.I):
+            return _svg(ico)
+    return ""
+
+
+def _titulo_e_resto(item):
+    """'**Vacinas** para todos' -> ('Vacinas', 'para todos'); sem negrito, corta na 1ª vírgula ou ponto."""
+    m = re.match(r"^\*\*(.+?)\*\*[:.]?\s*(.*)$", item)
+    if m:
+        return m.group(1).rstrip(".:"), m.group(2).lstrip(",;: ")
+    m = re.match(r"^([^,.]+)[,.]\s*(.*)$", item)
+    if m:
+        return m.group(1), m.group(2)
+    return item.rstrip("."), ""
+
+
+def _cartoes(itens):
+    out = []
+    for it in itens:
+        tit, resto = _titulo_e_resto(it)
+        out.append(f'<li><span class="cartao-ico">{_icone(tit, ICONES_CARTAO)}</span>'
+                   f'<strong>{inline(tit)}</strong>' + (f'<span>{inline(resto)}</span>' if resto else "") + "</li>")
+    longo = any(len(re.sub(r"\(Fonte:[^)]*\)|\[REVISAR[^\]]*\]", "", _titulo_e_resto(it)[1])) > 90 for it in itens)
+    return f'<ul class="cartoes-andar{" cartoes-largos" if longo else ""}">{"".join(out)}</ul>'
+
+
+def _lista_icones(itens):
+    out = "".join(f'<li><span class="li-ico">{_icone(re.split(r"(?<=[.:])\s", it)[0], ICONES_CARTAO)}</span><div>{inline(it)}</div></li>' for it in itens)
+    return f'<ul class="lista-icones">{out}</ul>'
+
+
+def _caminhos(itens):
+    out = []
+    for it in itens:
+        tit, resto = _titulo_e_resto(it)
+        out.append(f'<li><span class="cartao-ico">{_icone(tit, ICONES_CARTAO)}</span>'
+                   f'<strong>{inline(tit)}</strong><span>{inline(resto)}</span></li>')
+    return f'<ul class="caminhos-andar">{"".join(out)}</ul>'
+
+
+def _porque_postinho():
+    """Bullets de '#### Por que ir ao postinho' no resultado 'ubs' de conteudo/pra-onde-eu-vou.md."""
+    try:
+        t = ROTEIRO.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    m = re.search(r"^### ubs\s*$(.*?)(?=^### |\Z)", t, re.M | re.S)
+    if not m:
+        return []
+    b = re.search(r"^#### Por que ir ao postinho\s*$(.*?)(?=^#### |\Z)", m.group(1), re.M | re.S)
+    return [l.strip()[2:] for l in b.group(1).splitlines() if l.strip().startswith("- ")] if b else []
+
+
+def corpo_andar(i, nv, linhas):
+    ico_resumo = {
+        "Onde fica": f'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z" {_T}/><circle cx="12" cy="10" r="2.2" {_T}/>',
+        "Para quê": f'<circle cx="12" cy="12" r="8.5" {_T}/><circle cx="12" cy="12" r="4.5" {_T}/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+        "Como chegar": ICONES_BLOCO_ANDAR[2][1],
+    }
+    faixa = "".join(
+        f'<div class="resumo-andar-item"><span class="cartao-ico">{_svg(ico_resumo[rot])}</span>'
+        f'<span class="resumo-rotulo">{rot}</span><strong>{inline(val)}</strong></div>'
+        for rot, val in (("Onde fica", nv["onde"]), ("Para quê", nv["praque"]), ("Como chegar", nv["chegar"])) if val)
+    partes = [f'<div class="resumo-andar">{faixa}</div>']
+    # divide em: antes do 1º "###" e cada "###"
+    blocos_md, atual, titulo = [], [], None
+    for l in linhas:
+        m = re.match(r"^###\s+(.*)$", l.strip())
+        if m:
+            blocos_md.append((titulo, atual))
+            titulo, atual = m.group(1), []
+        else:
+            atual.append(l)
+    blocos_md.append((titulo, atual))
+    if i == 1:
+        porque = _porque_postinho()
+        if porque:
+            lis = "".join(f"<li>{inline(p)}</li>" for p in porque)
+            destaque = (f'<div class="destaque-aps"><h3>Por que começar pelo postinho?</h3>'
+                        f'<ul class="lista-check">{lis}</ul></div>')
+        else:
+            destaque = ""
+    else:
+        destaque = ""
+
+    def render(tit, ls):
+        out, md, k = [], [], 0
+        while k < len(ls):
+            l = ls[k]
+            if RE_LISTA.match(l) and not RE_LISTA.match(l).group(2)[0].isdigit():
+                itens = []
+                while k < len(ls) and (RE_LISTA.match(ls[k]) or not ls[k].strip()):
+                    if ls[k].strip():
+                        itens.append(RE_LISTA.match(ls[k]).group(3))
+                    k += 1
+                anterior = next((x.strip() for x in reversed(md) if x.strip()), "")
+                tipo = None
+                if re.search(r"exemplos:?$", anterior, re.I):
+                    tipo = _cartoes
+                elif tit and re.match(r"como usar", tit, re.I):
+                    tipo = _lista_icones
+                elif tit and re.match(r"como se chega", tit, re.I):
+                    tipo = _caminhos
+                if tipo:
+                    out.append(blocos(md, []))
+                    md = []
+                    out.append(tipo(itens))
+                else:
+                    md.extend(f"- {x}" for x in itens)
+                    md.append("")
+                continue
+            md.append(l)
+            k += 1
+        out.append(blocos(md, []))
+        return "\n".join(o for o in out if o)
+
+    for n, (tit, ls) in enumerate(blocos_md):
+        if tit is None:
+            if destaque:
+                ini = next((k for k, l in enumerate(ls) if l.strip()), 0)
+                fim = next((k for k in range(ini, len(ls)) if not ls[k].strip()), len(ls))
+                partes.append(f'<div class="intro-andar">{render(None, ls[:fim])}</div>')
+                partes.append(destaque)
+                partes.append(f'<div class="intro-andar-resto">{render(None, ls[fim:])}</div>')
+            else:
+                partes.append(f'<div class="intro-andar">{render(None, ls)}</div>')
+            continue
+        partes.append(f'<section class="bloco-andar"><h3>{_icone(tit, ICONES_BLOCO_ANDAR)}{inline(tit)}</h3>'
+                      f'{render(tit, ls)}</section>')
+    return "\n".join(partes)
 
 
 def gerar_conheca(md, sumario):
@@ -468,7 +650,7 @@ def gerar_conheca(md, sumario):
         andares, paineis = [], []
         for i, nv in enumerate(niveis, 1):
             titulo, linhas = secoes[str(i + 1)]
-            corpo = blocos(linhas, [])
+            corpo = corpo_andar(i, nv, linhas)
             ancora = next((ident for ident, t in sumario if t.startswith(f"{i + 1}.")), "")
             andares.append(
                 f'<a class="andar andar-{i}" href="#andar-{i}" aria-haspopup="dialog">'
@@ -527,7 +709,7 @@ def gerar_conheca(md, sumario):
 GRUPOS_DIREITOS = [
     ("Atendimento",
      '<circle cx="16" cy="16" r="15" fill="#E2F6EA"/><path d="M8 13 L16 7 L24 13Z" fill="#00843F"/><rect x="10" y="12" width="12" height="11" rx="2" fill="#00A859"/><path d="M15 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z" fill="#fff"/>',
-     ["acolhido", "urgência", "acompanhante", "segunda opinião"]),
+     ["acolhido", "urgência", "acompanhante", "mulheres", "segunda opinião"]),
     ("Respeito",
      '<circle cx="16" cy="16" r="15" fill="#FDE3E5"/><path d="M16 25s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 24 14c0 6-8 11-8 11z" fill="#E63946"/>',
      ["respeito", "nome", "sigilo"]),

@@ -23,7 +23,7 @@ Todos os outros: ok
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
-| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 18"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
+| 0 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html) e role até a linha **"Atualizado em ... · Versão"**, logo abaixo do botão de baixar a cartilha em PDF. | Aparece **"Versão 19"** (ou maior). Se aparecer um número menor, feche a aba, abra de novo e confira outra vez. Ligue o som do celular para os testes de voz. |
 
 ## Parte 1 — Android (≈ 25 min)
 
@@ -42,7 +42,7 @@ Todos os outros: ok
 | 9 | Abra o [teste](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/teste.html#casos) ("Você decide") e jogue até o fim, tentando acertar 6 ou mais. | O celular **vibra** a cada resposta. No fim, aparecem o **selo** e "Reveja o que você errou" (se errou algo). |
 | 10 | No fim do teste, toque em **"Compartilhar meu selo"**. | Abre o **menu de compartilhar** do celular com a imagem do selo. (Não precisa enviar.) |
 
-### Novidades da versão 18 (5 min)
+### Novidades das versões 18 e 19 (7 min)
 
 | # | O que fazer | O que deve acontecer |
 |---|---|---|
@@ -52,6 +52,11 @@ Todos os outros: ok
 | N4 | Abra a [pergunta da dengue](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#p-dengue) e toque em **Sim**. | Rótulo **"Sinal de alarme da dengue"**. |
 | N5 | Abra o [resultado do 192](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#r-samu) e role até o fim. | Blocos "Ao ligar", "No Espírito Santo" (aplicativo 192 Fácil), "Em acidente" e "No AVC", e o link para o **cartão de bolso**. |
 | N6 | Faça o teste 5 de novo (teste do AVC, **Não** 3 vezes). | No fim aparece: "Se nenhum deu errado, mas a pessoa tem outro sinal de AVC [...] ligue 192 também". |
+| N7 | Abra o [Conheça o SUS](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/conheca.html) e toque no **1º andar**. | No topo, 3 quadrinhos: **Onde fica, Para quê, Como chegar**. Logo depois do primeiro parágrafo, o quadro verde **"Por que começar pelo postinho?"**. Os exemplos do que o postinho faz aparecem em **cartões com desenho**. |
+| N8 | Feche e toque no **3º andar**. | Os exemplos (cirurgias, UTI, câncer...) em cartões e os **2 caminhos** até o hospital (encaminhamento e emergência) em destaque. |
+| N9 | Abra o [resultado da UPA](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#r-upa) e abra **"Onde fica em Vitória"**. | Aparecem o **PA Praia do Suá** e o **PA São Pedro**, com endereço. Tocar no telefone abre o discador (não precisa ligar). |
+| N10 | Abra o [resultado do postinho](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/pra-onde.html#r-ubs) e abra **"Como marcar em Vitória"** e **"Horário"**. | Cadastro, Confirma Vitória e o horário das UBS, com as 6 que abrem até mais tarde. |
+| N11 | Abra o [Sobre](https://gostodebanana306-ctrl.github.io/desmistificando-o-sus/sobre.html#como-citar). | A seção **"Como citar"** com a referência no formato da ABNT. |
 
 ### Funções do celular (7 min)
 

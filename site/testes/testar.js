@@ -70,7 +70,7 @@ function servidor() {
   vigiar(p);
   const telas = PAGINAS.concat(["pra-onde.html#p-peito", "pra-onde.html#r-samu", "pra-onde.html#r-upa", "pra-onde.html#r-ubs",
     "pra-onde.html#r-gestante", "pra-onde.html#r-crianca", "pra-onde.html#r-dengue", "pra-onde.html#avc-fim",
-    "conheca.html#andar-1", "teste.html#mitos", "teste.html#casos"]);
+    "conheca.html#andar-1", "conheca.html#andar-3", "teste.html#mitos", "teste.html#casos"]);
   for (const t of telas) {
     await p.goto(BASE + t);
     await p.waitForTimeout(450);
@@ -246,6 +246,13 @@ function servidor() {
   await p.goto(BASE + "conheca.html#andar-2");
   await p.waitForTimeout(300);
   ok((await p.$$("#painel-2 .passos-encaminhamento li .passo-ico")).length === 5, "andar 2 mostra os 5 passos do encaminhamento com desenho");
+  // Painéis dos andares: resumo em 3 partes; no 1º andar, destaque do postinho e cartões dos exemplos.
+  for (const n of [1, 2, 3]) {
+    ok((await p.$$("#painel-" + n + " .resumo-andar-item")).length === 3, "andar " + n + " mostra o resumo (onde fica, para quê, como chegar)");
+  }
+  ok((await p.$$("#painel-1 .destaque-aps li")).length >= 5, "andar 1 mostra \"Por que começar pelo postinho?\"");
+  ok((await p.$$("#painel-1 .cartoes-andar li")).length >= 10 && (await p.$$("#painel-3 .cartoes-andar li")).length === 5, "andares 1 e 3 mostram os exemplos em cartões");
+  ok((await p.$$("#painel-3 .caminhos-andar li")).length === 2, "andar 3 mostra os 2 caminhos até o hospital");
 
   // 8b. As três portas da tela inicial levam à explicação (Conheça o SUS); a UPA abre o seu cartão
   console.log("8b. Portas da tela inicial e cartão de bolso");
