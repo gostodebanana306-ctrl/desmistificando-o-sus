@@ -46,3 +46,21 @@
   window.addEventListener("hashchange", sincronizar);
   sincronizar();
 })();
+
+// Os três serviços de urgência (SAMU, UPA, pronto-socorro). A porta da UPA na tela inicial
+// leva a #servico-upa: o cartão da UPA abre, aparece na tela e pisca uma vez.
+(function () {
+  function abrirServico() {
+    var m = location.hash.match(/^#servico-(\w+)$/);
+    var d = m && document.getElementById("servico-" + m[1]);
+    if (!d) return;
+    d.open = true;
+    d.classList.remove("destaque");
+    void d.offsetWidth;
+    d.classList.add("destaque");
+    var suave = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    d.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "center" });
+  }
+  window.addEventListener("hashchange", abrirServico);
+  abrirServico();
+})();

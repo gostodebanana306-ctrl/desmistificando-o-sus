@@ -238,6 +238,7 @@
       '<p class="rotulo">' + (r.porta === "samu" ? "Emergência" : "Sua porta é") + "</p>" +
       '<h2 tabindex="-1">' + r.titulo + "</h2>" +
       "<p>" + r.resumo + "</p>" + botao + comoChegar(r.porta) + ouvir() + "</div>" +
+      (r.porta === "samu" ? '<p class="cartao-samu"><a href="cartao.html">Tenha o 192 e outros números sempre com você: <strong>cartão de bolso para imprimir</strong></a></p>' : "") +
       (r.porta === "ubs" ? '<div class="minha-ubs" data-minha-ubs></div>' : "") +
       suasRespostas(id) +
       blocos +

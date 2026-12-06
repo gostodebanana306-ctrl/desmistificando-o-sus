@@ -4,7 +4,7 @@
 > **Regra:** nada é feito antes de aprovado. Cada tópico é feito, testado, publicado e revisado antes do próximo.
 > Todo conteúdo médico continua **RASCUNHO — pendente de revisão dos autores**.
 
-**Situação:** ⏳ aguardando aprovação do plano.
+**Situação:** ✔ plano aprovado em 6 dez. 2026. Em execução, na ordem da Parte C.
 
 ---
 
@@ -63,13 +63,23 @@ Vários pontos pedem a mesma coisa: **poder defender cada item na banca**. Por i
 - Política Nacional de Atenção Básica (Portaria 2.436/2017) e Rede de Atenção às Urgências (Portaria 1.600/2011, hoje na Portaria de Consolidação nº 3/2017).
 - Estudos que medem a **sensibilidade e a especificidade** das escalas de AVC feitas por leigos ou socorristas (Cincinnati, BE-FAST), para justificar o teste do AVC.
 
-**Sobre "sensibilidade e especificidade": um ponto honesto e importante para a defesa.**
-- Hoje o "Pra onde eu vou?" **não tem sensibilidade e especificidade medidas**. Ninguém pode dizer um número sem testar. A banca pode perguntar isso.
-- O que dá para defender hoje é o **princípio do desenho**: nos sinais de emergência, a ferramenta foi feita para ter **alta sensibilidade**, ou seja, errar para o lado da segurança. É melhor mandar ao SAMU alguém que não precisava do que mandar ao postinho alguém que precisava. A especificidade vem depois, nas perguntas de UPA e UBS. Isso fica escrito no dossiê, com as fontes.
-- **Proposta para os autores e o orientador decidirem**, porque muda a metodologia do projeto:
-  - **Validação por casos clínicos (vinhetas).** Montamos de 40 a 60 casos curtos. Um grupo de médicos (juízes) classifica cada caso em SAMU, UPA ou UBS. Depois passamos os mesmos casos pelo "Pra onde eu vou?" e calculamos a sensibilidade e a especificidade de verdade. Esse é o método usado em estudos que avaliam ferramentas de triagem para leigos. Eu monto os casos, a planilha e o cálculo; os autores e os juízes respondem.
-  - **Validação de conteúdo da cartilha (IVC).** Juízes especialistas dão nota a cada parte, e calcula-se o Índice de Validade de Conteúdo. É o método mais usado em TCCs e mestrados brasileiros que criam cartilhas. Dá para fazer também com o público (leigos), medindo se entenderam.
-  - Esses dois itens não estão no `projeto.md` atual. Se o orientador aprovar, entram como etapa de validação.
+**Sobre "sensibilidade e especificidade" (esclarecido pelo Gabriel em 6 dez. 2026).**
+Não é para calcular números nem fazer estudo de validação. É para **buscar as principais diretrizes e protocolos de triagem e de reconhecimento de sinais de gravidade** e alinhar cada pergunta a eles, para que a ferramenta:
+- **não deixe passar quem precisa de emergência** (sensibilidade): todos os sinais de alerta que os protocolos consideram graves e que um leigo consegue reconhecer estão nas perguntas de alerta;
+- **não mande à emergência quem pode ir ao postinho** (especificidade): as perguntas de UPA e UBS usam os mesmos critérios que os protocolos usam para separar urgência de caso que pode esperar.
+
+**Protocolos e diretrizes a buscar e comparar** (cada um lido antes de ser citado):
+- classificação de risco do Ministério da Saúde (manual de 2009, Política Nacional de Humanização) e o que ele diz sobre o Sistema Manchester, usado em muitas UPAs do Brasil (sem copiar os fluxogramas, que têm direitos autorais);
+- Cadernos de Atenção Básica nº 28 (classificação de risco no postinho: o que é caso do dia, o que é agendado, o que é urgência);
+- Protocolos de Suporte Básico e Avançado de Vida do SAMU 192;
+- diretrizes de AVC: linha de cuidado do Ministério da Saúde, diretriz brasileira e diretriz internacional mais recente (AHA/ASA), e as escalas para leigos e socorristas (Cincinnati, BE-FAST), com o que os estudos dizem sobre quanto cada uma acerta;
+- dor no peito: diretriz brasileira de síndrome coronariana aguda (quais sinais devem fazer chamar o SAMU);
+- criança: AIDPI (sinais gerais de perigo);
+- dengue: sinais de alarme e de gravidade do manual do Ministério da Saúde;
+- gravidez: sinais de alerta da gestação (Caderneta da Gestante, Ministério da Saúde);
+- saúde mental: CVV e orientações do Ministério da Saúde sobre crise suicida.
+
+O dossiê (`FUNDAMENTACAO.md`) mostra, para cada pergunta, **em quais protocolos o sinal aparece** e por que foi incluído ou deixado de fora.
 
 ---
 
@@ -95,7 +105,6 @@ Vários pontos pedem a mesma coisa: **poder defender cada item na banca**. Por i
 1. Pesquisar e ler as fontes acima e escrever o dossiê das perguntas.
 2. Propor, num arquivo à parte, as mudanças nas perguntas, cada uma com a fonte, **antes** de mexer no site.
 3. Depois da sua aprovação, aplicar no roteiro e nos testes automáticos, e criar os testes que garantem que cada sinal de alerta leva ao 192.
-4. Montar a planilha de vinhetas, se os autores aprovarem a validação.
 
 ---
 
@@ -131,7 +140,6 @@ Vários pontos pedem a mesma coisa: **poder defender cada item na banca**. Por i
   Cada rodada abre quando a anterior termina. Quem ganha as 3 recebe o selo **"Sei usar o SUS"**, para compartilhar. As medalhas ficam guardadas só no celular, como o Minha UBS.
 - **"Por que?" em cada resposta,** com a fonte escrita de forma simples ("Fonte: Ministério da Saúde, página do SAMU").
 - **Para a defesa:** cada pergunta entra no dossiê, com a fonte, o objetivo educativo e o erro comum que ela combate (os "mitos" vêm da literatura sobre o uso das portas de urgência).
-- **Para o TCC:** o contador anônimo já registra os acertos. Com isso, a defesa pode mostrar, por exemplo, quais mitos as pessoas mais erram, sem nenhum dado pessoal. *(A ser confirmado pelos autores, por ser dado de pesquisa.)*
 
 ---
 
@@ -300,12 +308,13 @@ A lista final passa pela sua aprovação antes de entrar.
 | 5. Beleza e extras | 9 (arte dinâmica) e 4 (novas funções do Minha UBS) | Mais visual, sem risco para o conteúdo. |
 | — | 8 | Aguardando o seu teste no Android. |
 
-## Parte D — Decisões que preciso de você
+## Parte D — Decisões
 
-1. **Validação (vinhetas e IVC):** levar a proposta ao orientador? Posso preparar um resumo de uma página para ele.
-2. **Teste:** gostou das 3 rodadas com as medalhas Postinho, UPA e SAMU?
-3. **Minha UBS:** quais das novas ideias você quer (endereço e mapa, próxima consulta, "levar na consulta", Meu SUS Digital)?
-4. **Ordem:** aprova as fases da Parte C?
+O Gabriel aprovou o plano em 6 dez. 2026 e deixou a ordem e os detalhes por conta do Claude. Ele testa tudo no fim.
+- Sem cálculo de números nem estudo de validação: alinhamento às diretrizes e protocolos.
+- Teste: 3 rodadas com medalhas Postinho, UPA e SAMU.
+- Minha UBS: endereço com "Como chegar", horário, próxima consulta com lembrete na agenda, "Levar na consulta" e Meu SUS Digital (se confirmado no site oficial). Tudo só no celular.
+- Ordem: a da Parte C.
 
 ---
 
@@ -313,16 +322,16 @@ A lista final passa pela sua aprovação antes de entrar.
 
 | Ponto | Situação |
 |---|---|
-| 1 | ⏳ aguardando aprovação |
-| 2 | ⏳ aguardando aprovação |
-| 3 | ⏳ aguardando aprovação |
-| 4 | ⏳ aguardando aprovação |
-| 5 | ⏳ aguardando aprovação |
-| 6 | ⏳ aguardando aprovação |
-| 7 | ⏳ aguardando aprovação |
+| 1 | ⏳ na fila |
+| 2 | ⏳ na fila |
+| 3 | ⏳ na fila |
+| 4 | ◐ fase 1 feita (v17): aviso "sem cadastro, fica só neste celular" na tela e no formulário. Novas funções na fase 5. |
+| 5 | ⏳ na fila |
+| 6 | ⏳ na fila |
+| 7 | ⏳ na fila |
 | 8 | ✔ feito (v16); aguardando teste no Android |
-| 9 | ⏳ aguardando aprovação |
-| 10 | ⏳ aguardando aprovação |
-| 11 | ⏳ aguardando aprovação |
-| 12 | ⏳ aguardando aprovação |
-| 13 | ⏳ aguardando aprovação |
+| 9 | ◐ fase 1 feita (v17): a porta da UPA abre o cartão da UPA no Conheça o SUS (SAMU, UPA e pronto-socorro, texto da seção 5 da cartilha). Arte dinâmica na fase 5. |
+| 10 | ⏳ na fila |
+| 11 | ⏳ na fila |
+| 12 | ⏳ na fila |
+| 13 | ✔ feito (v17): link na tela inicial, no Minha UBS (vazio ou preenchido), no resultado do SAMU e na cartilha; o cartão explica para que serve. |

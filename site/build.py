@@ -351,6 +351,16 @@ def ler_roteiro(md):
 
 # ---------- "Conheça o SUS" (gerado das seções 1 a 4 da cartilha) ----------
 
+def cartao_na_cartilha(pagina):
+    """Depois da lista "Outros números úteis", um link para o cartão de bolso (só no site, não no impresso)."""
+    m = re.search(r'(<h3 id="outros-numeros-uteis">.*?</ul>)', pagina, re.S)
+    if not m:
+        return pagina
+    link = ('<p class="link-cartao-cartilha"><a href="cartao.html">Leve estes números na carteira: '
+            '<strong>cartão de bolso para imprimir</strong></a></p>')
+    return pagina[:m.end()] + link + pagina[m.end():]
+
+
 def secoes_md(md):
     """Divide a cartilha em {número: (título, linhas)} pelos títulos '## N. ...'."""
     secoes, atual = {}, None
@@ -468,7 +478,33 @@ def gerar_conheca(md, sumario):
                 f'<a class="botao-texto" href="cartilha.html#{ancora}">Ler esta parte na cartilha</a></div>'
                 f'</dialog>')
         andares.reverse()  # o 3º andar fica em cima
-        return {"intro": intro, "urgencia": urgencia,
+
+        # "Os três serviços" da seção 5 (SAMU, UPA, pronto-socorro): um cartão que abre para cada um.
+        # A porta da UPA na tela inicial leva a #servico-upa.
+        servicos = []
+        if "5" in secoes:
+            l5 = secoes["5"][1]
+            ini = next((i for i, l in enumerate(l5) if l.strip().startswith("### Os três serviços")), None)
+            if ini is not None:
+                fim = next((i for i in range(ini + 1, len(l5)) if l5[i].strip().startswith("### ")), len(l5))
+                nome, itens = None, []
+                def fechar_servico():
+                    if nome:
+                        chave = "samu" if "SAMU" in nome else "upa" if "UPA" in nome else "ps"
+                        servicos.append(
+                            f'<details class="servico servico-{chave}" id="servico-{chave}">'
+                            f'<summary>{inline(nome)}</summary><div class="servico-corpo">{blocos(itens, [])}</div></details>')
+                for l in l5[ini + 1:fim]:
+                    m = re.match(r"^\*\*(.+)\*\*\s*$", l.strip())
+                    if m:
+                        fechar_servico()
+                        nome, itens = m.group(1), []
+                    elif nome:
+                        itens.append(l)
+                fechar_servico()
+        servicos_html = (f'<div class="tres-servicos">{"".join(servicos)}</div>'
+                         '<p class="servicos-mais"><a href="cartilha.html#5-urgencia-e-emergencia">Ler mais na cartilha</a></p>') if servicos else ""
+        return {"intro": intro, "urgencia": urgencia, "servicos": servicos_html,
                 "andares": "\n".join(andares), "paineis": "\n".join(paineis)}
     finally:
         REF_ATUAL = ""
@@ -967,6 +1003,7 @@ def main():
     itens = "\n".join(f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in sumario)
     cartilha = TEMPLATE_CARTILHA.read_text(encoding="utf-8")
     cartilha = cartilha.replace("{{sumario}}", itens).replace("{{conteudo}}", corpo)
+    cartilha = cartao_na_cartilha(cartilha)
     (SITE / "cartilha.html").write_text(trocar_secoes(com_palavras(passos_encaminhamento(cartilha)), sumario), encoding="utf-8")
 
     roteiro_md = aplicar_contatos(ROTEIRO.read_text(encoding="utf-8"), "pra-onde-eu-vou.md", contatos)

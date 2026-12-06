@@ -235,6 +235,21 @@ function servidor() {
   await p.waitForTimeout(300);
   ok((await p.$$("#painel-2 .passos-encaminhamento li .passo-ico")).length === 5, "andar 2 mostra os 5 passos do encaminhamento com desenho");
 
+  // 8b. As três portas da tela inicial levam à explicação (Conheça o SUS); a UPA abre o seu cartão
+  console.log("8b. Portas da tela inicial e cartão de bolso");
+  await p.goto(BASE);
+  const portas = await p.$$eval("a.porta", (as) => as.map((a) => a.getAttribute("href")));
+  ok(portas.every((h) => h.startsWith("conheca.html#")), "as 3 portas levam ao Conheça o SUS (" + portas.join(", ") + ")");
+  await Promise.all([p.waitForURL(/conheca\.html#servico-upa$/), p.click('a.porta[href="conheca.html#servico-upa"]')]);
+  await p.waitForSelector("#servico-upa[open]");
+  ok(await p.$eval("#servico-upa", (d) => d.open), "a porta da UPA abre o cartão da UPA");
+  ok((await p.$$("details.servico")).length === 3, "Conheça o SUS mostra SAMU, UPA e pronto-socorro");
+  for (const pg of ["index.html", "cartilha.html", "pra-onde.html#r-samu"]) {
+    await p.goto(BASE + pg);
+    await p.waitForTimeout(300);
+    ok((await p.$$('a[href="cartao.html"]')).length > 0, pg + " tem link para o cartão de bolso");
+  }
+
   // 9. Contagem para o TCC (C3): eventos certos e nenhum dado pessoal
   console.log("9. Contagem de uso (GoatCounter)");
   {

@@ -420,20 +420,25 @@
       rotulo + " <span>" + esc(tel) + "</span></a>";
   }
 
+  // Cartão de bolso: telefones úteis + o postinho guardado, para imprimir (cartao.html).
+  var linkCartao = '<a class="link-cartao" href="cartao.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 10h7M6 14h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="15" y="9" width="4" height="4" rx="1" fill="currentColor"/></svg><span>Imprimir meu cartão de bolso</span></a>';
+
   function cartao() {
     var u = ler();
     var icone = '<span class="ico-ubs" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 14 L16 4 L29 14Z" fill="#00843F"/><rect x="6" y="13" width="20" height="16" rx="3" fill="#00A859"/><rect x="13" y="18" width="6" height="11" rx="1.5" fill="#fff"/></svg></span>';
     if (!u || !u.nome) {
       return '<div class="cartao-ubs vazio">' + icone +
         '<div><h2>Minha UBS</h2><p>Guarde o nome e o telefone do seu postinho para achar rápido quando precisar.</p>' +
-        '<button type="button" class="botao-ubs" data-editar-ubs>Guardar meu postinho</button></div></div>';
+        '<p class="nota-ubs-curta">Sem cadastro e sem senha. Fica guardado só neste celular.</p>' +
+        '<button type="button" class="botao-ubs" data-editar-ubs>Guardar meu postinho</button>' +
+        linkCartao + '</div></div>';
     }
     var agente = u.agente ? '<p class="agente-ubs">Agente comunitário: <strong>' + esc(u.agente) + "</strong></p>" : "";
     return '<div class="cartao-ubs">' + icone +
       '<div><p class="rotulo-ubs">Meu postinho</p><h2>' + esc(u.nome) + "</h2>" +
       ligar(u.tel, "Ligar") + agente + ligar(u.agenteTel, "Ligar para o agente") +
       '<button type="button" class="botao-texto" data-editar-ubs>Mudar<span class="so-leitor"> os dados do meu postinho</span></button>' +
-      ' · <a class="link-cartao" href="cartao.html">Cartão de bolso para imprimir</a></div></div>';
+      linkCartao + '</div></div>';
   }
 
   function preencher(raiz) {
@@ -464,7 +469,8 @@
       form.setAttribute("aria-labelledby", "form-ubs-titulo");
       form.innerHTML = '<form method="dialog">' +
         '<h2 id="form-ubs-titulo">Minha UBS</h2>' +
-        '<p class="nota-ubs">Fica guardado <strong>só neste celular</strong>. Ninguém mais vê. Não sabe o telefone? Pergunte na recepção do postinho.</p>' +
+        '<p class="nota-ubs">Não precisa de cadastro. Fica guardado <strong>só neste celular</strong>, neste navegador, até você apagar. Ninguém mais vê, nem nós. Se trocar de celular ou limpar os dados do navegador, é só guardar de novo.</p>' +
+        '<p class="nota-ubs">Não sabe o telefone? Pergunte na recepção do postinho.</p>' +
         campo("ubs-nome", "Nome do postinho", "text", "Ex.: UBS do seu bairro") +
         campo("ubs-tel", "Telefone do postinho (se souber)", "tel") +
         campo("ubs-agente", "Nome do agente comunitário de saúde (se tiver)", "text") +
