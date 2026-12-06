@@ -23,7 +23,7 @@ O SUS existe por causa da Constituição de 1988. Ela diz que **a saúde é um d
 
 Antes do SUS, a saúde pública atendia só quem tinha carteira assinada. Hoje, o SUS é para todos e é gratuito. (Fonte: 3)
 
-O SUS vai do simples ao complexo: de medir a pressão no postinho até o transplante de órgãos. Ele também cuida de vacinas, remédios, urgências, hospitais e da vigilância em saúde. (Fonte: 3)
+O SUS cuida do mais simples ao mais difícil: de medir a pressão no postinho até o transplante de órgãos. Ele também cuida de vacinas, remédios, urgências, hospitais e da vigilância em saúde. (Fonte: 3)
 
 ### As ideias principais do SUS
 
@@ -33,13 +33,13 @@ O SUS vai do simples ao complexo: de medir a pressão no postinho até o transpl
 
 ### Como o SUS se organiza
 
-O SUS organiza os serviços em níveis, do mais simples ao mais complexo. Funciona como uma escada com três degraus: (Fonte: 3)
+O SUS organiza os serviços em níveis, do mais simples ao mais especializado. Funciona como uma escada com três degraus: (Fonte: 3)
 
 | Degrau | Nome | Onde fica | Para quê |
 |---|---|---|---|
 | 1º | Atenção Primária | UBS, o "postinho" | Cuidar da saúde no dia a dia |
 | 2º | Atenção Secundária | Especialistas e exames | Problemas que pedem um médico especialista |
-| 3º | Atenção Terciária | Hospitais | Casos graves e tratamentos complexos |
+| 3º | Atenção Terciária | Hospitais | Casos graves e tratamentos mais difíceis |
 
 Além disso, existe a **rede de urgência e emergência** (UPA, pronto-socorro e SAMU 192). Ela é para quando a situação não pode esperar. (Fonte: 3, 12, 13)
 
@@ -57,7 +57,7 @@ O postinho também funciona como um **filtro**. Ele resolve o que dá para resol
 
 Em muitas UBS trabalha uma **equipe de Saúde da Família**. A equipe conhece você, sua família e seu bairro. Ela acompanha sua saúde ao longo do tempo. (Fonte: 5)
 
-A equipe costuma ter médico, enfermeiro, técnico de enfermagem e agentes comunitários de saúde. O agente comunitário é a pessoa da equipe que visita as casas do bairro. Também existem equipes de saúde bucal, com dentista. (Fonte: 5, 6) [REVISAR: a composição exata da equipe está na PNAB, que não pôde ser aberta]
+A equipe tem, no mínimo, médico, enfermeiro, técnico ou auxiliar de enfermagem e agentes comunitários de saúde. O agente comunitário é a pessoa da equipe que visita as casas do bairro. A equipe pode ter também dentista e outros profissionais, como psicólogo e nutricionista. (Fonte: 30)
 
 ### O que o postinho resolve
 
@@ -65,23 +65,23 @@ Muitos problemas de saúde podem ser cuidados no postinho. Veja exemplos:
 
 - **Consultas, exames e vacinas.** (Fonte: 4)
 - **Vacinas** para gestantes, crianças, adolescentes, adultos e idosos. (Fonte: 7)
-- **Pré-natal**: as consultas da gravidez. Comece assim que souber que está grávida. (Fonte: 6) [REVISAR]
-- **Pressão alta** (hipertensão): medir a pressão, receber remédio e fazer consultas de acompanhamento. (Fonte: 3, 6)
-- **Diabetes** (açúcar alto no sangue): exames, remédio e acompanhamento. (Fonte: 6) [REVISAR]
-- **Renovar receita** de remédio que você já usa. [REVISAR: confirmar regra local para renovação de receita]
-- **Sintomas leves**: gripe, resfriado, febre baixa, dor de garganta, diarreia sem sinais de gravidade, dor leve. (Fonte: 12)
-- **Consulta de rotina** e exames simples, como exame de sangue e preventivo. O preventivo é o exame que procura câncer no colo do útero. [REVISAR: lista de exames feitos ou coletados na UBS varia por município]
-- **Acompanhamento das crianças**: peso, altura e desenvolvimento. [REVISAR]
-- **Dentista**, em muitas UBS. (Fonte: 5) [REVISAR: conferir oferta em Vitória]
-- **Curativos** e retirada de pontos. [REVISAR]
-- **Remédios gratuitos** da farmácia básica do SUS, com receita. (Fonte: 8) [REVISAR: quais UBS de Vitória têm farmácia]
+- **Pré-natal**: as consultas da gravidez. Comece o quanto antes, de preferência nos 3 primeiros meses. (Fonte: 25)
+- **Pressão alta** (hipertensão): medir a pressão, receber remédio e fazer consultas de acompanhamento. O remédio é grátis na UBS e no Farmácia Popular. (Fonte: 3, 37)
+- **Diabetes** (açúcar alto no sangue): consultas, exames, remédio e acompanhamento. (Fonte: 6, 34)
+- **Renovar receita** de remédio que você usa todo dia. (Fonte: 22) [REVISAR: confirmar regra local para renovação de receita]
+- **Sintomas leves**: gripe, resfriado, febre baixa, dor de garganta, diarreia sem sinais de perigo, dor leve, ardência ao urinar. O postinho também recebe quem chega doente, sem hora marcada. (Fonte: 12, 22)
+- **Consulta de rotina** e exames simples. Em Vitória, as UBS coletam exames de laboratório, como o exame de sangue, e fazem testes rápidos. (Fonte: 34) O preventivo é o exame que procura câncer no colo do útero. [REVISAR: confirmar se o preventivo é coletado em todas as UBS de Vitória]
+- **Acompanhamento das crianças**: peso, altura e desenvolvimento, nas consultas de rotina. (Fonte: 26)
+- **Dentista**, em muitas UBS. Em Vitória, as equipes têm dentistas. (Fonte: 5, 30, 34)
+- **Curativos**. (Fonte: 34)
+- **Remédios gratuitos** da farmácia básica do SUS, com receita. (Fonte: 8) Em Vitória, eles ficam nas farmácias das Unidades de Saúde, para quem é cadastrado. Para retirar, a pessoa precisa ter pelo menos 12 anos. (Fonte: 36)
 
 ### Como usar o postinho
 
-- Procure a UBS **mais perto da sua casa**. Cada endereço é atendido por uma UBS. [REVISAR: confirmar regra de território em Vitória]
-- Leve **documento com foto, CPF e Cartão SUS**, se tiver. [REVISAR]
-- Pergunte como marcar consulta. Cada UBS tem seu jeito de agendar. [REVISAR]
-- Horário de funcionamento: [REVISAR: horário das UBS de Vitória]
+- Procure a UBS **do seu bairro**. Cada equipe cuida das pessoas de uma área. Em Vitória, é preciso fazer um cadastro na UBS e avisar quando mudar de telefone ou de endereço. (Fonte: 34, 36)
+- Leve **documento com foto e CPF**. Para pegar remédio, leve também a **receita**. Ainda não tem o Cartão SUS? Em Vitória, dá para fazer na UBS. (Fonte: 34, 37)
+- Em Vitória, a consulta pode ser marcada na UBS ou pela internet. Depois, é preciso confirmar ou cancelar pelo Confirma Vitória. (Fonte: 34)
+- Horário: em Vitória, a maioria das UBS abre de segunda a sexta, das 7h às 17h ou às 18h. Seis UBS ficam abertas até mais tarde e também nos fins de semana e feriados: Jardim Camburi, Maria Ortiz, Maruípe, Praia do Suá, Santo Antônio e São Pedro V. (Fonte: 34)
 - Para achar sua UBS: {{contato:achar-ubs}}
 
 ---
@@ -100,13 +100,12 @@ No SUS, você **não marca o especialista direto**. O caminho é este:
 
 1. **Você vai ao postinho.** O médico ou enfermeiro avalia seu caso.
 2. **Se precisar, você recebe um encaminhamento.** É um papel (ou um registro no computador) que explica por que você precisa do especialista. Ele deve ser fácil de ler e trazer um resumo do seu caso e o nome do profissional. (Fonte: 8)
-3. **Seu pedido entra na fila da regulação.** A regulação é o setor que organiza essa fila. Ela vê se cada caso é grave. Quem está mais grave é chamado primeiro. (Fonte: 8, 10)
-4. **Você é avisado da data.** O aviso pode ser por telefone, mensagem ou pela UBS. [REVISAR: como Vitória avisa o paciente]
+3. **Seu pedido entra na fila da regulação.** A regulação é o setor que organiza essa fila. Ela vê se cada caso é grave. Quem está mais grave é chamado primeiro. (Fonte: 8, 10) Em Vitória, quem faz isso é a Gerência de Regulação da Secretaria de Saúde. (Fonte: 35)
+4. **Acompanhe o seu pedido.** Em Vitória, dá para ver a fila e o tempo de espera pelo Minha Especialidade ou pelo Painel de Acompanhamento, no celular, no computador ou nos totens das Unidades de Saúde. (Fonte: 35) [REVISAR: como Vitória avisa a data ao paciente]
 5. **Depois da consulta, volte ao postinho.** A equipe continua cuidando de você. (Fonte: 4)
 
-[REVISAR: conferir o fluxo de regulação usado em Vitória/ES]
 
-**Por que precisa passar pelo postinho?** Porque o postinho resolve muitos problemas lá mesmo, sem fila de especialista. E porque assim quem precisa mais é atendido antes. (Fonte: 4, 8)
+**Por que precisa passar pelo postinho?** Porque, muitas vezes, o postinho já cuida do problema ali mesmo, sem fila de especialista. E porque assim quem precisa mais é atendido antes. (Fonte: 4, 8, 22)
 
 **Dica:** mudou de telefone ou de endereço? Avise o postinho. Assim você não perde o aviso da consulta.
 
@@ -124,7 +123,7 @@ Exemplos:
 - UTI, a Unidade de Terapia Intensiva. É o lugar do hospital para quem está muito grave.
 - Tratamento de câncer.
 - Hemodiálise, um tratamento que faz o trabalho dos rins quando eles param de funcionar.
-- Transplantes, quando um órgão doente é trocado por um órgão saudável de um doador. (Fonte: 3) [REVISAR: conferir a explicação de transplante]
+- Transplantes, quando um órgão doente é trocado por um órgão saudável de um doador. (Fonte: 3, 38)
 
 [REVISAR: os exemplos acima, exceto transplantes, não foram conferidos em fonte oficial aberta]
 
@@ -144,7 +143,7 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 ### Qual a diferença?
 
 - **Emergência** é quando **a vida está em perigo agora**. Exemplos: infarto (ataque do coração), AVC (derrame), parada respiratória.
-- **Urgência** é quando o problema **precisa de atendimento rápido, mas a vida não corre perigo imediato**. Exemplos: corte que precisa de ponto, febre alta que não baixa.
+- **Urgência** é quando o problema **precisa de atendimento rápido, mas a vida não está em perigo naquele momento**. Exemplos: corte que precisa de ponto, febre alta que não baixa.
 
 [REVISAR: definições não conferidas em fonte oficial; a Portaria nº 1.600/2011 não pôde ser aberta]
 
@@ -166,7 +165,7 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 - Atende casos que precisam de atendimento rápido. Exemplos: febre acima de 39 °C, corte com pouco sangue, suspeita de fratura, queda com torção e dor forte, cólica de rim e vômito que não para. (Fonte: 13)
 - A UPA faz o primeiro atendimento. Se você precisar ser internado, ela encaminha para o hospital. (Fonte: 13)
 - Use quando o problema não pode esperar e o postinho está fechado.
-- UPAs em Vitória: {{contato:upas-vitoria}}
+- **Em Vitória**, quem faz o papel da UPA são os {{contato:upas-vitoria}} Eles atendem clínica geral, crianças e dentista. (Fonte: 33)
 
 **Pronto-socorro do hospital**
 
@@ -176,7 +175,7 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 
 ### Quem é atendido primeiro?
 
-Na UPA e no pronto-socorro, **não é por ordem de chegada**. Um profissional avalia cada pessoa logo na entrada. Isso se chama **classificação de risco**. Quem está mais grave é atendido primeiro. (Fonte: 14) [REVISAR: fonte não pôde ser aberta]
+Na UPA e no pronto-socorro, **não é por ordem de chegada**. Um profissional avalia cada pessoa logo na entrada. Isso se chama **classificação de risco**. Quem está mais grave é atendido primeiro. (Fonte: 14, 22) Nos Prontos Atendimentos de Vitória, essa avaliação segue um protocolo chamado Manchester. Leve um documento com foto. (Fonte: 33)
 
 Por isso, um caso leve pode esperar muitas horas. **Se o seu caso é leve, o postinho costuma ser o lugar certo.**
 
@@ -227,11 +226,11 @@ Este teste é a Escala de Cincinnati, usada pela Secretaria da Saúde do Espíri
 ### Outros números úteis
 
 - **SAMU: 192.** Grátis, 24 horas. (Fonte: 12)
-- **Bombeiros: 193.** (Fonte: 15) [REVISAR: indicar para quais casos]
+- **Bombeiros: 193**, para incêndio, explosão, busca e salvamento. Em caso de AVC, também pode ligar para o 193. (Fonte: 15, 32)
 - **Disque Saúde: 136**, a Ouvidoria do SUS, para tirar dúvidas, reclamar ou elogiar. Atende de segunda a sexta, das 8h às 20h, e aos sábados, das 8h às 18h. (Fonte: 18)
 - **CVV (Centro de Valorização da Vida): 188**, se você precisa conversar sobre sofrimento ou vontade de morrer. A ligação é grátis, de fixo ou celular, e o atendimento funciona 24 horas, com sigilo. (Fonte: 16)
 - **Disque-Intoxicação: 0800 722 6001**, para dúvidas sobre envenenamento. A ligação é grátis e funciona 24 horas. (Fonte: 17)
-- Centro de intoxicação do Espírito Santo (Toxcen-ES), em Vitória: 0800 283 9904. (Fonte: 17) [REVISAR: a página da Anvisa foi atualizada em 2023; confirmar o número]
+- Centro de intoxicação do Espírito Santo (Toxcen-ES), em Vitória: 0800 283 9904. (Fonte: 17)
 
 ---
 
@@ -245,7 +244,7 @@ Por quê: é um sintoma leve. O postinho avalia e orienta. Procure a emergência
 
 **2. Meu remédio de pressão está acabando.**
 → **Postinho (UBS).**
-Por quê: lá você renova a receita e faz o acompanhamento da pressão. Não espere o remédio acabar. [REVISAR]
+Por quê: lá você renova a receita e faz o acompanhamento da pressão. Não espere o remédio acabar. (Fonte: 3, 22)
 
 **3. A vacina do meu filho está atrasada.**
 → **Postinho (UBS), na sala de vacina.**
@@ -253,7 +252,7 @@ Por quê: as vacinas do calendário são aplicadas no postinho. Leve a caderneta
 
 **4. Descobri que estou grávida.**
 → **Postinho (UBS).**
-Por quê: o pré-natal começa no postinho. Quanto antes começar, melhor para você e para o bebê. [REVISAR]
+Por quê: o pré-natal é feito, de preferência, no postinho. Comece o quanto antes, de preferência nos 3 primeiros meses da gravidez. (Fonte: 25)
 
 **5. Meu pai sentiu dor forte no peito de repente e está suando frio.**
 → **Ligue 192 (SAMU).**
@@ -269,7 +268,7 @@ Por quê: pode precisar de ponto. Corte com pouco sangue não é caso de SAMU. A
 
 **8. Meu filho está com febre acima de 39 °C à noite, mas está acordado e respirando bem.**
 → **UPA 24h.**
-Por quê: febre alta é caso de UPA, e o postinho está fechado. Se a criança ficar muito mole, não acordar ou tiver dificuldade para respirar, ligue 192. (Fonte: 13) [REVISAR: sinais de gravidade na criança]
+Por quê: febre alta é caso de UPA, e o postinho está fechado. Atenção aos sinais de perigo: dificuldade para respirar, criança muito sonolenta ou que não acorda, que não consegue mamar ou beber, que vomita tudo, convulsão ou manchas roxas na pele. Com qualquer um deles, vá logo a um serviço de urgência. Se não conseguir levar, ligue 192. No bebê com menos de 2 meses, qualquer febre é sinal de perigo. (Fonte: 13, 26)
 
 **9. Quero passar com um cardiologista.**
 → **Postinho (UBS) primeiro.**
@@ -277,7 +276,7 @@ Por quê: o médico do postinho avalia seu caso. Se precisar, ele faz o encaminh
 
 **10. Estou com dor nas costas há algumas semanas.**
 → **Postinho (UBS).**
-Por quê: dor antiga não é caso de SAMU. O postinho avalia, trata e encaminha se for preciso. (Fonte: 12) [REVISAR: incluir sinais de alerta, como perda de força nas pernas]
+Por quê: dor antiga não é caso de SAMU. O postinho avalia, trata e encaminha se for preciso. (Fonte: 12) Conte logo ao profissional se a dor vier com fraqueza nas pernas, dificuldade para segurar o xixi ou o cocô, dormência no bumbum, febre ou perda de peso sem motivo. Esses são sinais de alerta. (Fonte: 22) [REVISAR: decidir se fraqueza nas pernas que começa de repente deve ir direto à urgência; a fonte não diz]
 
 **11. Caí, meu braço está inchado e parece torto.**
 → **UPA 24h.**
@@ -298,13 +297,14 @@ O SUS tem uma carta com os direitos e deveres de quem usa os serviços de saúde
 - **Ser acolhido** quando chegar ao serviço, de acordo com sua necessidade, mesmo sem senha ou papelada.
 - **Ser atendido na urgência e na emergência.** Nesses casos, qualquer serviço de saúde deve receber e cuidar de você, e encaminhar para outro serviço se precisar.
 - **Ser tratado com respeito**, sem preconceito por idade, cor, raça, religião, orientação sexual, identidade de gênero, condição social, doença ou deficiência.
-- **Ser chamado pelo nome que você usa.** **Nome social** é o nome que a pessoa usa e pelo qual prefere ser chamada. Todo documento deve ter um campo para ele. [REVISAR: conferir na fonte 8 se a definição de nome social continua fiel] Ninguém pode chamar você por número ou pelo nome da doença.
+- **Ser chamado pelo nome que você usa.** **Nome social** é o nome que a pessoa usa e pelo qual prefere ser chamada. Todo documento deve ter um campo para ele. (Fonte: 8) Ninguém pode chamar você por número ou pelo nome da doença.
 - **Entender o que você tem.** O profissional deve explicar, com palavras que você entenda, o diagnóstico, os exames, o tratamento e os riscos.
 - **Aceitar ou recusar um tratamento**, depois de entender os riscos. Você pode mudar de ideia depois.
 - **Sigilo**: suas informações de saúde são só suas.
 - **Ver seu prontuário** e pedir uma cópia. Prontuário é o registro de todos os seus atendimentos.
 - **Pedir uma segunda opinião** de outro profissional.
 - **Ter um acompanhante** de sua escolha nas consultas e exames. Na internação, nos casos previstos em lei. (Fonte: 8, 20)
+- **Mulheres** têm direito a um acompanhante adulto, que elas escolhem, em consultas, exames e outros atendimentos, sem precisar avisar antes. Os serviços de saúde devem ter um aviso sobre esse direito em lugar visível. (Fonte: 31)
 - **Receber receitas legíveis**, com o nome genérico do remédio, a dose e o modo de usar.
 - **Receber os remédios da farmácia básica** quando forem receitados.
 - **Receber laudo, relatório e atestado** quando sua situação precisar.
@@ -375,11 +375,11 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 
 19. BRASIL. Ministério da Saúde. **Portaria nº 1.820, de 13 de agosto de 2009.** Dispõe sobre os direitos e deveres dos usuários da saúde. Brasília: Ministério da Saúde, 2009. **Não conferido.** Esta carta foi atualizada pela Resolução CNS nº 553/2017 (referência 8), que é a versão usada neste texto.
 
-20. BRASIL. **Lei nº 11.108, de 7 de abril de 2005.** Garante às parturientes o direito à presença de acompanhante durante o trabalho de parto, parto e pós-parto imediato, no âmbito do SUS. Brasília: Presidência da República, 2005. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11108.htm. ✔ conferido em 5 dez. 2026. [REVISAR: o Art. 19-J da Lei 8.080, que esta lei criou, foi alterado pela Lei nº 14.737/2023, que trata do direito da mulher a acompanhante em consultas, exames e procedimentos. Os autores devem ler o texto atual do Art. 19-J e ver se a frase sobre acompanhante na seção 7 precisa mudar.]
+20. BRASIL. **Lei nº 11.108, de 7 de abril de 2005.** Garante às parturientes o direito à presença de acompanhante durante o trabalho de parto, parto e pós-parto imediato, no âmbito do SUS. Brasília: Presidência da República, 2005. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11108.htm. ✔ conferido em 5 dez. 2026. O Art. 19-J da Lei 8.080, que esta lei criou, foi reescrito pela Lei nº 14.737/2023 (referência 31).
 
 21. BRASIL. Ministério da Saúde. **Infarto.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto. Acesso em: 6 dez. 2026. ✔
 
-22. BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. **Acolhimento à demanda espontânea: queixas mais comuns na Atenção Básica.** 1. ed., 1. reimp. Brasília: Ministério da Saúde, 2013. 290 p. (Cadernos de Atenção Básica, n. 28, v. 2). ISBN 978-85-334-1973-5. Cópia consultada em: https://sites.usp.br/guiacseb/wp-content/uploads/sites/943/2023/02/caderno28.pdf. ✔ conferido em 6 dez. 2026 (classificação geral dos casos de demanda espontânea na Atenção Básica, p. 18-19).
+22. BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. **Acolhimento à demanda espontânea: queixas mais comuns na Atenção Básica.** 1. ed., 1. reimp. Brasília: Ministério da Saúde, 2013. 290 p. (Cadernos de Atenção Básica, n. 28, v. 2). ISBN 978-85-334-1973-5. Cópia consultada em: https://sites.usp.br/guiacseb/wp-content/uploads/sites/943/2023/02/caderno28.pdf. ✔ conferido em 6 dez. 2026 (classificação geral dos casos de demanda espontânea na Atenção Básica, p. 18-19; renovação de remédio de uso contínuo como atendimento no dia, p. 19; sinais de alerta na dor lombar, Quadro 42, p. 117).
 
 23. BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde e Ambiente. **Dengue: diagnóstico e manejo clínico: adulto e criança.** 6. ed. Brasília: Ministério da Saúde, 2024. 81 p. ISBN 978-65-5993-577-2. Disponível em: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca. ✔ conferido em 6 dez. 2026 (Quadro 1, sinais de alarme da dengue).
 
@@ -387,10 +387,28 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 
 25. BRASIL. Ministério da Saúde. Secretaria de Atenção Primária à Saúde. **Caderneta brasileira da gestante.** Brasília: Ministério da Saúde, 2026. 108 p. ISBN 978-85-334-2907-9. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-gestante.pdf. ✔ conferido em 6 dez. 2026 (2.6 Sinais de alerta na gestação, p. 28; quando levar a caderneta, p. 10; pré-natal, p. 33).
 
-26. BRASIL. Ministério da Saúde. Secretaria de Atenção Primária à Saúde. **Caderneta da criança: menina.** 6. ed. Brasília: Ministério da Saúde, 2023. Cópia consultada em: https://tedi.medicina.ufmg.br/wp-content/uploads/2024/02/caderneta_crianca_menina_6ed.pdf. ✔ conferido em 6 dez. 2026 (Sinais de perigo, p. 23; "Leve sempre a Caderneta da Criança", p. 4).
+26. BRASIL. Ministério da Saúde. Secretaria de Atenção Primária à Saúde. **Caderneta da criança: menina.** 6. ed. Brasília: Ministério da Saúde, 2023. Cópia consultada em: https://tedi.medicina.ufmg.br/wp-content/uploads/2024/02/caderneta_crianca_menina_6ed.pdf. ✔ conferido em 6 dez. 2026 (consultas de rotina, p. 14; Sinais de perigo, p. 23; "Leve sempre a Caderneta da Criança", p. 4).
 
 27. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **Diretriz assistencial multidisciplinar de abordagem ao paciente com acidente vascular cerebral.** Versão 2025. Vitória: Sesa, 2025. Disponível em: https://saude.es.gov.br/Media/sesa/Protocolo/DIRETRIZ%20ESTADUAL%20DO%20ACIDENTE%20VASCULAR%20CEREBRAL%20-%20AVC%202025.pdf. ✔ conferido em 6 dez. 2026 (Escala de Cincinnati, p. 51; AVC na Atenção Primária, p. 96).
 
 28. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **Diretriz assistencial multidisciplinar de abordagem ao paciente com síndrome coronariana aguda.** Versão 2025. Vitória: Sesa, 2025. Disponível em: https://saude.es.gov.br/Media/sesa/Protocolo/Diretriz%20Estadual%20de%20S%C3%ADndromes%20Coronarianas%20Agudas%20%E2%80%93%202025.pdf. ✔ conferido em 6 dez. 2026 (apresentações atípicas em mulheres, idosos e pessoas com diabetes).
 
 29. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **Governo lança aplicativo "192 Fácil" e moderniza acionamento do SAMU 192.** Vitória: Governo do Estado do Espírito Santo, 6 mar. 2026. Disponível em: https://www.es.gov.br/Noticia/governo-lanca-aplicativo-192-facil-e-moderniza-acionamento-do-samu-192. Acesso em: 6 dez. 2026. ✔
+
+30. BRASIL. Ministério da Saúde. **Equipe de Saúde da Família.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/esf/equipe-saude-da-familia. Acesso em: 6 dez. 2026. ✔ (composição mínima da equipe; equipe de Saúde Bucal; eMulti)
+
+31. BRASIL. **Lei nº 14.737, de 27 de novembro de 2023.** Altera a Lei nº 8.080, de 19 de setembro de 1990 (Lei Orgânica da Saúde), para ampliar o direito da mulher de ter acompanhante nos atendimentos realizados em serviços de saúde públicos e privados. Brasília: Presidência da República, 2023. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14737.htm. ✔ conferido em 6 dez. 2026 (Art. 19-J, caput e § 3º).
+
+32. ESPÍRITO SANTO (Estado). **Corpo de Bombeiros Militar do Espírito Santo (CBMES).** Vitória: Governo do Estado, [2025]. Disponível em: https://www.es.gov.br/corpo-de-bombeiros-militar-do-espirito-santo-cbmes. Acesso em: 6 dez. 2026. ✔ (competências: combate a incêndios, explosões, busca e salvamento)
+
+33. VITÓRIA (ES). Secretaria Municipal de Saúde. **Serviço de pronto atendimento: visão detalhada.** Vitória: Prefeitura Municipal, 2025. Disponível em: https://vitoria.es.gov.br/semus/servico-de-pronto-atendimento-visao-detalhada. Acesso em: 6 dez. 2026. ✔ (página atualizada em 15 jan. 2025: PA São Pedro e PA Praia do Suá, 24 horas; protocolo Manchester; documento com foto)
+
+34. VITÓRIA (ES). Secretaria Municipal de Saúde. **Unidades Básicas de Saúde.** Vitória: Prefeitura Municipal, 2024. Disponível em: https://vitoria.es.gov.br/semus/unidades-basicas-de-saude. Acesso em: 6 dez. 2026. ✔ (página atualizada em 20 maio 2024: 29 UBS, serviços, como ser atendido, horários)
+
+35. VITÓRIA (ES). Secretaria Municipal de Saúde. **Acesso às consultas e exames especializados em Vitória.** Vitória: Prefeitura Municipal, 2025. Disponível em: https://vitoria.es.gov.br/semus/acesso-as-consultas-e-exames-especializados-em-vitoria. Acesso em: 6 dez. 2026. ✔ (página atualizada em 10 jul. 2025: Gerência de Regulação; Minha Especialidade; painel)
+
+36. VITÓRIA (ES). Secretaria Municipal de Saúde. **Medicamentos disponibilizados pelo município de Vitória.** Vitória: Prefeitura Municipal, 2026. Disponível em: https://vitoria.es.gov.br/semus/medicamentos-disponibilizados-pelo-municipio-de-vitoria. Acesso em: 6 dez. 2026. ✔ (página atualizada em 3 nov. 2026: farmácias das Unidades de Saúde; cadastro; idade mínima)
+
+37. BRASIL. Ministério da Saúde. **Hipertensão (pressão alta).** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hipertensao. Acesso em: 6 dez. 2026. ✔ (remédios grátis na UBS e no Farmácia Popular; documento com foto, CPF e receita)
+
+38. BRASIL. Ministério da Saúde. **Sistema Nacional de Transplantes.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/composicao/saes/snt. Acesso em: 6 dez. 2026. ✔ (o que é o transplante)

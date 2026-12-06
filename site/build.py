@@ -81,6 +81,9 @@ def inline(texto, ref=None):
     # números de emergência viram botão de ligar
     t = re.sub(r"\b(ligue|Ligue|Ligar|ligar) (192|193|188|136)\b",
                r'\1 <a class="tel" href="tel:\2">\2</a>', t)
+    # telefones locais, como (27) 3137-2764, viram link para ligar
+    t = re.sub(r"\((\d{2})\) (\d{4,5})-(\d{4})\b",
+               r'<a class="tel-local" href="tel:+55\1\2\3">(\1) \2-\3</a>', t)
     return t
 
 

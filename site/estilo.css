@@ -451,6 +451,7 @@ button.botao { border: 0; cursor: pointer; width: 100%; }
 .reclamar ul li { background: var(--fundo); }
 
 .titulo-projeto { font-style: italic; color: var(--suave); }
+.citacao { overflow-wrap: anywhere; background: var(--cartao); border-left: 4px solid #0055A5; padding: .7rem .9rem; border-radius: 8px; font-size: .95rem; }
 .pessoas { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
 .tela ul.pessoas li { padding: 0.7rem 0.9rem; }
 .tela ul.pessoas li::before { display: none; }

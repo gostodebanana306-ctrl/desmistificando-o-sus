@@ -209,8 +209,8 @@ Resumo: São sinais de perigo. A criança precisa ser vista agora, por exemplo n
 #### O que levar
 - A Caderneta da Criança. Leve sempre que for a um serviço de saúde. (Fonte: 26)
 
-#### Onde fica
-- UPAs em Vitória: {{contato:upas-vitoria}}
+#### Onde fica em Vitória
+- {{contato:upas-vitoria}}
 
 ### dengue
 Porta: upa
@@ -225,8 +225,8 @@ Resumo: Esses são sinais de alarme da dengue. Eles podem mostrar que a doença 
 #### Atenção
 - Os sinais de alarme costumam aparecer quando a febre baixa, entre o 3º e o 7º dia da doença. Por isso, fique atento mesmo quando a febre passar. (Fonte: 24)
 
-#### Onde fica
-- UPAs em Vitória: {{contato:upas-vitoria}}
+#### Onde fica em Vitória
+- {{contato:upas-vitoria}}
 
 ### upa
 Porta: upa
@@ -239,15 +239,16 @@ Resumo: Seu caso precisa de atendimento rápido. A UPA fica aberta 24 horas, tod
 
 #### Quem é atendido primeiro
 - Não é por ordem de chegada. Um profissional avalia cada pessoa, e quem está mais grave é atendido primeiro. Isso se chama classificação de risco. (Fonte: 14, 22)
+- Nos Prontos Atendimentos de Vitória, essa avaliação segue um protocolo chamado Manchester. (Fonte: 33)
 
 #### O que levar
-- Documento com foto, CPF e Cartão SUS, se tiver. [REVISAR]
+- Um documento com foto. (Fonte: 33)
 
 #### Horário
 - 24 horas, todos os dias. (Fonte: 13)
 
-#### Onde fica
-- UPAs em Vitória: {{contato:upas-vitoria}}
+#### Onde fica em Vitória
+- {{contato:upas-vitoria}}
 
 #### Depois da UPA
 - Procure o seu postinho para continuar o cuidado. É lá que a equipe acompanha a sua saúde ao longo do tempo. (Fonte: 4, 5)
@@ -264,7 +265,7 @@ Resumo: No SUS, você não marca o especialista direto. O médico do postinho av
 - Você vai ao postinho. O médico ou enfermeiro avalia seu caso.
 - Se precisar, você recebe um encaminhamento, que explica por que você precisa do especialista. (Fonte: 8)
 - Seu pedido entra na fila da regulação. A regulação é o setor que organiza essa fila. Quem está mais grave é chamado primeiro. (Fonte: 8, 10)
-- Você é avisado da data. [REVISAR: como Vitória avisa o paciente]
+- Acompanhe o seu pedido. Em Vitória, dá para ver a fila pelo Minha Especialidade, no celular ou nos totens das Unidades de Saúde. (Fonte: 35)
 - Depois da consulta, volte ao postinho. A equipe continua cuidando de você. (Fonte: 4)
 
 #### Por que começar pelo postinho
@@ -275,7 +276,8 @@ Resumo: No SUS, você não marca o especialista direto. O médico do postinho av
 - Mudou de telefone ou de endereço? Avise o postinho. Assim você não perde o aviso da consulta.
 
 #### O que levar
-- Documento com foto, CPF e Cartão SUS, se tiver. [REVISAR]
+- Documento com foto e CPF. Para pegar remédio, leve também a receita. (Fonte: 37)
+- Ainda não tem o Cartão SUS? Em Vitória, dá para fazer na UBS. (Fonte: 34)
 
 #### Dúvidas sobre consulta marcada
 - {{contato:consulta-marcada}}
@@ -301,13 +303,20 @@ Resumo: O postinho é a principal porta de entrada do SUS. Lá, uma equipe perto
 - Cuida de sintomas leves, como gripe, febre baixa e dor de garganta. (Fonte: 12, 22)
 
 #### O que levar
-- Documento com foto, CPF e Cartão SUS, se tiver. [REVISAR]
+- Documento com foto e CPF. Para pegar remédio, leve também a receita. (Fonte: 37)
+- Ainda não tem o Cartão SUS? Em Vitória, dá para fazer na UBS. (Fonte: 34)
+
+#### Como marcar em Vitória
+- Faça um cadastro na UBS do seu bairro. Cada equipe cuida das pessoas de uma área. (Fonte: 34)
+- Marque a consulta na UBS ou pela internet. Depois, confirme ou cancele pelo Confirma Vitória. (Fonte: 34)
+- Mudou de telefone ou de endereço? Avise a UBS. (Fonte: 34)
 
 #### Horário
-- [REVISAR: horário das UBS de Vitória]
+- Em Vitória, a maioria das UBS abre de segunda a sexta, das 7h às 17h ou às 18h. (Fonte: 34)
+- Seis UBS abrem até mais tarde e também nos fins de semana e feriados: Jardim Camburi, Maria Ortiz, Maruípe, Praia do Suá, Santo Antônio e São Pedro V. (Fonte: 34)
 
 #### Onde fica
-- Procure a UBS mais perto da sua casa. [REVISAR: confirmar regra de território em Vitória]
+- Procure a UBS do seu bairro. (Fonte: 34)
 - Para achar sua UBS: {{contato:achar-ubs}}
 
 #### Se piorar
@@ -324,10 +333,11 @@ Resumo: O postinho é a principal porta de entrada do SUS. Ele avalia seu caso e
 - Também recebe quem chega sem hora marcada, quando fica doente, e vê o que é mais urgente. (Fonte: 22)
 
 #### O que levar
-- Documento com foto, CPF e Cartão SUS, se tiver. [REVISAR]
+- Documento com foto e CPF. Para pegar remédio, leve também a receita. (Fonte: 37)
+- Ainda não tem o Cartão SUS? Em Vitória, dá para fazer na UBS. (Fonte: 34)
 
 #### Onde fica
-- Procure a UBS mais perto da sua casa. [REVISAR: confirmar regra de território em Vitória]
+- Procure a UBS do seu bairro. Em Vitória, é preciso fazer um cadastro lá. (Fonte: 34)
 - Para achar sua UBS: {{contato:achar-ubs}}
 
 #### Se piorar

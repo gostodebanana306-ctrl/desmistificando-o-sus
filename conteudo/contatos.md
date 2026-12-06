@@ -9,15 +9,15 @@
 
 ### achar-ubs
 Para quê: descobrir qual é a UBS do seu endereço.
-Contato: [TELEFONE LOCAL]
+Contato: a lista das 29 UBS de Vitória, com endereço, telefone e horário, está no site da prefeitura: https://vitoria.es.gov.br/semus/unidades-basicas-de-saude (Fonte: 34)
 
 ### consulta-marcada
 Para quê: dúvidas sobre consulta ou exame marcado pela regulação.
-Contato: [TELEFONE LOCAL]
+Contato: em Vitória, acompanhe o seu pedido pelo Minha Especialidade ou pelo Painel de Acompanhamento de Consultas e Exames Especializados, no celular, no computador ou nos totens das Unidades de Saúde. (Fonte: 35)
 
 ### upas-vitoria
-Para quê: endereços das UPAs de Vitória.
-Contato: [TELEFONE LOCAL]
+Para quê: onde ir em caso de urgência em Vitória. A cidade não tem UPA com esse nome: a prefeitura atende urgências 24 horas nos Prontos Atendimentos (PA). Página da Semus atualizada em 15 jan. 2025.
+Contato: Prontos Atendimentos (PA) da prefeitura, abertos 24 horas: **PA Praia do Suá**, Rua Almirante Tamandaré, 15, Praia do Suá, telefone (27) 3137-2764; e **PA São Pedro**, Rodovia Serafim Derenzi, s/n, São Pedro III, telefone (27) 3132-5099. (Fonte: 33)
 
 ### pronto-socorro-vitoria
 Para quê: prontos-socorros de referência em Vitória.

@@ -37,7 +37,7 @@ Para ser defensável, ele segue três regras tiradas dos próprios protocolos:
 | SAMU 192, Ministério da Saúde [12] | Lista "Quando chamar" e "Quando não chamar" o SAMU. | As perguntas de alerta seguem o "Quando chamar". A pergunta de UPA e a de rotina usam o "Quando não chamar" (ex.: "Corte com pouco sangramento", "Cólicas renais", "Febre prolongada"). |
 | UPA 24h, Ministério da Saúde [13] | Exemplos de quando procurar a UPA: "Febre alta, acima de 39ºC", "Fraturas e cortes com pouco sangramento", "Queda com torsão e dor intensa ou suspeita de fratura", "Cólicas renais", "Vômito constante". | Pergunta "rapido", com os mesmos exemplos. |
 | Acolhimento e classificação de risco nos serviços de urgência, MS [14] | Base da classificação de risco nas UPAs e prontos-socorros. | Usada para explicar "quem é atendido primeiro". **Não foi possível abrir o documento** (o site da BVS-MS recusa o acesso automático). Os autores devem conferir. |
-| Sistema Manchester | Protocolo de classificação de risco usado em muitas UPAs do Brasil. | **Não usado.** Os fluxogramas têm direitos autorais e são para profissionais, não para leigos. Fica como referência para a discussão do TCC. |
+| Sistema Manchester | Protocolo de classificação de risco usado em muitas UPAs do Brasil. **É o protocolo dos Prontos Atendimentos de Vitória** [33]. | **Não usado como base das perguntas.** Os fluxogramas têm direitos autorais e são para profissionais, não para leigos. O site só informa que, em Vitória, a avaliação na entrada do PA segue esse protocolo [33]. |
 
 ## 3. Pergunta por pergunta
 
@@ -275,6 +275,26 @@ Cada frase do bloco "Por que ir ao postinho" tem fonte:
 - **Fonte:** [8] Primeira diretriz, §1º: "O acesso se dará preferencialmente nos serviços de Atenção Básica."
 - **Novo bloco "Por que começar pelo postinho":** muitas vezes o postinho já cuida do problema ali mesmo ([4] "filtro"; [22]); assim, quem está mais grave é atendido antes ([8]).
 
+## 4.5 Adaptação a Vitória (ES)
+
+A cidade **não tem UPA com esse nome**. A Secretaria Municipal de Saúde (Semus) atende urgências nos **Prontos Atendimentos (PA) de São Pedro e da Praia do Suá**, abertos 24 horas [33]. Por isso, os resultados de UPA, criança e dengue têm o bloco "Onde fica em Vitória", com endereço e telefone dos dois PA.
+
+| Frase no site | Fonte e trecho |
+|---|---|
+| PA São Pedro e PA Praia do Suá, 24 horas, com endereço e telefone | [33] "os moradores contam com dois pontos de atenção específicos para esse fim: os Prontos Atendimentos de São Pedro e da Praia do Suá" |
+| Os PA atendem clínica geral, crianças e dentista | [33] "atendimentos médicos em clínica geral e pediatria, atendimentos odontológicos" |
+| A avaliação na entrada segue o protocolo Manchester | [33] "prioriza os pacientes com maior risco, seguindo o protocolo Manchester" |
+| Levar documento com foto ao PA | [33] "os usuários devem apresentar um documento com foto no momento do registro" |
+| 29 UBS; a maioria abre de segunda a sexta, das 7h às 17h ou às 18h; seis abrem até mais tarde e nos fins de semana | [34] "O município conta com 29 Unidades Básicas de Saúde"; "6 UBS possuem horário ampliado de funcionamento no período noturno e atendem aos finais de semana e feriados"; tabela de horários |
+| Cadastro na UBS; cada equipe cuida de uma área; marcar na UBS ou pela internet; Confirma Vitória | [34] "As equipes de saúde são responsáveis por uma população específica"; "Agendamento presencial ou agendamento online, sendo necessária a realização de cadastro no próprio serviço"; "o paciente deverá confirmar ou cancelar seu agendamento online" |
+| Regulação e acompanhamento do pedido (Minha Especialidade, painel, totens) | [35] "A Gerência de Regulação, Controle e Avaliação é responsável por receber as solicitações, analisar e classificar a prioridade de cada caso" |
+| Remédios nas farmácias das Unidades de Saúde, para quem é cadastrado; idade mínima de 12 anos | [36] "Os medicamentos são disponibilizados nas farmácias das Unidades de Saúde da rede aos usuários cadastrados"; "A idade mínima para retirar medicamentos [...] é de 12 anos" |
+| Para pegar remédio: documento com foto, CPF e receita | [37] "Documento de identidade com foto; CPF; e Receita médica dentro do prazo de validade" |
+
+**Coerência com o resto do site:** a própria Semus diz que "problemas de saúde não urgentes podem ser avaliados preferencialmente na rede de atenção primária" [33], que é a mensagem central da cartilha.
+
+**Ponto de atenção:** a página dos PA lista "sangramentos" entre os motivos para ir ao PA [33], e o site manda ao 192 o "sangramento forte que não para". As duas coisas não se contradizem (sangramento leve ou moderado → PA; forte e que não para → 192), mas a distinção é dos autores. Ver o item 2 da seção 5.
+
 ## 5. O que ainda depende dos autores (deste dossiê)
 
 1. Confirmar a decisão UPA × SAMU para infarto, AVC, falta de ar e convulsão (3.8).
@@ -283,4 +303,5 @@ Cada frase do bloco "Por que ir ao postinho" tem fonte:
 4. Conferir o manual AIDPI 2017 (3.6) e o documento de classificação de risco de 2009 [14] (4.2).
 5. Ler o artigo do BE-FAST antes de citar os números (3.3).
 6. Copiar o §4º da Primeira diretriz da Resolução CNS 553/2017 (3.9).
-7. Os pontos locais de Vitória: horário das UBS, território, como a regulação avisa o paciente e quais documentos levar.
+7. Os pontos locais de Vitória que as páginas da Semus não cobrem: como a regulação avisa a data ao paciente e qual serviço atende fraturas (a página dos PA não fala de ortopedia).
+8. Decidir se as portarias são citadas pela versão original ou pelas Portarias de Consolidação de 2017. Sugestão: citar a original e indicar entre parênteses a consolidação onde ela está hoje, conferindo o anexo no texto oficial.
