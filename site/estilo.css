@@ -252,8 +252,6 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.15; le
 
 /* botões grandes */
 .acoes { list-style: none; margin: 0; padding: 0.8rem 0.75rem 0.5rem; display: grid; gap: 0.85rem; }
-/* TESTE (pode ser apagado com o bloco do app.js): "Conheça o SUS" em cima da arte, no celular */
-.acoes.acoes-topo { padding: 0.75rem 0.75rem 0.6rem; }
 .acao {
   display: flex; align-items: center; gap: 0.95rem;
   min-height: 92px; padding: 1rem 1.05rem;
