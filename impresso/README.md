@@ -60,15 +60,15 @@ Uma folha **A4 deitada, frente e verso, dobrada em três** (dobra para dentro, c
 
 | Folha | Esquerda (97 mm) | Meio (100 mm) | Direita (100 mm) |
 |---|---|---|---|
-| 1 (fora) | Aba: sinais de alerta, teste do AVC e quando **não** ligar 192 | Verso: QR code, 192/136/188, fontes e créditos | **Capa** |
+| 1 (fora) | Aba: sinais de alerta (192), teste do AVC com desenhos e quando **não** ligar 192 | Verso: QR code, o que levar, direitos e 136, os números 192/136/188, fontes e créditos | **Capa** |
 
 | Folha | Esquerda (100 mm) | Meio (100 mm) | Direita (97 mm) |
 |---|---|---|---|
-| 2 (dentro) | O que é o SUS, a escada dos três degraus, direitos e o 136 | O postinho: o que resolve, o que levar e o caminho até o especialista | UPA 24h (com os PA de Vitória), quem é atendido primeiro e os sinais de perigo na gestante e na criança |
+| 2 (dentro) | Como o SUS se organiza: a escada dos três níveis (com desenhos) e o encaminhamento em setas, com a volta ao postinho | **Pra onde eu vou?**: esquema de Sim/Não com as perguntas do site, em 5 passos coloridos | UPA 24h (com os PA de Vitória), quem é atendido primeiro e os sinais de perigo na gestante, na criança e na dengue |
 
 **Como imprimir:** frente e verso, **virando pela borda curta**. Dobre primeiro a parte da direita da folha 2 (a de 97 mm, a "aba") para dentro; depois dobre a capa por cima. Há marquinhas de dobra no alto e no pé da folha. Ao abrir a capa, a primeira coisa que aparece são os sinais de alerta.
 
-**O texto** fica em `conteudo/cartilha-resumida.md` e **toda frase é copiada, inteira, da cartilha completa**, com a mesma fonte. O `build_impresso.py` confere isso: se a cartilha mudar e o folder ficar diferente, ele para com erro e diz qual frase. O `gerar-pdf.js` também avisa se algum painel ficar com texto demais.
+**O texto** fica em `conteudo/cartilha-resumida.md` e **toda frase é copiada, inteira, da cartilha completa**, com a mesma fonte. O esquema "Pra onde eu vou?" é desenhado pelo build a partir de `conteudo/pra-onde-eu-vou.md`, o mesmo roteiro do site (perguntas, exemplos e resultados). O `build_impresso.py` confere isso: se a cartilha mudar e o folder ficar diferente, ele para com erro e diz qual frase. O `gerar-pdf.js` também avisa se algum painel ficar com texto demais.
 
 Letra: 9,3 pt no texto (a lista de fontes do verso é menor). As cores e o desenho da capa são os mesmos do livreto e do site.
 

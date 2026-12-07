@@ -383,16 +383,24 @@ As mesmas frases mudaram no teste (`teste.md`, item "upa-rapida") e nos roteiros
 
 **Versão resumida (folder).** Uma folha A4, frente e verso, dobrada em três, com QR code para o site. O texto fica em `conteudo/cartilha-resumida.md`. **Toda frase é copiada, inteira, da cartilha completa**, com a mesma fonte. O `impresso/build_impresso.py` confere isso e para com erro se uma frase for mudada, cortada no meio ou ganhar uma fonte que não é a dela. Os números das fontes são os mesmos da cartilha completa; o verso traz o título de cada fonte usada.
 
-**O que entrou e por quê:**
-- **Sinais de alerta e teste do AVC** ficam na aba, a primeira parte que a pessoa vê ao abrir o folder. São os casos em que errar a porta custa mais.
-- **O que é o SUS e a escada dos três degraus** (a mesma tabela da seção 1).
-- **O postinho como porta de entrada**: o que ele resolve, o que levar e o caminho até o especialista.
-- **UPA 24h**, com os endereços dos PA de Vitória, e **quem é atendido primeiro**.
-- **Sinais de perigo na gestante e na criança** (fontes 25 e 26), inteiros, como na cartilha. Entraram a pedido dos autores, no lugar das "ideias principais do SUS".
-- **Quatro direitos** e o **136**.
-- **Ficaram só na cartilha completa:** as ideias principais do SUS, a seção 4 (hospitais), as 12 situações da seção 6, os sinais de alarme da dengue e a maior parte dos direitos. O QR code leva até eles.
+**Como o folder está organizado (revisão didática de 7 dez. 2026).** A ordem segue o caminho de quem lê: ao abrir a capa, aparecem primeiro os sinais de emergência; aberto por inteiro, o folder conta a história da esquerda para a direita: **como o SUS se organiza → pra onde eu vou → urgência**.
+
+| Painel | O que tem | Recurso didático |
+|---|---|---|
+| Capa | Título, desenho das três portas, "Na maioria das vezes, o caminho começa no postinho" | Mesma ilustração do site e do livreto |
+| Aba (1ª coisa vista ao abrir) | Todos os sinais de alerta da cartilha que têm fonte, teste rápido do AVC e outros sinais de AVC, e quando **não** ligar 192 | Fundo vermelho; teste do AVC em 3 passos com desenho (sorriso, braços, fala); caixa com ✕ para o "não ligue" |
+| Dentro 1 | O que é o SUS; a escada dos três níveis; a rede de urgência; o encaminhamento; por que passar pelo postinho | Escada com cor e desenho em cada degrau (casa, estetoscópio, hospital) e "como chegar"; encaminhamento em caixas ligadas por setas, com a volta ao postinho |
+| Dentro 2 | **Pra onde eu vou?**, com as mesmas perguntas do site, na mesma ordem | Esquema de Sim/Não em 5 passos: vermelho (192), amarelo (urgência/UPA), verde (postinho). "Pare no primeiro Sim" |
+| Dentro 3 | UPA 24h e os PA de Vitória (endereço e telefone), o que levar, quem é atendido primeiro, sinais de perigo na gestante, na criança e na dengue | Caixas vermelhas para os sinais de perigo |
+| Verso | QR code do site; o que levar ao postinho; quatro direitos e o 136; 192, 136 e 188; fontes e créditos | Números grandes, cada um com a sua cor |
+
+**O esquema "Pra onde eu vou?"** não é reescrito: o build lê `conteudo/pra-onde-eu-vou.md` (o mesmo roteiro do site, explicado nas seções 3 e 4 deste dossiê) e agrupa as 10 perguntas em 5 passos: (1) as 4 perguntas de alerta, que levam ao 192; (2) gestante, criança e dengue; (3) atendimento rápido, que leva à UPA; (4) especialista ou exame, que começa no postinho; (5) rotina, postinho. Se uma pergunta for criada, tirada ou mudar de ordem no roteiro, o build para e pede para rever os grupos. As únicas palavras que não vêm do conteúdo são as de navegação: "Sim", "Não", "Responda de cima para baixo. Pare no primeiro Sim" (a mesma frase do guia do livreto) e "Não sabe, ou nenhuma resposta foi Sim?".
+
+**Ficaram só na cartilha completa** (o QR code leva até eles): as ideias principais do SUS (universalidade, integralidade, equidade), a seção 4 (hospitais), as 12 situações da seção 6 (o esquema cobre a mesma decisão), o horário das UBS de Vitória, o SAMU em detalhe (como ligar, acidentes, 192 Fácil) e a maior parte dos direitos e deveres.
 
 **Títulos do folder:** podem ser o começo de uma frase ou título da cartilha, cortado entre palavras. Por exemplo, "Sinais de perigo" vem de "Sinais de perigo na gestante, na criança e na dengue". Nenhuma palavra nova entra.
+
+**Diferença encontrada entre a cartilha e o roteiro do site (para os autores):** a lista de sinais da gestante é mais curta na cartilha (seção 5) do que no roteiro "Pra onde eu vou?". O roteiro também traz dor forte no estômago, dor ou ardência ao urinar, manchas vermelhas na pele ou olhos vermelhos e "pressão mais alta que o normal". O mesmo vale para a criança: só o roteiro traz pele murcha, pus no ouvido, urina escura ou fezes com sangue no bebê com menos de 2 meses. As duas listas vêm das cadernetas (fontes 25 e 26). O folder segue a cartilha. Sugestão: igualar a cartilha ao roteiro, depois de conferir nas cadernetas.
 
 ## 5. O que ainda depende dos autores (deste dossiê)
 
@@ -405,4 +413,5 @@ As mesmas frases mudaram no teste (`teste.md`, item "upa-rapida") e nos roteiros
 7. Os pontos locais de Vitória que as páginas da Semus não cobrem: como a regulação avisa a data ao paciente e qual serviço atende fraturas (a página dos PA não fala de ortopedia).
 8. Revisar os 48 itens do teste (`conteudo/teste.md`), em especial o caso "pressão 15 por 9 sem sintomas → postinho".
 9. Decidir se as portarias são citadas pela versão original ou pelas Portarias de Consolidação de 2017. Sugestão: citar a original e indicar entre parênteses a consolidação onde ela está hoje, conferindo o anexo no texto oficial.
-10. Revisar a versão resumida (`conteudo/cartilha-resumida.md`): conferir se os trechos escolhidos são os mais importantes. Os sinais de alarme da dengue ficaram de fora por falta de espaço.
+10. Revisar a versão resumida (`conteudo/cartilha-resumida.md`) e o PDF `impresso/pdf/folder-A4.pdf`: conferir se os trechos escolhidos são os mais importantes e se o esquema "Pra onde eu vou?" ficou claro.
+11. Decidir se as listas de sinais da gestante e da criança da cartilha (seção 5) devem ficar iguais às do roteiro do site (ver 4.9).

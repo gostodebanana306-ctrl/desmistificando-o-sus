@@ -100,14 +100,15 @@ def conferir_resumo(resumo, cartilha):
     erros = []
     for n, l in enumerate(resumo.splitlines(), 1):
         s = l.strip()
-        if not s or s.startswith(">") or s.startswith("# ") or s.startswith("## Painel:") or s == "{{escada}}":
+        if not s or s.startswith(">") or s.startswith("# ") or s.startswith("## Painel:") or s in ("{{escada}}", "{{guia}}"):
             continue
         plano = _plano(s)
         if s.startswith("### "):
             # Título: pode ser o começo de uma frase ou título da cartilha, cortado entre palavras
             # (ex.: "Sinais de perigo", de "Sinais de perigo na gestante, na criança e na dengue.").
             # Nenhuma palavra nova entra.
-            if not any(f == plano or (f.startswith(plano) and f[len(plano)] in " ,:")
+            if not any(f.rstrip(".?") == plano.rstrip(".?")
+                       or (len(f) > len(plano) and f.startswith(plano) and f[len(plano)] in " ,:")
                        for frases, _ in origem for f in frases):
                 erros.append(f"linha {n}: este título não é o começo de uma frase ou título da cartilha: “{plano}”")
             continue
@@ -125,6 +126,15 @@ def conferir_resumo(resumo, cartilha):
     return erros
 
 
+# Ícones da escada (desenho simples, sem texto)
+_IC = 'viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'
+ICONES_DEGRAU = {
+    "1": f'<svg {_IC}><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+    "2": f'<svg {_IC}><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="11" r="2"/></svg>',
+    "3": f'<svg {_IC}><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 7.5v6M9 10.5h6"/><path d="M10 21v-3h4v3"/></svg>',
+}
+
+
 def escada(cartilha):
     """Os três degraus, da tabela da seção 1 da cartilha (mesmo texto)."""
     linhas = [l for l in cartilha.splitlines() if re.match(r"^\|\s*[123]º\s*\|", l)]
@@ -133,9 +143,66 @@ def escada(cartilha):
     itens = []
     for l in linhas:
         deg, nome, onde, para, como = [c.strip() for c in l.strip().strip("|").split("|")]
-        itens.append(f'<li class="d{deg[0]}"><span class="nome"><span class="num">{deg}</span>{b.inline(nome)}</span>'
-                     f'{b.inline(onde)} · {b.inline(para)}<span class="como">{b.inline(como)}</span></li>')
+        itens.append(f'<li class="d{deg[0]}"><span class="icone">{ICONES_DEGRAU[deg[0]]}</span><div>'
+                     f'<span class="nome"><span class="num">{deg}</span>{b.inline(nome)}</span>'
+                     f'{b.inline(onde)} · {b.inline(para)}<span class="como">{b.inline(como)}</span></div></li>')
     return '<ol class="escada">' + "".join(itens) + "</ol>"
+
+
+# "Pra onde eu vou?" no folder: as perguntas do roteiro do site, agrupadas em 5 passos.
+# Se o roteiro mudar (pergunta nova, tirada ou fora de ordem), o build para e pede para rever os grupos.
+GRUPOS_GUIA = [["peito", "ar", "avc", "grave"], ["gestante", "crianca", "dengue"], ["rapido"], ["especialista"], ["rotina"]]
+# Perguntas cujos exemplos aparecem no esquema. Os sinais das outras estão na aba (192) e em "Sinais de perigo" (painel 3).
+COM_EXEMPLOS = {"rapido", "especialista", "rotina"}
+
+
+def guia_folder(roteiro):
+    perguntas = {q["id"]: q for q in roteiro["perguntas"]}
+    res = roteiro["resultados"]
+    ordem = [q["id"] for q in roteiro["perguntas"]]
+    if ordem != [i for g in GRUPOS_GUIA for i in g]:
+        sys.exit("Erro: as perguntas de conteudo/pra-onde-eu-vou.md mudaram. Revise GRUPOS_GUIA em impresso/build_impresso.py "
+                 f"(roteiro: {ordem})")
+
+    def fontes(qs):
+        nums = sorted({n for q in qs for n in re.findall(r"#ref-(\d+)", q["fonte"])}, key=int)
+        return b.inline(f"(Fonte: {', '.join(nums)})") if nums else ""
+
+    def sim(nome, fonte=""):
+        r = res[nome]
+        return (f'<span class="sim">Sim <span class="seta">→</span> <b class="porta-{r["porta"]}">{r["titulo"]}</b>'
+                f'{fonte}</span>')
+
+    def exemplos(q):
+        if q["id"] not in COM_EXEMPLOS or not q["itens"]:
+            return ""
+        return '<span class="ex-linha">' + " · ".join(q["itens"]) + "</span>"
+
+    def fontes_resultado(r):
+        m = re.search(r'<span class="fonte">.*?</span>', r["resumo"])
+        return m.group(0) if m else ""
+
+    passos = []
+    for n, grupo in enumerate(GRUPOS_GUIA, 1):
+        qs = [perguntas[i] for i in grupo]
+        cor = res[qs[0]["sim"]]["porta"]
+        if len(qs) == 1:
+            q = qs[0]
+            miolo = f'<p class="perg">{q["pergunta"]}</p>{exemplos(q)}{sim(q["sim"], fontes(qs))}'
+        elif len({q["sim"] for q in qs}) == 1:
+            chips = "".join(f"<li>{q['curta']}</li>" for q in qs)
+            miolo = f'<ul class="chips">{chips}</ul>{sim(qs[0]["sim"], fontes(qs))}'
+        else:
+            linhas = "".join(f'<li><strong>{q["curta"]}</strong>{exemplos(q)}{sim(q["sim"], fontes([q]))}</li>' for q in qs)
+            miolo = f'<ul class="linhas">{linhas}</ul>'
+        passos.append(f'<li class="passo cor-{cor}"><span class="n">{n}</span><div class="miolo">{miolo}</div></li>')
+    fim = res[roteiro["perguntas"][-1]["nao"]]
+    passos.append(f'<li class="passo fim cor-{fim["porta"]}"><span class="n">?</span><div class="miolo">'
+                  f'<p class="perg">Não sabe, ou nenhuma resposta foi “Sim”?</p>'
+                  f'<span class="sim"><span class="seta">→</span> <b class="porta-{fim["porta"]}">{fim["titulo"]}</b>'
+                  f'{fontes_resultado(fim)}</span></div></li>')
+    return ('<p class="guia-intro">Responda de cima para baixo. Pare no primeiro <strong>Sim</strong>.</p>'
+            '<ol class="guia-folder">' + "\n".join(passos) + "</ol>")
 
 
 def referencias_curtas(md, numeros):
@@ -172,17 +239,20 @@ def folder(md, contatos):
     if erros:
         sys.exit("Erro em conteudo/cartilha-resumida.md (o folder só pode copiar frases da cartilha):\n  " + "\n  ".join(erros))
 
+    roteiro = b.ler_roteiro(b.aplicar_contatos(b.ROTEIRO.read_text(encoding="utf-8"), "pra-onde-eu-vou.md", contatos))
     paineis = {}
     for parte in re.split(r"^## Painel:\s*", resumo, flags=re.M)[1:]:
         nome, _, texto = parte.partition("\n")
         b.REF_ATUAL = ""
         h = b.blocos(texto.splitlines(), [])
         h = h.replace("<p>{{escada}}</p>", escada(corpo))
+        h = h.replace("<p>{{guia}}</p>", guia_folder(roteiro))
         h = re.sub(r' id="[^"]*"', "", h)  # os títulos do folder não precisam de âncora
+        h = h.replace("<p>Leve um documento com foto.", '<p class="levar">Leve um documento com foto.')
         paineis[nome.strip()] = h
 
     pagina = (PASTA / "template-folder.html").read_text(encoding="utf-8")
-    usados = set(re.findall(r'href="#ref-(\d+)"', "".join(paineis.values())))
+    usados = set(re.findall(r'href="(?:cartilha\.html)?#ref-(\d+)"', "".join(paineis.values())))
     usados |= set(re.findall(r"\d+", " ".join(re.findall(r"\(Fonte: ([\d,\s]+)\)", pagina))))
     for chave, valor in paineis.items():
         pagina = pagina.replace("{{painel:" + chave + "}}", valor)
@@ -195,7 +265,7 @@ def folder(md, contatos):
     }.items():
         pagina = pagina.replace("{{" + chave + "}}", valor)
     # No papel, nada é link: fonte vira número, telefone vira negrito.
-    pagina = re.sub(r'<a href="#ref-(\d+)">\1</a>', r"\1", pagina)
+    pagina = re.sub(r'<a href="(?:cartilha\.html)?#ref-(\d+)">\1</a>', r"\1", pagina)
     pagina = re.sub(r'<a class="tel" href="tel:[^"]*">([^<]*)</a>', r'<strong class="tel">\1</strong>', pagina)
     pagina = re.sub(r'<a class="tel-local" href="tel:[^"]*">([^<]*)</a>', r"\1", pagina)
     if "{{" in pagina:
