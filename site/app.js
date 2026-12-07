@@ -11,6 +11,26 @@
     cena.classList.add(hora >= 19 || hora < 6 ? "noite" : hora >= 17 ? "tarde" : "dia");
   }
 
+  // TESTE (pode ser apagado): "Conheça o SUS" em cima da arte, só no celular.
+  // Liga com index.html?teste=conheca e desliga com index.html?teste=nao (fica guardado neste aparelho).
+  // Sem o teste ligado, a tela inicial continua igual. Para tirar o teste, apague este bloco e o .acoes-topo do estilo.css.
+  if (cena) {
+    var pedido = new URLSearchParams(location.search).get("teste");
+    try {
+      if (pedido === "conheca") localStorage.setItem("sus-teste-conheca", "1");
+      if (pedido === "nao") localStorage.setItem("sus-teste-conheca", "");
+    } catch (e) { /* sem armazenamento: vale só para esta visita */ }
+    var ligado = pedido === "conheca";
+    try { ligado = ligado || (pedido !== "nao" && localStorage.getItem("sus-teste-conheca") === "1"); } catch (e) { /* idem */ }
+    var conheca = document.querySelector(".acoes .acao.sus");
+    if (ligado && conheca && window.matchMedia("(max-width: 59.99rem)").matches) {
+      var topo = document.createElement("ul");
+      topo.className = "acoes acoes-topo";
+      topo.appendChild(conheca.closest("li"));
+      cena.parentNode.insertBefore(topo, cena);
+    }
+  }
+
   // Portas: ao tocar, o bonequinho anda até a porta, ela abre e depois a página segue o link.
   document.querySelectorAll(".porta").forEach(function (porta) {
     porta.addEventListener("click", function (ev) {
