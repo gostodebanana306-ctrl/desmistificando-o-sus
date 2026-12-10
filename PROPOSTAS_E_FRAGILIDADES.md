@@ -1,7 +1,7 @@
 # Revisão do projeto: fragilidades, melhorias e propostas
 
 > **STATUS: RASCUNHO — pendente de revisão dos autores.**
-> Revisão feita em 10 dez. 2026, a partir do estado do repositório (site versão 34, cartilha A5 de 36 páginas, folder A4, banner e roteiros de vídeo). As decisões de escopo, de método e de conteúdo médico são dos autores e do orientador. Onde uma ideia depende de algo que ainda não foi conferido numa fonte oficial, está escrito **(a confirmar)**.
+> Revisão feita em 10 dez. 2026, a partir do estado do repositório (site versão 34, teste de vídeo v35, cartilha A5 de 36 páginas, folder A4, banner e roteiros de vídeo). As decisões de escopo, de método e de conteúdo médico são dos autores e do orientador. Onde uma ideia depende de algo que ainda não foi conferido numa fonte oficial, está escrito **(a confirmar)**.
 
 Legenda de quem decide ou faz:
 
@@ -61,7 +61,7 @@ Ordenadas da mais grave para a menos grave.
 | F18 | **Livreto de 36 páginas é caro para imprimir.** | Para a divulgação em massa, usar o folder (1 folha A4). Imprimir o livreto só para unidades de saúde e escolas, como material de consulta. | A |
 | F19 | **Serviços externos gratuitos.** O site usa GitHub Pages, GoatCounter (contador de visitas), VLibras e Google Maps. | Se um deles mudar ou sair do ar, só aquela parte para; o resto continua. Registrar no `README.md` o que cada um faz e o que acontece se parar. | C |
 | F20 | **Os 48 itens do teste não foram revisados.** | Revisar, em especial "pressão 15 por 9 sem sintomas → postinho" (`FUNDAMENTACAO.md` seção 5, item 8). | A |
-| F21 | **Vídeos só em roteiro.** | Gravar primeiro os vídeos mais curtos (os que divulgam o "Pra onde eu vou?"), depois da revisão do conteúdo. | A |
+| F21 | **Vídeos ainda em teste.** Há 5 roteiros e um teste animado de 10 s (vídeo 1, em `videos/src/`). | Terminar os vídeos só depois da revisão do conteúdo, porque as falas saem da cartilha. Começar pelos que divulgam o "Pra onde eu vou?". | A |
 
 ---
 
