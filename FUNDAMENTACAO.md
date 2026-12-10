@@ -118,7 +118,7 @@ Para ser defensável, ele segue três regras tiradas dos próprios protocolos:
 | Violência ou maus-tratos | [12] "Na ocorrência de maus tratos;" |
 | Parto com risco | [12] "Trabalhos de parto em que haja risco de morte da mãe ou do feto;" |
 | Tentativa de suicídio | [12] "Em tentativas de suicídio;" |
-| Sangramento forte que não para | **Sem fonte oficial encontrada.** [12] cobre de forma geral: "Outras situações consideradas de urgência ou emergência, com risco de morte". Fica marcado [REVISAR] para os autores decidirem. |
+| Sangramento forte que não para | Nenhuma página do Ministério da Saúde cita o sangramento pelo nome. [12] cobre de forma geral: "Outras situações consideradas de urgência ou emergência, com risco de morte". **Decisão dos autores (10 dez. 2026):** manter o item, ligado a essa regra geral. Na cartilha, o texto ficou "Sangramento forte que não para, ou outra situação com risco de morte. (Fonte: 12)". A dica "aperte o corte com um pano limpo" foi retirada, porque não tem fonte. |
 
 ### 3.5 Gestante com sinal de alerta (`gestante`) → atendimento agora
 
@@ -400,18 +400,53 @@ As mesmas frases mudaram no teste (`teste.md`, item "upa-rapida") e nos roteiros
 
 **Títulos do folder:** podem ser o começo de uma frase ou título da cartilha, cortado entre palavras. Por exemplo, "Sinais de perigo" vem de "Sinais de perigo na gestante, na criança e na dengue". Nenhuma palavra nova entra.
 
-**Diferença encontrada entre a cartilha e o roteiro do site (para os autores):** a lista de sinais da gestante é mais curta na cartilha (seção 5) do que no roteiro "Pra onde eu vou?". O roteiro também traz dor forte no estômago, dor ou ardência ao urinar, manchas vermelhas na pele ou olhos vermelhos e "pressão mais alta que o normal". O mesmo vale para a criança: só o roteiro traz pele murcha, pus no ouvido, urina escura ou fezes com sangue no bebê com menos de 2 meses. As duas listas vêm das cadernetas (fontes 25 e 26). O folder segue a cartilha. Sugestão: igualar a cartilha ao roteiro, depois de conferir nas cadernetas.
+**Diferença encontrada entre a cartilha e o roteiro do site (para os autores):** a lista de sinais da gestante é mais curta na cartilha (seção 5) do que no roteiro "Pra onde eu vou?". O roteiro também traz dor forte no estômago, dor ou ardência ao urinar, manchas vermelhas na pele ou olhos vermelhos e "pressão mais alta que o normal". O mesmo vale para a criança: só o roteiro traz pele murcha, pus no ouvido, urina escura ou fezes com sangue no bebê com menos de 2 meses. As duas listas vêm das cadernetas (fontes 25 e 26). O folder segue a cartilha. Sugestão: igualar a cartilha ao roteiro, depois de conferir nas cadernetas. **Feito em 10 dez. 2026 (ver 4.10).**
+
+## 4.10 Revisão de conteúdo (10 dez. 2026)
+
+Revisão das marcas `[REVISAR]` e `[TELEFONE LOCAL]` de `conteudo/`. Nos textos da cartilha, do glossário, dos contatos, do roteiro e do teste (sem contar legendas e arquivos de registro): antes, 26 `[REVISAR]` e 2 `[TELEFONE LOCAL]`; depois, 8 `[REVISAR]` e 1 `[TELEFONE LOCAL]`. As 8 que sobraram tratam de só três dúvidas: a definição de urgência e emergência, o pronto-socorro e as fraturas em Vitória.
+
+**Decisões dos autores nesta revisão:**
+- **Infarto, AVC, falta de ar forte e convulsão → ligue 192** (3.8). Confirmado. A marca saiu.
+- **Sangramento forte que não para** (3.4). Fica, ligado à regra geral do SAMU ([12], "risco de morte"). A dica do pano limpo saiu.
+- **Dor nas costas com fraqueza nas pernas** (cartilha, situação 10). Fica "conte logo ao profissional", que é o que a fonte diz ([22], Quadro 42, p. 117). A fonte não manda direto à urgência. A dúvida clínica ficou no item 3 da seção 5.
+
+**O que mudou, com a fonte:**
+
+| Trecho | Mudança | Fonte |
+|---|---|---|
+| Renovar receita (seção 2) | Marca retirada: o texto não afirma regra local. A renovação de remédio de uso contínuo como atendimento no dia está em [22], p. 19. | [22] |
+| Preventivo (seção 2 e glossário) | Frase e verbete retirados. Nenhuma fonte oficial aberta diz que as UBS de Vitória coletam o preventivo. O INCA informa que o teste de DNA-HPV passou a ser o exame principal de rastreamento, o que pode mudar o nome e o modo de fazer o exame. | INCA, página "Detecção precoce" (consultada em 10 dez. 2026) |
+| Exame especial (seção 3 e glossário) | A citação da Portaria 4.279 [9], que não fala desses exames, foi trocada pela página de Vitória, que diz que consultas e exames especializados passam pela regulação. Os exemplos (ultrassom, tomografia, endoscopia) ficaram, como explicação de palavra. | [35] |
+| Policlínica e ambulatório | Ficaram como explicação de palavra (não são orientação de saúde). Foram acrescentados os serviços especializados da prefeitura: CME, CEO e CRAI. | [40] |
+| Aviso da data da consulta (seção 3) | Marca retirada: o texto não diz como Vitória avisa. A página [35] também não diz. | [35] |
+| Atenção Terciária: exemplos | Câncer: hospitais habilitados em oncologia, pelo menos um por estado [41]. Hemodiálise: corrigido. Ela é feita **em clínica especializada**, três vezes por semana, não no hospital [42]. Por isso, "fica nos hospitais" virou "fica principalmente nos hospitais". Cirurgia do coração e UTI ficaram como exemplos. | [41], [42] |
+| Emergência e urgência | Os exemplos ganharam fonte ([15], [21], [29] e [13]). As definições continuam com `[REVISAR]`: a Resolução CFM nº 1.451/1995 e a Portaria nº 1.600/2011 não abriram (os sites recusam acesso automático). A Portaria nº 354/2014, que também traz definições, só publicou uma proposta. | [13], [15], [21], [29] |
+| Situação 1 (gripe) | "Procure a emergência se aparecer falta de ar forte" virou "Se aparecer falta de ar forte, ligue 192", igual à lista de sinais de alerta (REVISAO_GERAL B1.4). Também no teste. | [12] |
+| Sinais da gestante e da criança (seção 5) | Igualados ao roteiro do site, a partir das cadernetas (item 11 da lista antiga). "Muito molinho" agora aparece só no bebê com menos de 2 meses, como na Caderneta da Criança, p. 22. O roteiro e o teste foram corrigidos do mesmo jeito. | [25], [26] |
+| Centro de intoxicação do ES | "Toxcen-ES" virou "CIATox-ES (antigo Toxcen)". Mesmo número, 0800 283 9904, grátis, 24 horas. Uma nota do governo de 29 nov. 2024 avisava que o 0800 estava fora do ar por um tempo. A notícia de 22 abr. 2025 já traz o 0800 de novo. | [17], [43] |
+| Ouvidoria do ES (contatos) | Preenchido com a página da Ouvidoria da Sesa e o 136. Os telefones da Sesa não foram copiados, porque só foram lidos em resumo automático. | [18], [44] |
+| Teste: pressão 15 por 9 sem sintomas | Confirmado. O Caderno 28 diz que a "elevação eventual do nível pressórico" sem queixas pode ser avaliada e conduzida na UBS (p. 129-130). Fonte [22] acrescentada. | [22] |
+| Portarias de consolidação | Decidido citar a portaria original. A nota nas referências deixou de ser `[REVISAR]`. | — |
+
+**Folder:** as listas novas da gestante e da criança são maiores. Para caber no painel, saíram do painel 3 a frase "UPA quer dizer Unidade de Pronto Atendimento..." e o lembrete "Leve um documento com foto" (o verso já diz "Leve documento com foto e CPF"). O sangramento forte entrou na lista do 192, como na cartilha.
+
+**O que não deu para conferir:** as páginas de legislação do Ministério da Saúde (bvsms.saude.gov.br) recusam acesso automático, e as cópias em sites de secretarias estaduais não abriram. Por isso, as referências 6, 9, 10, 11, 14 e 19 continuam "Não conferido". Cada uma leva poucos minutos para conferir num navegador comum.
 
 ## 5. O que ainda depende dos autores (deste dossiê)
 
-1. Confirmar a decisão UPA × SAMU para infarto, AVC, falta de ar e convulsão (3.8).
-2. Fonte para "sangramento forte que não para" (3.4).
-3. Avaliar a inclusão de "perda de líquido" na gestante (3.5).
-4. Conferir o manual AIDPI 2017 (3.6) e o documento de classificação de risco de 2009 [14] (4.2).
-5. Ler o artigo do BE-FAST antes de citar os números (3.3).
-6. Copiar o §4º da Primeira diretriz da Resolução CNS 553/2017 (3.9).
-7. Os pontos locais de Vitória que as páginas da Semus não cobrem: como a regulação avisa a data ao paciente e qual serviço atende fraturas (a página dos PA não fala de ortopedia).
-8. Revisar os 48 itens do teste (`conteudo/teste.md`), em especial o caso "pressão 15 por 9 sem sintomas → postinho".
-9. Decidir se as portarias são citadas pela versão original ou pelas Portarias de Consolidação de 2017. Sugestão: citar a original e indicar entre parênteses a consolidação onde ela está hoje, conferindo o anexo no texto oficial.
-10. Revisar a versão resumida (`conteudo/cartilha-resumida.md`) e o PDF `impresso/pdf/folder-A4.pdf`: conferir se os trechos escolhidos são os mais importantes e se o esquema "Pra onde eu vou?" ficou claro.
-11. Decidir se as listas de sinais da gestante e da criança da cartilha (seção 5) devem ficar iguais às do roteiro do site (ver 4.9).
+Atualizada em 10 dez. 2026 (ver 4.10).
+
+1. Abrir num navegador e conferir as referências "Não conferido": Portarias 2.436/2017 [6], 4.279/2010 [9], 1.559/2008 [10], 1.600/2011 [11], 1.820/2009 [19] e o documento de classificação de risco de 2009 [14].
+2. Conferir as definições de urgência e emergência (Resolução CFM nº 1.451/1995 ou Portaria nº 1.600/2011) e tirar o `[REVISAR]` da seção 5 e do glossário.
+3. Dor nas costas: decidir, com base clínica e fonte, se fraqueza nas pernas ou perda do controle do xixi ou do cocô **de repente** devem ir direto à urgência. Hoje a cartilha segue a fonte: "conte logo ao profissional".
+4. Fraturas em Vitória: a página dos PA não fala de ortopedia nem de raio-x. Confirmar com a Semus para onde vai a suspeita de fratura (cartilha, situação 11, e glossário).
+5. Pronto-socorro: fonte para "atende os casos mais graves, que podem precisar de cirurgia ou UTI" e a lista dos prontos-socorros de referência em Vitória (`contatos.md`, `pronto-socorro-vitoria`).
+6. Avaliar a inclusão de "perda de líquido" na gestante (3.5).
+7. Conferir o manual AIDPI 2017 (3.6).
+8. Ler o artigo do BE-FAST antes de citar os números (3.3).
+9. Copiar o §4º da Primeira diretriz da Resolução CNS 553/2017 (3.9).
+10. Preventivo: se quiserem voltar a citar o exame, achar uma fonte oficial que diga onde ele é feito em Vitória e qual é o exame usado hoje (citopatológico ou DNA-HPV).
+11. Telefones da Ouvidoria da Sesa: conferir na página oficial e, se quiserem, acrescentar em `contatos.md`.
+12. Revisar a versão resumida (`conteudo/cartilha-resumida.md`) e o PDF `impresso/pdf/folder-A4.pdf`.
+

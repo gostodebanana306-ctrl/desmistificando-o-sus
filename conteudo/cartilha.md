@@ -68,9 +68,9 @@ Muitos problemas de saúde podem ser cuidados no postinho. Veja exemplos:
 - **Pré-natal**: as consultas da gravidez. Comece o quanto antes, de preferência nos 3 primeiros meses. (Fonte: 25)
 - **Pressão alta** (hipertensão): medir a pressão, receber remédio e fazer consultas de acompanhamento. O remédio é grátis na UBS e no Farmácia Popular. (Fonte: 3, 37)
 - **Diabetes** (açúcar alto no sangue): consultas, exames, remédio e acompanhamento. (Fonte: 6, 34)
-- **Renovar receita** de remédio que você usa todo dia. (Fonte: 22) [REVISAR: confirmar regra local para renovação de receita]
+- **Renovar receita** de remédio que você usa todo dia. (Fonte: 22)
 - **Sintomas leves**: gripe, resfriado, febre baixa, dor de garganta, diarreia sem sinais de perigo, dor leve, ardência ao urinar. O postinho também recebe quem chega doente, sem hora marcada. (Fonte: 12, 22)
-- **Consulta de rotina** e exames simples. Em Vitória, as UBS coletam exames de laboratório, como o exame de sangue, e fazem testes rápidos. (Fonte: 34) O preventivo é o exame que procura câncer no colo do útero. [REVISAR: confirmar se o preventivo é coletado em todas as UBS de Vitória]
+- **Consulta de rotina** e exames simples. Em Vitória, as UBS coletam exames de laboratório, como o exame de sangue, e fazem testes rápidos. (Fonte: 34)
 - **Acompanhamento das crianças**: peso, altura e desenvolvimento, nas consultas de rotina. (Fonte: 26)
 - **Dentista**, em muitas UBS. Em Vitória, as equipes têm dentistas. (Fonte: 5, 30, 34)
 - **Curativos**. (Fonte: 34)
@@ -90,9 +90,9 @@ Muitos problemas de saúde podem ser cuidados no postinho. Veja exemplos:
 
 Às vezes, você precisa de um **médico especialista**. Ele é o médico que cuida de uma parte do corpo ou de um tipo de doença. Por exemplo: cardiologista (coração), ortopedista (ossos), oftalmologista (olhos).
 
-Às vezes, também é preciso um **exame especial**, como ultrassom, tomografia ou endoscopia. (Fonte: 9) [REVISAR]
+Às vezes, também é preciso um **exame especial**, como ultrassom, tomografia ou endoscopia. Essas consultas e exames especializados são marcados pela regulação. (Fonte: 35)
 
-Esses atendimentos acontecem em policlínicas (clínicas com médicos de várias especialidades), centros de especialidades e ambulatórios de hospitais (a parte do hospital que faz consultas, sem internar). [REVISAR: conferir as explicações de policlínica e ambulatório] [REVISAR: nomes e locais desses serviços em Vitória]
+Esses atendimentos acontecem em policlínicas (clínicas com médicos de várias especialidades), centros de especialidades e ambulatórios de hospitais (a parte do hospital que faz consultas, sem internar). Em Vitória, a prefeitura tem, por exemplo, o Centro Municipal de Especialidades (CME), o Centro de Especialidades Odontológicas (CEO), para dentista, e o Centro de Referência de Atendimento ao Idoso (CRAI). (Fonte: 40)
 
 ### Como chegar ao especialista: o encaminhamento
 
@@ -101,7 +101,7 @@ No SUS, você **não marca o especialista direto**. O caminho é este:
 1. **Você vai ao postinho.** O médico ou enfermeiro avalia seu caso. (Fonte: 4, 8)
 2. **Se precisar, você recebe um encaminhamento.** É um papel (ou um registro no computador) que explica por que você precisa do especialista. Ele deve ser fácil de ler e trazer um resumo do seu caso e o nome do profissional. (Fonte: 8)
 3. **Seu pedido entra na fila da regulação.** A regulação é o setor que organiza essa fila. Ela vê se cada caso é grave. Quem está mais grave é chamado primeiro. (Fonte: 8, 10) Em Vitória, quem faz isso é a Gerência de Regulação da Secretaria de Saúde. (Fonte: 35)
-4. **Acompanhe o seu pedido.** Em Vitória, dá para ver a fila e o tempo de espera pelo Minha Especialidade ou pelo Painel de Acompanhamento. Eles funcionam no celular, no computador e nos totens das Unidades de Saúde. (Fonte: 35) [REVISAR: como Vitória avisa a data ao paciente]
+4. **Acompanhe o seu pedido.** Em Vitória, dá para ver a fila e o tempo de espera pelo Minha Especialidade ou pelo Painel de Acompanhamento. Eles funcionam no celular, no computador e nos totens das Unidades de Saúde. (Fonte: 35)
 5. **Depois da consulta, volte ao postinho.** A equipe continua cuidando de você. (Fonte: 4)
 
 
@@ -115,17 +115,15 @@ Dúvidas sobre sua consulta marcada: {{contato:consulta-marcada}}
 
 ## 4. Atenção Terciária: hospitais e casos mais graves
 
-A Atenção Terciária cuida dos **casos mais graves e dos tratamentos mais difíceis**. Ela fica nos hospitais. (Fonte: 3, 9)
+A Atenção Terciária cuida dos **casos mais graves e dos tratamentos mais difíceis**. Ela fica principalmente nos hospitais. (Fonte: 3, 9)
 
 Exemplos:
 
 - Cirurgias grandes, como cirurgia do coração.
 - UTI, a Unidade de Terapia Intensiva. É o lugar do hospital para quem está muito grave.
-- Tratamento de câncer.
-- Hemodiálise, um tratamento que faz o trabalho dos rins quando eles param de funcionar.
+- Tratamento de câncer, em hospitais preparados para isso. Todo estado tem pelo menos um. (Fonte: 41)
+- Hemodiálise, um tratamento que faz o trabalho dos rins quando eles param de funcionar. Ela é feita em clínicas especializadas, três vezes por semana. (Fonte: 42)
 - Transplantes, quando um órgão doente é trocado por um órgão saudável de um doador. (Fonte: 3, 38)
-
-[REVISAR: os exemplos acima, exceto transplantes, não foram conferidos em fonte oficial aberta]
 
 ### Como se chega lá
 
@@ -142,10 +140,10 @@ Depois que o tratamento termina, você **volta para o postinho**. Lá a equipe a
 
 ### Qual a diferença?
 
-- **Emergência** é quando **a vida está em perigo agora**. Exemplos: infarto (ataque do coração), AVC (derrame), parada respiratória.
-- **Urgência** é quando o problema **precisa de atendimento rápido, mas a vida não está em perigo naquele momento**. Exemplos: corte que precisa de ponto, febre alta que não baixa.
+- **Emergência** é quando **a vida está em perigo agora**. Exemplos: infarto (ataque do coração), AVC (derrame), parada respiratória. (Fonte: 15, 21, 29)
+- **Urgência** é quando o problema **precisa de atendimento rápido, mas a vida não está em perigo naquele momento**. Exemplos: corte que precisa de ponto, febre alta que não baixa. (Fonte: 13)
 
-[REVISAR: definições não conferidas em fonte oficial; a Portaria nº 1.600/2011 não pôde ser aberta]
+[REVISAR: as definições de urgência e emergência costumam vir da Resolução CFM nº 1.451/1995 e da Portaria nº 1.600/2011, que não puderam ser abertas nesta pesquisa (os sites recusam acesso automático). Os exemplos têm fonte.]
 
 ### Os três serviços
 
@@ -201,14 +199,14 @@ Não espere se você ou alguém perto tiver:
 - **Violência ou maus-tratos.** (Fonte: 12)
 - **Parto com risco** para a mãe ou o bebê. (Fonte: 12)
 - **Tentativa de suicídio.** (Fonte: 12)
-- **Sangramento forte que não para.** [REVISAR: não achamos este item nas páginas do Ministério da Saúde. Os autores devem indicar a fonte ou retirá-lo.]
+- **Sangramento forte que não para**, ou outra situação com risco de morte. (Fonte: 12)
 
-**Por que a UPA não aparece aqui?** A página da UPA 24h (Fonte: 13) também cita infarto, derrame e dor forte no peito. Mas as páginas do SAMU, do infarto e do AVC (Fonte: 12, 15, 21) mandam ligar 192, e a diretriz de AVC do Espírito Santo também (Fonte: 27). Por isso, nesses casos, a cartilha orienta a ligar 192: o SAMU começa o atendimento no caminho e leva a pessoa ao hospital certo. [REVISAR: decisão a confirmar pelos autores]
+**Por que a UPA não aparece aqui?** A página da UPA 24h (Fonte: 13) também cita infarto, derrame e dor forte no peito. Mas as páginas do SAMU, do infarto e do AVC (Fonte: 12, 15, 21) mandam ligar 192, e a diretriz de AVC do Espírito Santo também (Fonte: 27). Por isso, nesses casos, a cartilha orienta a ligar 192: o SAMU começa o atendimento no caminho e leva a pessoa ao hospital certo.
 
 **Sinais de perigo na gestante, na criança e na dengue.** Não espere: procure atendimento na hora, no lugar indicado em cada item.
 
-- **Na gestante:** sangramento pela vagina; dor forte na barriga, ou que não passa; pressão acima de 14 por 9; febre de 37,8 °C ou mais; dor de cabeça forte; mudança na visão; inchaço que aparece de repente; o bebê mexe menos ou parou de mexer; mal-estar forte. Procure o postinho, a maternidade de referência ou um serviço de urgência, na hora. (Fonte: 25)
-- **Na criança:** dificuldade para respirar ou respiração rápida; não consegue mamar ou beber; vomita tudo; muito sonolenta ou muito molinha; convulsão; manchas vermelhas ou roxas na pele. No bebê com menos de 2 meses, também febre de 37,5 °C ou mais, ou o corpo frio. Leve a criança a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 26)
+- **Na gestante:** sangramento pela vagina; dor forte na barriga, ou que não passa; pressão mais alta que o normal, ou acima de 14 por 9; febre de 37,8 °C ou mais; dor de cabeça forte, ou que não melhora; mudança na visão, como vista embaçada; dor forte no estômago; dor ou ardência ao urinar; inchaço que aparece de repente no rosto, nas mãos ou nas pernas; o bebê mexe menos ou parou de mexer; manchas vermelhas na pele ou olhos vermelhos; mal-estar forte. Procure o postinho, a maternidade de referência ou um serviço de urgência, na hora. (Fonte: 25)
+- **Na criança:** dificuldade para respirar ou respiração rápida; não consegue mamar ou beber; vomita tudo; muito sonolenta, com dificuldade para acordar; convulsão ou desmaio; manchas vermelhas ou roxas na pele; pele murcha. No bebê com menos de 2 meses, também: muito molinho; febre de 37,5 °C ou mais; corpo frio; pus no ouvido; xixi escuro; cocô com sangue. Leve a criança a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 26)
 - **Na dengue:** dor forte na barriga; vômitos frequentes; tontura ou desmaio; dificuldade para respirar; sangramento no nariz, na gengiva ou nas fezes; muito cansaço ou irritação. Esses sinais costumam aparecer quando a febre baixa, entre o 3º e o 7º dia. Procure um serviço de urgência na hora e não tome remédio por conta própria. (Fonte: 23, 24)
 
 **No AVC, cada minuto conta.** Quanto mais rápido o atendimento, maior a chance de recuperação. Ligue 192 (SAMU) ou 193 (Bombeiros), ou leve a pessoa a um hospital na hora. Anote o horário em que os sinais começaram. Se a pessoa acordou com os sinais, anote a última hora em que ela estava bem. (Fonte: 15, 27)
@@ -230,7 +228,7 @@ Este teste é a Escala de Cincinnati, usada pela Secretaria da Saúde do Espíri
 - **Disque Saúde: 136**, a Ouvidoria do SUS, para tirar dúvidas, reclamar ou elogiar. Atende de segunda a sexta, das 8h às 20h, e aos sábados, das 8h às 18h. (Fonte: 18)
 - **CVV (Centro de Valorização da Vida): 188**, se você precisa conversar sobre sofrimento ou vontade de morrer. A ligação é grátis, de fixo ou celular, e o atendimento funciona 24 horas, com sigilo. (Fonte: 16)
 - **Disque-Intoxicação: 0800 722 6001**, para dúvidas sobre envenenamento. A ligação é grátis e funciona 24 horas. (Fonte: 17)
-- Centro de intoxicação do Espírito Santo (Toxcen-ES), em Vitória: 0800 283 9904. (Fonte: 17)
+- **CIATox-ES**, o centro de intoxicação do Espírito Santo (antigo Toxcen): 0800 283 9904. A ligação é grátis e funciona 24 horas. (Fonte: 17, 43)
 
 ---
 
@@ -240,7 +238,7 @@ Veja 12 situações comuns e o lugar certo para cada uma.
 
 **1. Estou com gripe: nariz escorrendo, tosse e febre baixa há dois dias.**
 → **Postinho (UBS).**
-Por quê: é um sintoma leve. O postinho avalia e orienta. Procure a emergência se aparecer falta de ar forte. (Fonte: 12, 13)
+Por quê: é um sintoma leve. O postinho avalia e orienta. Se aparecer falta de ar forte, ligue 192. (Fonte: 12, 13)
 
 **2. Meu remédio de pressão está acabando.**
 → **Postinho (UBS).**
@@ -264,7 +262,7 @@ Por quê: são sinais de AVC (derrame). O tratamento precisa começar o mais rá
 
 **7. Eu me cortei. O corte está aberto, mas sangra pouco.**
 → **UPA 24h.**
-Por quê: pode precisar de ponto. Corte com pouco sangue não é caso de SAMU. Aperte o corte com um pano limpo no caminho. Se o sangue não parar de jeito nenhum, ligue 192. (Fonte: 12, 13)
+Por quê: pode precisar de ponto. Corte com pouco sangue não é caso de SAMU. Se o sangue não parar de jeito nenhum, ligue 192. (Fonte: 12, 13)
 
 **8. Meu filho está com febre acima de 39 °C à noite, mas está acordado e respirando bem.**
 → **UPA 24h.**
@@ -276,7 +274,7 @@ Por quê: o médico do postinho avalia seu caso. Se precisar, ele faz o encaminh
 
 **10. Estou com dor nas costas há algumas semanas.**
 → **Postinho (UBS).**
-Por quê: dor antiga não é caso de SAMU. O postinho avalia, trata e encaminha se for preciso. (Fonte: 12) Conte logo ao profissional se a dor vier com fraqueza nas pernas, dificuldade para segurar o xixi ou o cocô, dormência no bumbum, febre ou perda de peso sem motivo. Esses são sinais de alerta. (Fonte: 22) [REVISAR: decidir se fraqueza nas pernas que começa de repente deve ir direto à urgência; a fonte não diz]
+Por quê: dor antiga não é caso de SAMU. O postinho avalia, trata e encaminha se for preciso. (Fonte: 12) Conte logo ao profissional se a dor vier com fraqueza nas pernas, dificuldade para segurar o xixi ou o cocô, dormência no bumbum, febre ou perda de peso sem motivo. Esses são sinais de alerta. (Fonte: 22)
 
 **11. Caí, meu braço está inchado e parece torto.**
 → **UPA 24h.**
@@ -351,7 +349,7 @@ A Ouvidoria também recebe **elogios** e sugestões. (Fonte: 18)
 
 Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo confere com o texto. **Não conferido**: o site oficial recusou o acesso automático; os autores devem abrir e conferir.
 
-[REVISAR: as portarias 1.600/2011, 1.820/2009, 2.436/2017, 4.279/2010 e 1.559/2008 foram reunidas depois nas Portarias de Consolidação do Ministério da Saúde de 2017. Os autores devem decidir se citam a portaria original ou a de consolidação.]
+As portarias 1.600/2011, 1.820/2009, 2.436/2017, 4.279/2010 e 1.559/2008 foram reunidas depois nas Portarias de Consolidação do Ministério da Saúde de 2017. Aqui elas são citadas pela versão original.
 
 1. BRASIL. **Constituição da República Federativa do Brasil de 1988.** Art. 196 a 200. Brasília: Presidência da República, 1988. Disponível em: https://www.planalto.gov.br/ccivil_03/constituicao/ConstituicaoCompilado.htm. ✔ conferido em 5 dez. 2026 (Art. 196: "A saúde é direito de todos e dever do Estado").
 
@@ -395,7 +393,7 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 
 21. BRASIL. Ministério da Saúde. **Infarto.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto. Acesso em: 6 dez. 2026. ✔
 
-22. BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. **Acolhimento à demanda espontânea: queixas mais comuns na Atenção Básica.** 1. ed., 1. reimp. Brasília: Ministério da Saúde, 2013. 290 p. (Cadernos de Atenção Básica, n. 28, v. 2). ISBN 978-85-334-1973-5. Cópia consultada em: https://sites.usp.br/guiacseb/wp-content/uploads/sites/943/2023/02/caderno28.pdf. ✔ conferido em 6 dez. 2026 (classificação geral dos casos de demanda espontânea na Atenção Básica, p. 18-19; renovação de remédio de uso contínuo como atendimento no dia, p. 19; sinais de alerta na dor lombar, Quadro 42, p. 117).
+22. BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. **Acolhimento à demanda espontânea: queixas mais comuns na Atenção Básica.** 1. ed., 1. reimp. Brasília: Ministério da Saúde, 2013. 290 p. (Cadernos de Atenção Básica, n. 28, v. 2). ISBN 978-85-334-1973-5. Cópia consultada em: https://sites.usp.br/guiacseb/wp-content/uploads/sites/943/2023/02/caderno28.pdf. ✔ conferido em 6 dez. 2026 (classificação geral dos casos de demanda espontânea na Atenção Básica, p. 18-19; renovação de remédio de uso contínuo como atendimento no dia, p. 19; sinais de alerta na dor lombar, Quadro 42, p. 117; elevação da pressão sem queixas, que pode ser avaliada e conduzida na UBS, p. 129-130).
 
 23. BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde e Ambiente. **Dengue: diagnóstico e manejo clínico: adulto e criança.** 6. ed. Brasília: Ministério da Saúde, 2024. 81 p. ISBN 978-65-5993-577-2. Disponível em: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca. ✔ conferido em 6 dez. 2026 (Quadro 1, sinais de alarme da dengue).
 
@@ -430,3 +428,13 @@ Legenda: **✔ conferido em 4 dez. 2026**: a página foi aberta e o conteúdo co
 38. BRASIL. Ministério da Saúde. **Sistema Nacional de Transplantes.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/composicao/saes/snt. Acesso em: 6 dez. 2026. ✔ (o que é o transplante)
 
 39. VITÓRIA (ES). Prefeitura Municipal. **Ouvidoria: canal para denúncias contra a administração pública.** Vitória: Prefeitura Municipal, 2022. Disponível em: https://vitoria.es.gov.br/prefeitura/ouvidoria-canal-para-denuncias-contra-a-administracao-publica. Acesso em: 6 dez. 2026. ✔ (página atualizada em 8 fev. 2022: endereço, horário, prazo de 15 dias, 156)
+
+40. VITÓRIA (ES). Secretaria Municipal de Saúde. **Atenção especializada.** Vitória: Prefeitura Municipal, 2026. Disponível em: https://vitoria.es.gov.br/semus/atencao-especializada. Acesso em: 10 dez. 2026. ✔ (página com os serviços CRAI, Casa Rosa, Centro de Especialidades Odontológicas, Centro Municipal de Especialidades e Centro de Referência em IST; trecho do CRAI atualizado em 28 set. 2026: "O encaminhamento ao CRAI é feito pelo médico na Unidade Básica de Saúde do Município de Vitória")
+
+41. INSTITUTO NACIONAL DE CÂNCER (Brasil). **Onde tratar pelo SUS.** Rio de Janeiro: INCA, [2025]. Disponível em: https://www.gov.br/inca/pt-br/assuntos/cancer/tratamento/onde-tratar-pelo-sus. Acesso em: 10 dez. 2026. ✔ ("Todos os estados brasileiros têm pelo menos um hospital habilitado em oncologia")
+
+42. BRASIL. Ministério da Saúde. **Doenças Renais Crônicas.** Brasília: Ministério da Saúde, [2025]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/drc. Acesso em: 10 dez. 2026. ✔ (hemodiálise como tratamento que substitui a função dos rins; "O tratamento acontece em clínica especializada três vezes por semana.")
+
+43. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **CIATox-ES comemora 33 anos promovendo assistência e informações à população capixaba.** Vitória: Governo do Estado do Espírito Santo, 22 abr. 2025. Disponível em: https://www.es.gov.br/Noticia/ciatox-es-comemora-33-anos-promovendo-assistencia-e-informacoes-a-populacao-capixaba. Acesso em: 10 dez. 2026. ✔ (nome atual: Centro de Informação e Assistência Toxicológica do Espírito Santo; 24 horas por dia, ligação gratuita para o 0800 283 9904)
+
+44. ESPÍRITO SANTO (Estado). Secretaria da Saúde. **Ouvidoria.** Vitória: Sesa, [2026]. Disponível em: https://saude.es.gov.br/ouvidoria. Acesso em: 10 dez. 2026. ✔ (a página foi aberta e lista os canais da Ouvidoria da Sesa e o 136; os telefones só foram lidos em resumo automático e não foram copiados para a cartilha)

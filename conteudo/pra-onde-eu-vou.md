@@ -56,7 +56,7 @@ Pergunta: Aconteceu alguma destas situações?
 Curta: Convulsão, acidente ou outra situação grave
 - Convulsão (a pessoa se debate sem controle)
 - Desmaio, ou pessoa que não acorda
-- Sangramento forte que não para [REVISAR]
+- Sangramento forte que não para
 - Queimadura grave
 - Acidente com vítimas, afogamento, choque elétrico, desabamento ou ferimento por arma
 - Envenenamento ou intoxicação
@@ -91,12 +91,11 @@ Curta: Criança com sinal de perigo
 - Não consegue mamar ou beber líquidos
 - Vomita tudo o que come e bebe
 - Muito sonolenta, com dificuldade para acordar
-- Muito molinha, se mexe menos que o normal
 - Convulsão (tremores ou ataque) ou perda da consciência
 - Manchas vermelhas ou roxas na pele
 - Pele murcha, com pouca elasticidade
 - Bebê com menos de 2 meses com febre (37,5 °C ou mais) ou com o corpo frio (35,5 °C ou menos)
-- Bebê com menos de 2 meses com pus no ouvido, urina escura ou fezes com sangue
+- Bebê com menos de 2 meses muito molinho, com pus no ouvido, urina escura ou fezes com sangue
 Fonte: 26
 Se sim: crianca
 

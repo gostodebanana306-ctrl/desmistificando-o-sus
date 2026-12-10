@@ -34,6 +34,7 @@ Não espere se você ou alguém perto tiver:
 - **Violência ou maus-tratos.** (Fonte: 12)
 - **Parto com risco** para a mãe ou o bebê. (Fonte: 12)
 - **Tentativa de suicídio.** (Fonte: 12)
+- **Sangramento forte que não para**, ou outra situação com risco de morte. (Fonte: 12)
 
 **Teste rápido do AVC.** Peça para a pessoa: (Fonte: 27)
 
@@ -91,11 +92,7 @@ No SUS, você **não marca o especialista direto**. O caminho é este:
 
 ### UPA 24h
 
-UPA quer dizer Unidade de Pronto Atendimento. Fica **aberta 24 horas, todos os dias**. (Fonte: 13)
-
 **Em Vitória**, quem faz o papel da UPA são os {{contato:upas-vitoria}}
-
-Leve um documento com foto. (Fonte: 33)
 
 ### Quem é atendido primeiro?
 
@@ -105,6 +102,6 @@ Por isso, quem tem um caso leve pode esperar mais. **Se o seu caso não é urgen
 
 ### Sinais de perigo
 
-- **Na gestante:** sangramento pela vagina; dor forte na barriga, ou que não passa; pressão acima de 14 por 9; febre de 37,8 °C ou mais; dor de cabeça forte; mudança na visão; inchaço que aparece de repente; o bebê mexe menos ou parou de mexer; mal-estar forte. Procure o postinho, a maternidade de referência ou um serviço de urgência, na hora. (Fonte: 25)
-- **Na criança:** dificuldade para respirar ou respiração rápida; não consegue mamar ou beber; vomita tudo; muito sonolenta ou muito molinha; convulsão; manchas vermelhas ou roxas na pele. No bebê com menos de 2 meses, também febre de 37,5 °C ou mais, ou o corpo frio. Leve a criança a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 26)
+- **Na gestante:** sangramento pela vagina; dor forte na barriga, ou que não passa; pressão mais alta que o normal, ou acima de 14 por 9; febre de 37,8 °C ou mais; dor de cabeça forte, ou que não melhora; mudança na visão, como vista embaçada; dor forte no estômago; dor ou ardência ao urinar; inchaço que aparece de repente no rosto, nas mãos ou nas pernas; o bebê mexe menos ou parou de mexer; manchas vermelhas na pele ou olhos vermelhos; mal-estar forte. Procure o postinho, a maternidade de referência ou um serviço de urgência, na hora. (Fonte: 25)
+- **Na criança:** dificuldade para respirar ou respiração rápida; não consegue mamar ou beber; vomita tudo; muito sonolenta, com dificuldade para acordar; convulsão ou desmaio; manchas vermelhas ou roxas na pele; pele murcha. No bebê com menos de 2 meses, também: muito molinho; febre de 37,5 °C ou mais; corpo frio; pus no ouvido; xixi escuro; cocô com sangue. Leve a criança a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 26)
 - **Na dengue:** dor forte na barriga; vômitos frequentes; tontura ou desmaio; dificuldade para respirar; sangramento no nariz, na gengiva ou nas fezes; muito cansaço ou irritação. Esses sinais costumam aparecer quando a febre baixa, entre o 3º e o 7º dia. Procure um serviço de urgência na hora e não tome remédio por conta própria. (Fonte: 23, 24)

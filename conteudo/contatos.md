@@ -28,5 +28,5 @@ Para quê: Ouvidoria da Prefeitura de Vitória. A pesquisa de 6 dez. 2026 não a
 Contato: a Ouvidoria da Prefeitura atende pela internet ou na sede (Avenida Marechal Mascarenhas de Moraes, 1.927, 4º andar, Bento Ferreira), de segunda a sexta, das 8h às 18h, e responde em até 15 dias. Para reclamações e sugestões, há também o 156, com custo de ligação local. (Fonte: 39)
 
 ### ouvidoria-es
-Para quê: Ouvidoria da Secretaria de Saúde do Espírito Santo (SESA). Uma notícia de 2019 cita (27) 3347-5732 e 3347-5733; confirmar se ainda valem.
-Contato: [TELEFONE LOCAL]
+Para quê: Ouvidoria da Secretaria de Saúde do Espírito Santo (SESA). A página da Sesa foi aberta em 10 dez. 2026; os telefones dela só foram lidos em resumo automático, por isso não entraram aqui. Os autores podem conferir e acrescentar.
+Contato: pela página da Ouvidoria da Secretaria da Saúde do Espírito Santo (saude.es.gov.br/ouvidoria) ou pelo 136, que é gratuito. (Fonte: 18, 44)

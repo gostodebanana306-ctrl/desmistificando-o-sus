@@ -163,7 +163,7 @@ Explicação: Você tem direito de ser chamado pelo nome que usa. Ninguém pode 
 Rodada: 1
 Situação: Estou com gripe: nariz escorrendo, tosse e febre baixa há dois dias.
 Resposta: ubs
-Explicação: É um sintoma leve. O postinho avalia e orienta. Procure a emergência se aparecer falta de ar forte. (Fonte: 12, 13)
+Explicação: É um sintoma leve. O postinho avalia e orienta. Se aparecer falta de ar forte, ligue 192. (Fonte: 12, 13)
 
 ### vacina
 Rodada: 1
@@ -217,7 +217,7 @@ Explicação: São sinais de AVC (derrame). O tratamento precisa começar o mais
 Rodada: 2
 Situação: Meu filho de 3 anos está com febre acima de 39 °C à noite, mas está acordado e respirando bem.
 Resposta: upa
-Explicação: Febre acima de 39 °C é caso de UPA, e o postinho está fechado. Fique atento aos sinais de perigo: respiração rápida, não conseguir beber, vomitar tudo, ficar muito sonolenta ou molinha. Com eles, vá na hora a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 13, 26)
+Explicação: Febre acima de 39 °C é caso de UPA, e o postinho está fechado. Fique atento aos sinais de perigo: respiração rápida, não conseguir beber, vomitar tudo, ficar muito sonolenta, com dificuldade para acordar. Com eles, vá na hora a um serviço de urgência. Se não der para levar, ligue 192. (Fonte: 13, 26)
 
 ### costas
 Rodada: 2
@@ -301,4 +301,4 @@ Explicação: Febre que dura dias, sem sinais de alerta, não é caso de SAMU. O
 Rodada: 3
 Situação: Medi a pressão na farmácia e deu 15 por 9. Estou me sentindo bem.
 Resposta: ubs
-Explicação: Sem sinais de alerta, procure o postinho para medir de novo e, se for preciso, começar o acompanhamento. Se tiver dor no peito, falta de ar ou sinais de AVC, ligue 192. (Fonte: 21, 37)
+Explicação: Sem sinais de alerta, procure o postinho para medir de novo e, se for preciso, começar o acompanhamento. Se tiver dor no peito, falta de ar ou sinais de AVC, ligue 192. (Fonte: 21, 22, 37)

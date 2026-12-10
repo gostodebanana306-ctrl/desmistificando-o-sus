@@ -37,7 +37,7 @@ Veja também: Equipe de Saúde da Família, Cadastro na UBS
 Busca: ACS, visita, agente de saúde
 
 ### Ambulatório
-É a parte do hospital que faz consultas, sem internar. [REVISAR: conferir a explicação de ambulatório]
+É a parte do hospital que faz consultas, sem internar.
 Seção: 3
 Veja também: Policlínica, Atenção Secundária
 
@@ -48,7 +48,7 @@ Veja também: UBS, Porta de entrada, Atenção Secundária, Atenção Terciária
 Busca: atenção básica, primeiro degrau, primeiro andar
 
 ### Atenção Secundária
-É o atendimento com médico especialista e com exames especiais, como ultrassom, tomografia ou endoscopia. (Fonte: 9) [REVISAR] Para chegar lá, você precisa de encaminhamento do postinho. (Fonte: 8)
+É o atendimento com médico especialista e com exames especiais, como ultrassom, tomografia ou endoscopia. (Fonte: 35) Para chegar lá, você precisa de encaminhamento do postinho. (Fonte: 8)
 Seção: 3
 Veja também: Especialista, Encaminhamento, Regulação
 Busca: segundo degrau, segundo andar, exame
@@ -152,7 +152,7 @@ Veja também: Consentimento, Segunda opinião, Prontuário
 Busca: o que eu tenho, doença
 
 ### Emergência
-É quando a vida está em perigo agora. Exemplos: infarto (ataque do coração), AVC (derrame), parada respiratória. [REVISAR: definições não conferidas em fonte oficial; a Portaria nº 1.600/2011 não pôde ser aberta]
+É quando a vida está em perigo agora. Exemplos: infarto (ataque do coração), AVC (derrame), parada respiratória. (Fonte: 15, 21, 29) [REVISAR: a definição costuma vir da Resolução CFM nº 1.451/1995 e da Portaria nº 1.600/2011, que não puderam ser abertas nesta pesquisa]
 Seção: 5
 Exemplo: O pai sentiu dor forte no peito de repente e está suando frio. Pode ser infarto: ligue 192. (Fonte: 12)
 Veja também: Urgência, Sinais de alerta, SAMU 192
@@ -210,7 +210,7 @@ Veja também: UPA 24h
 Busca: osso quebrado, braço, perna
 
 ### Hemodiálise
-Um tratamento que faz o trabalho dos rins quando eles param de funcionar. É feito no hospital. [REVISAR: exemplo não conferido em fonte oficial aberta]
+Um tratamento que faz o trabalho dos rins quando eles param de funcionar. É feito em clínicas especializadas, três vezes por semana. (Fonte: 42)
 Seção: 4
 Veja também: Atenção Terciária
 Busca: rim, rins, diálise
@@ -244,7 +244,7 @@ Marcar: não
 É quando algo que a pessoa engoliu, respirou ou tocou faz mal ao corpo, como um veneno. Envenenamento ou intoxicação é sinal de alerta: ligue 192. (Fonte: 12) Para dúvidas, ligue para o Disque-Intoxicação: 0800 722 6001, grátis e 24 horas. (Fonte: 17)
 Seção: 5
 Veja também: Sinais de alerta, SAMU 192
-Busca: veneno, remédio demais, produto de limpeza, chumbinho, Toxcen
+Busca: veneno, remédio demais, produto de limpeza, chumbinho, Toxcen, CIATox
 
 ### Laudo
 É um documento escrito pelo profissional que explica o seu caso ou o resultado de um exame. Você tem direito a receber laudo, relatório e atestado quando sua situação precisar. (Fonte: 8)
@@ -270,7 +270,7 @@ Veja também: Conselho de Saúde
 Busca: reclamar, reclamação, elogiar, denúncia, Disque Saúde, 136, 156
 
 ### Policlínica
-Clínica com médicos de várias especialidades. [REVISAR: conferir a explicação de policlínica]
+Clínica com médicos de várias especialidades.
 Seção: 3
 Veja também: Ambulatório, Especialista
 
@@ -286,11 +286,6 @@ Seção: 2
 Exemplo: Descobriu que está grávida? Vá ao postinho e comece o pré-natal. (Fonte: 25)
 Veja também: Sinais de perigo
 Busca: gravidez, grávida, gestante
-
-### Preventivo
-É o exame que procura câncer no colo do útero. [REVISAR: confirmar se o preventivo é coletado em todas as UBS de Vitória]
-Seção: 2
-Busca: papanicolau, exame da mulher, útero
 
 ### Pronto Atendimento | PA
 Em Vitória, quem faz o papel da UPA são os Prontos Atendimentos (PA) da prefeitura, abertos 24 horas: o PA Praia do Suá e o PA São Pedro. Eles atendem clínica geral, crianças e dentista. (Fonte: 33)
@@ -404,12 +399,12 @@ Veja também: Pronto Atendimento, Classificação de risco, Urgência
 Busca: Unidade de Pronto Atendimento, pronto atendimento
 
 ### Urgência
-É quando o problema precisa de atendimento rápido, mas a vida não corre perigo agora. Exemplos: corte que precisa de ponto, febre alta que não baixa. [REVISAR: definições não conferidas em fonte oficial; a Portaria nº 1.600/2011 não pôde ser aberta]
+É quando o problema precisa de atendimento rápido, mas a vida não corre perigo agora. Exemplos: corte que precisa de ponto, febre alta que não baixa. (Fonte: 13) [REVISAR: a definição costuma vir da Resolução CFM nº 1.451/1995 e da Portaria nº 1.600/2011, que não puderam ser abertas nesta pesquisa]
 Seção: 5
 Veja também: Emergência, UPA 24h
 
 ### UTI
-Quer dizer Unidade de Terapia Intensiva. É o lugar do hospital para quem está muito grave. [REVISAR: exemplo não conferido em fonte oficial aberta]
+Quer dizer Unidade de Terapia Intensiva. É o lugar do hospital para quem está muito grave.
 Seção: 4
 Veja também: Atenção Terciária, Internação
 Busca: Unidade de Terapia Intensiva, CTI

@@ -3,6 +3,8 @@
 > **STATUS: RASCUNHO — pendente de revisão dos autores.**
 > Revisão feita em 10 dez. 2026, a partir do estado do repositório (site versão 34, teste de vídeo v35, cartilha A5 de 36 páginas, folder A4, banner e roteiros de vídeo). As decisões de escopo, de método e de conteúdo médico são dos autores e do orientador. Onde uma ideia depende de algo que ainda não foi conferido numa fonte oficial, está escrito **(a confirmar)**.
 
+> **Atualização em 10 dez. 2026 (revisão de conteúdo, ver `FUNDAMENTACAO.md` 4.10):** F13, F14 e F20 foram resolvidos. F2 foi resolvido em parte (UPA × SAMU e sangramento decididos). F1 e F3 diminuíram: nos textos ficaram 8 `[REVISAR]` e 1 `[TELEFONE LOCAL]`. As contagens abaixo são as de antes da revisão e incluíam legendas e arquivos de registro. F4 continua: os sites de legislação do Ministério da Saúde recusam acesso automático.
+
 Legenda de quem decide ou faz:
 
 - **A**: autores (conteúdo médico, decisões do TCC).

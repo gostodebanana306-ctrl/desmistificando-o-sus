@@ -47,8 +47,8 @@ O site está bonito, coerente e funciona. Não achei erro grave. Os pontos mais 
 | B1.1 | A tabela da seção 1 ainda diz "Casos graves e tratamentos **complexos**", mas o título da seção 4 agora diz "casos mais graves". A seção 1 também usa "do simples ao complexo" duas vezes. | Trocar para "Casos graves e tratamentos mais difíceis". |
 | B1.2 | Na tabela, a coluna "Onde fica" do 2º degrau diz "Especialistas e exames", que não é um lugar. | "Policlínicas e centros de especialidades". |
 | B1.3 | Na seção 2, "Vacinas" aparece duas vezes seguidas na lista do que o postinho resolve ("Consultas, exames e vacinas" e logo depois "Vacinas para..."). | Juntar em um item só. |
-| B1.4 | Situação 1 (gripe): "Procure a **emergência** se aparecer falta de ar forte". Na lista de sinais de alerta, falta de ar forte é "**ligue 192**". | Usar a mesma orientação nos dois lugares. |
-| B1.5 | Situação 7 (corte): "Aperte o corte com um pano limpo no caminho" é uma orientação de primeiros socorros **sem fonte**. | Pôr uma fonte oficial ou marcar [REVISAR]. |
+| B1.4 | Situação 1 (gripe): "Procure a **emergência** se aparecer falta de ar forte". Na lista de sinais de alerta, falta de ar forte é "**ligue 192**". | Usar a mesma orientação nos dois lugares. **Feito em 10 dez. 2026: "ligue 192".** |
+| B1.5 | Situação 7 (corte): "Aperte o corte com um pano limpo no caminho" é uma orientação de primeiros socorros **sem fonte**. | Pôr uma fonte oficial ou marcar [REVISAR]. **Feito em 10 dez. 2026: a dica foi retirada.** |
 | B1.6 | O texto usa aspas retas ("postinho") em vários lugares. | Aspas tipográficas (“postinho”) ficam mais bonitas no impresso. O Claude pode trocar automaticamente. |
 
 ### B2. Pendências que já estão marcadas (lembrete das mais importantes)
